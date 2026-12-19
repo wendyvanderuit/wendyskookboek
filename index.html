@@ -221,25 +221,35 @@ function recept(id){
 }
 
 /* ---------- KOELKAST ---------- */
+let KKIDX=null,KKTXT={};
+function kkIndex(){if(KKIDX)return;KKIDX={};const src=(ORIG&&ORIG.R)||RECEPTEN;const P=window.KKPAT||{};const re={};Object.keys(P).forEach(k=>re[k]=new RegExp('(^|[^a-zà-ÿ])('+P[k]+')','i'));
+  src.forEach(r=>{const names=(r.ing||[]).map(i=>String(i).split('|')[2]||'').map(n=>n.toLowerCase());KKTXT[r.id]=names.join(' · ');const s=new Set();names.forEach(n=>Object.keys(re).forEach(k=>{if(re[k].test(n))s.add(k)}));(r.tags||[]).forEach(t=>{if(re[t])s.add(t)});KKIDX[r.id]=s})}
+const kkText=x=>(KKTXT[x.id]||'')+' · '+(x.ing||[]).map(i=>String(i).split('|')[2]||'').join(' · ').toLowerCase();
 function koelkast(){
   let sel=new Set(store.get('kk',[]));
   app.innerHTML=`<section class="band" style="background:var(--sun);color:#2a1a0c"><div class="w">
    <h2>${T('kk_t')}</h2><p style="margin:0 0 14px;max-width:44em">${T('kk_p')}</p>
-   <input id="zk" type="search" placeholder="${T('kk_zoek')}" style="width:100%;max-width:420px;min-height:46px;border-radius:99px;border:0;padding:0 18px;margin-bottom:12px">
+   <input id="zk" type="search" placeholder="${T('kk_typ')}" style="width:100%;max-width:420px;min-height:46px;border-radius:99px;border:0;padding:0 18px;margin-bottom:12px">
    <div class="chips" id="kchips"></div>
    <p style="margin-top:12px"><button class="btn sm" id="wis">${T('kk_wis')}</button></p></div></section>
   <section class="band"><div class="w"><h2>${T('kk_3g')}</h2><div class="grid" id="kres"></div>
    <h2 style="margin-top:30px">${T('kk_3s')}</h2><div class="grid" id="kres2"></div></div></section>`;
-  const chips=()=>{const q=$('#zk').value.toLowerCase();$('#kchips').innerHTML=KOELKAST.filter(k=>!q||k[1].toLowerCase().includes(q)).map(k=>`<button class="chip" data-t="${k[0]}" aria-pressed="${sel.has(k[0])}">${esc(k[1])}</button>`).join('')};
-  const has=t=>sel.has(t)||[...sel].some(q=>t.startsWith(q));const best=(list,all)=>list.map(x=>{const hit=x.tags.filter(has);return {x,hit,mis:x.tags.filter(t=>!has(t)),s:hit.length*10+hit.length/x.tags.length}}).filter(o=>all||o.hit.length).sort((a,b)=>b.s-a.s).slice(0,3);
-  const lab=t=>(KOELKAST.find(k=>k[0]===t)||[t,t])[1].toLowerCase();
+  kkIndex();
+  const chips=()=>{const q=$('#zk').value.trim().toLowerCase();const own=[...sel].filter(t=>t.startsWith('q:'));
+    const list=KOELKAST.filter(k=>!q||k[1].toLowerCase().includes(q)||k[0].includes(q));
+    const extra=q&&!list.some(k=>k[1].toLowerCase()===q)&&!sel.has('q:'+q)?`<button class="chip" data-t="q:${esc(q)}" aria-pressed="false">🔎 ${T('kk_zoekop')} “${esc(q)}”</button>`:'';
+    $('#kchips').innerHTML=own.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="true">🔎 ${esc(t.slice(2))}</button>`).join('')+extra+list.map(k=>`<button class="chip" data-t="${k[0]}" aria-pressed="${sel.has(k[0])}">${esc(k[1])}</button>`).join('')};
+  const has=t=>sel.has(t);
+  const keysOf=x=>x.ing?[...(KKIDX[x.id]||new Set())]:x.tags;
+  const best=(list,all)=>list.map(x=>{const ks=keysOf(x);const qs=[...sel].filter(t=>t.startsWith('q:')&&x.ing&&kkText(x).includes(t.slice(2)));const hit=ks.filter(has).concat(qs);return {x,hit,mis:ks.filter(t=>!has(t)),s:hit.length*10-(ks.length-hit.length+qs.length)*0.5}}).filter(o=>all||o.hit.length).sort((a,b)=>b.s-a.s).slice(0,3);
+  const lab=t=>t.startsWith('q:')?t.slice(2):(KOELKAST.find(k=>k[0]===t)||[t,t])[1].toLowerCase();
   const res=()=>{store.set('kk',[...sel]);
     if(!sel.size){$('#kres').innerHTML=`<p class="note">${T('kk_leeg')}</p>`;$('#kres2').innerHTML='';return}
     const a=best(RECEPTEN);let b=best(SMOOTHIES);if(!b.length){const m=new Date().getMonth(),nu=m<2||m==11?'winter':m<5?'lente':m<8?'zomer':'herfst';b=best(SMOOTHIES.filter(x=>x.seiz.includes(nu)),1)}
     $('#kres').innerHTML=a.length?a.map(o=>`<div>${card(o.x)}<p class="note" style="margin:6px 4px">${T('kk_heb')} ${o.hit.map(lab).join(', ')}${o.mis.length?`<br>${T('kk_nodig')} ${o.mis.map(lab).join(', ')}`:''}</p></div>`).join(''):`<p class="note">${T('kk_geen_g')}</p>`;
     $('#kres2').innerHTML=b.length?b.map(o=>`<a class="box" href="#smoothies" style="text-decoration:none"><h3>${esc(o.x.t)}</h3><p class="note" style="margin:0">${o.hit.length?`${T('kk_heb')} ${o.hit.map(lab).join(', ')}<br>`:''}${o.mis.length?`${T('kk_nodig')} ${o.mis.map(lab).join(', ')}`:''}</p></a>`).join(''):`<p class="note">${T('kk_geen_s')}</p>`;
   };
-  $('#kchips').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);b.setAttribute('aria-pressed',sel.has(t));res()};
+  $('#kchips').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);if(t.startsWith('q:'))$('#zk').value='';chips();res()};
   $('#zk').oninput=chips;$('#wis').onclick=()=>{sel.clear();chips();res()};chips();res();
 }
 
