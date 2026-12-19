@@ -3,7 +3,7 @@
 // Lege hoeveelheid = naar smaak / schaalt niet.
 
 window.LANDEN = [
-  {id:"tn", intro:"De Tunesische recepten van Mama. Wendy kookte vanaf haar twaalfde naast haar moeder in de keuken en leerde zo alles op gevoel en smaak.", naam:"Tunesië", sub:"Mama's authentieke recepten", kleur:"#2B4C7E"},
+  {id:"tn", intro:"De Tunesische recepten van Mama. Wendy kookte vanaf haar twaalfde naast haar moeder in de keuken en leerde zo alles op gevoel en smaak. De hoeveelheden staan er zo goed mogelijk bij, maar je beste maatbeker blijft je hart. Proef, ruik, voeg toe: je smaakpapillen weten de weg. ❤️", naam:"Tunesië", sub:"Mama's authentieke recepten", kleur:"#2B4C7E"},
   {id:"ma", intro:"Marokkaanse klassiekers: couscous, harira, tajines en msemmen. Geurig van kaneel, gember, saffraan en verse munt.", naam:"Marokko", sub:"Tajines, harira en msemmen", kleur:"#1f6b4f"},
   {id:"sr", intro:"Roti, rijst en sambal: Hindostaanse, Javaanse en Creoolse smaken samen op één bord. Wendy maakt het in de camper op twee pitten, dus het lukt jou ook.", naam:"Suriname", sub:"Roti, rijst en sambal", kleur:"#E8A33D", tekst:"#2a1a0c"},
   {id:"mx", intro:"Draadjeskip, romige frijoles, guacamole en feta in een warme tortilla. Feestelijk en makkelijk om met vrienden te maken.", naam:"Mexico", sub:"Fajitas, frijoles en guacamole", kleur:"#24704a"},
