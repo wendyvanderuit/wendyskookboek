@@ -94,6 +94,8 @@ footer h3{font-size:22px;margin-bottom:6px}footer p,footer li{font-size:15px;mar
 <script src="otto-rec-1.js" onerror="0"></script>
 <script src="otto-rec-2.js" onerror="0"></script>
 <script>(window.OTTOREC||[]).forEach(r=>{if(!RECEPTEN.some(x=>x.id===r.id))RECEPTEN.push(r)});</script>
+<script src="stappen.js" onerror="0"></script>
+<script>Object.entries(window.STAPPEN||{}).forEach(([id,e])=>{const r=RECEPTEN.find(x=>x.id===id);if(!r)return;r.steps=r.steps.map((s,i)=>[e.s[i]!=null?e.s[i]:s[0],...s.slice(1)]);if(e.ing)r.ing=e.ing});</script>
 <script>
 {
 const $=s=>document.querySelector(s), app=$('#app');
@@ -409,9 +411,10 @@ function route(){
   if(h.startsWith('hoek-')){hoek(h.slice(5));return scrollTo(0,0)}
   ({home,recepten:()=>lijst(),koelkast,smoothies,gezond,verhaal,inspiratie}[h]||home)();scrollTo(0,0);
 }
-addEventListener('hashchange',route);Promise.all([laadExtra(),fetch('i18n/ui-nl.json').then(r=>r.json()).then(j=>UI_NL=j).catch(()=>{})]).then(()=>{snapshot();zetTaal(LANG)});
+addEventListener('hashchange',route);addEventListener('hashchange',()=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname+location.hash})}catch(e){}});Promise.all([laadExtra(),fetch('i18n/ui-nl.json').then(r=>r.json()).then(j=>UI_NL=j).catch(()=>{})]).then(()=>{snapshot();zetTaal(LANG)});
 addEventListener('claude:export',e=>e.detail.setRows('#app',RECEPTEN.map(r=>({Recept:r.t,Keuken:land(r.land).naam,Personen:r.p,Tijd:r.tijd,Van:r.van||'',Ingrediënten:r.ing.map(s=>s.replace(/\|/g,' ').trim()).join('; ')}))));
 }
 </script>
+<script data-goatcounter="https://wendyskookboek.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
