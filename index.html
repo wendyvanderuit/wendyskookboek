@@ -95,7 +95,7 @@ footer h3{font-size:22px;margin-bottom:6px}footer p,footer li{font-size:15px;mar
 <script src="otto-rec-2.js" onerror="0"></script>
 <script>(window.OTTOREC||[]).forEach(r=>{if(!RECEPTEN.some(x=>x.id===r.id))RECEPTEN.push(r)});</script>
 <script src="stappen.js" onerror="0"></script>
-<script>Object.entries(window.STAPPEN||{}).forEach(([id,e])=>{const r=RECEPTEN.find(x=>x.id===id);if(!r)return;r.steps=r.steps.map((s,i)=>[e.s[i]!=null?e.s[i]:s[0],...s.slice(1)]);if(e.ing)r.ing=e.ing});</script>
+<script>Object.entries(window.STAPPEN||{}).forEach(([id,e])=>{const r=RECEPTEN.find(x=>x.id===id);if(!r)return;r.steps=e.s.length===r.steps.length?r.steps.map((s,i)=>[e.s[i]!=null?e.s[i]:s[0],...s.slice(1)]):e.s.map(t=>[t,'']);if(e.ing)r.ing=e.ing;if(e.tip)r.tip=e.tip});</script>
 <script>
 {
 const $=s=>document.querySelector(s), app=$('#app');

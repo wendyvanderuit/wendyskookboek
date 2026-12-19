@@ -1903,7 +1903,6 @@ window.SMOOTHIES = [
 ];
 
 window.DRANKJES = [
-  {t:"Wendy's zomercocktail (bijna virgin)", video:"cocktail", tekst:"Haar eigen variatie op de Italiaanse sgroppino: citroensorbet die even smelt in een pannetje, in een champagneglas met een scheut Smirnoff Ice (± 1 deel op 3) en verse munt. Citroenfris én romig als een toetje, ± 4% alcohol. Wendy vult de precieze hoeveelheden nog aan."},
   {t:"Citroenwater om de dag te beginnen", tekst:"Groot glas lauw water (eerst gekookt, dan afgekoeld) met een halve citroen. Drink met een rietje en spoel je mond na met water. Poets je tanden pas na een half uur: zuur maakt het glazuur even zacht."},
   {t:"Citruswater", tekst:"Sinaasappel, limoen en citroen in partjes in een kan. Even aandrukken met een lepel, ijs en water erbij."},
   {t:"Framboos-limoenwater", tekst:"2 limoenen uitknijpen boven een kan, de limoenen erbij met frambozen, licht aandrukken, ijs en water."},
@@ -1975,7 +1974,7 @@ window.WINKELS.ma=window.WINKELS.tn;
 
 // Hoeken op thema
 window.HOEKEN = [
-  {id:"friends", naam:"Wendy & Friends", sub:"Recepten met een naam erachter", kleur:"#2E7D6B", intro:"Elk recept hier kreeg Wendy van een vriend, collega of familielid. Ze heeft ze allemaal vaak gemaakt en met liefde opgegeten."},
+  {id:"friends", naam:"Lekker van anderen", sub:"Recepten met een naam erachter", kleur:"#2E7D6B", intro:"Elk recept hier kreeg Wendy van een vriend, collega of familielid. Ze heeft ze allemaal vaak gemaakt en met liefde opgegeten."},
   {id:"camper", naam:"Wendy's camperkeuken", sub:"Twee pitten, weinig afwas", kleur:"#8a4b2a", intro:"Makkelijke, snelle en gezonde maaltijden die Wendy in haar camper maakt: op twee gaspitjes, zonder oven en met weinig afwas. Dezelfde recepten vind je ook in hun eigen land-hoek."},
   {id:"tiktok", naam:"TikTok-recepten", sub:"Uit korte kookvideo's", kleur:"#1f1f2e", intro:"Recepten die Wendy zag in korte kookvideo's en zelf wil maken. In eigen woorden opgeschreven, met grammen en ingrediënten uit de Nederlandse supermarkt. Bij elk recept staat wie het bedacht heeft."},
   {id:"otto", naam:"Ottolenghi", sub:"Midden-Oosterse smaken", kleur:"#2c3e50", intro:"Recepten van Yotam Ottolenghi, in Wendy's eigen woorden opgeschreven. Bij elk recept staat de link naar zijn eigen site."},
