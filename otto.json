@@ -1,0 +1,986 @@
+[
+ {
+  "id": "o-kip-shoarma-broodjes",
+  "t": "Broodjes kipshoarma met tahin en zhoug",
+  "orig": "Chicken shawarma sandwiches",
+  "keuken": "arab",
+  "kort": "Kippendijen die lang in een kruidige citroen-gembermarinade liggen en dan goudbruin worden gebakken, in een warm platbrood met frisse rode-ui-komkommersalsa, tahinsaus en pittige groene zhoug. Streetfood zoals het hoort: sappig, zuur, romig en scherp tegelijk.",
+  "hoofd": [
+   "kippendijen",
+   "platbrood",
+   "sumak",
+   "tahin",
+   "rode ui",
+   "komkommer",
+   "dille",
+   "koriander",
+   "groene peper",
+   "gember"
+  ],
+  "tags": [
+   "kip",
+   "ui",
+   "knoflook",
+   "komkommer",
+   "citroen",
+   "gember",
+   "koriander",
+   "peper",
+   "zaden"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/meat/chicken-shawarma-sandwiches-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-tomaat-granaatappel-salade",
+  "t": "Tomaten-granaatappelsalade",
+  "orig": "Tomato and pomegranate salad",
+  "keuken": "salade",
+  "kort": "Een kleurrijke hakselsalade van rode en gele tomaten, paprika en rode ui met een zoetzure dressing van granaatappelmelasse en piment. Bovenop glinsterende granaatappelpitjes: zomer op een bord.",
+  "hoofd": [
+   "kerstomaatjes",
+   "trostomaten",
+   "rode paprika",
+   "rode ui",
+   "granaatappel",
+   "granaatappelmelasse",
+   "piment",
+   "oregano"
+  ],
+  "tags": [
+   "tomaat",
+   "paprika",
+   "ui",
+   "knoflook"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/salads/tomato-and-pomegranate-salad-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-zeebaars-chermoula",
+  "t": "Gegrilde zeebaars met chermoula en rozijnensalsa",
+  "orig": "Grilled sea bass with herb and raisin salsa and chermoula marinade",
+  "keuken": "vis",
+  "kort": "Hele zeebaarsjes ingesmeerd met Marokkaanse chermoula van koriander, komijn en ingemaakte citroen, met een frisse salsa van rozijnen en kruiden. Zilt, zoet en kruidig, met geblakerde tomaatjes ernaast.",
+  "hoofd": [
+   "zeebaars",
+   "ingemaakte citroen",
+   "koriander",
+   "komijn",
+   "paprikapoeder",
+   "rozijnen",
+   "peterselie",
+   "pruimtomaten",
+   "arganolie"
+  ],
+  "tags": [
+   "vis",
+   "tomaat",
+   "knoflook",
+   "citroen",
+   "koriander"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/fish/grilled-sea-bass-with-herb-and-raisin-salsa-and-chermoula-marinade-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-warme-makreel-aardappel-daslook",
+  "t": "Warme makreel met aardappel en daslook",
+  "orig": "Warm mackerel with potato and wild garlic",
+  "keuken": "vis",
+  "kort": "Krokant gebakken makreelfilet op laagjes warme aardappel met een pittige yoghurtsaus vol dragon, lente-ui en daslook. Een eenvoudige maar rijke salademaaltijd.",
+  "hoofd": [
+   "makreelfilet",
+   "vastkokende aardappelen",
+   "Griekse yoghurt",
+   "dragon",
+   "daslook",
+   "lente-ui",
+   "rucola",
+   "citroen"
+  ],
+  "tags": [
+   "vis",
+   "aardappel",
+   "yoghurt",
+   "knoflook",
+   "ui",
+   "sla",
+   "spinazie",
+   "citroen",
+   "peper"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/fish/warm-mackeral-with-potato-and-wild-garlic-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-freekeh-pilav",
+  "t": "Freekeh-pilav (of bulgurpilav) met kruidenyoghurt",
+  "orig": "Freekeh pilaf",
+  "keuken": "arab",
+  "kort": "Rokerige groene tarwe gegaard met diep gekaramelliseerde uien, kaneel en piment, op het laatst gemengd met verse kruiden. Met een lepel knoflookyoghurt en geroosterde pijnboompitten erbovenop.",
+  "hoofd": [
+   "freekeh of bulgur",
+   "uien",
+   "kaneel",
+   "piment",
+   "Griekse yoghurt",
+   "peterselie",
+   "munt",
+   "koriander",
+   "pijnboompitten"
+  ],
+  "tags": [
+   "ui",
+   "knoflook",
+   "yoghurt",
+   "citroen",
+   "munt",
+   "koriander",
+   "kaneel",
+   "noten"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/salads/freekeh-pilaf-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-fettuccine-zeevruchten-groene-harissa",
+  "t": "Fettuccine met zeevruchten en groene harissa",
+  "orig": "Fettuccine with fresh seafood and a green harissa dressing",
+  "keuken": "pasta",
+  "kort": "Brede linten pasta met inktvis, mosselen en gamba's, geroosterde groene paprika en een felgroene harissa van peterselie, komijn en kardemom. Een feestelijke pasta met een Noord-Afrikaanse twist.",
+  "hoofd": [
+   "fettuccine",
+   "inktvis",
+   "mosselen",
+   "gamba's",
+   "groene paprika",
+   "peterselie",
+   "groene peper",
+   "kardemom",
+   "tomaat"
+  ],
+  "tags": [
+   "pasta",
+   "garnalen",
+   "vis",
+   "paprika",
+   "tomaat",
+   "knoflook",
+   "citroen",
+   "peper"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/fish/fettuccine-with-fresh-seafood-and-a-green-harissa-dressing-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-asperge-vichyssoise",
+  "t": "Koude aspergesoep (vichyssoise) met zeekraal",
+  "orig": "Asparagus vichyssoise – soup",
+  "keuken": "soep",
+  "kort": "Een fluweelzachte, gekoelde soep van asperges, prei en aardappel, afgemaakt met room en yoghurt. Zilte zeekraal en citroenrasp maken hem fris en verrassend.",
+  "hoofd": [
+   "groene asperges",
+   "prei",
+   "aardappel",
+   "groentebouillon",
+   "room",
+   "Griekse yoghurt",
+   "zeekraal",
+   "citroen"
+  ],
+  "tags": [
+   "aardappel",
+   "yoghurt",
+   "citroen"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/soups/asparagus-vichyssoise-soup-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-citroen-ahorn-dressing",
+  "t": "Citroen-ahornsiroopdressing",
+  "orig": "Lemon and maple syrup dressing",
+  "keuken": "dressing",
+  "kort": "Een romige, zoetzure vinaigrette van citroen, ahornsiroop en sjalot die je twee weken in de koelkast kunt bewaren. Lekker over bladsla, vette vis, kip of een koude rijst- of pastasalade.",
+  "hoofd": [
+   "citroensap",
+   "ahornsiroop",
+   "sjalot",
+   "citroenrasp",
+   "dijonmosterd",
+   "olijfolie"
+  ],
+  "tags": [
+   "citroen",
+   "ui",
+   "sla"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/salads/lemon-and-maple-syrup-dressing-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-makreel-gevuld-met-dadels",
+  "t": "Hele makreel gevuld met dadels in wijnbladeren",
+  "orig": "Date-stuffed whole mackerel",
+  "keuken": "vis",
+  "kort": "Makreel gevuld met een zoete pasta van medjooldadels en sinaasappel, met citroenschijfjes in wijnbladeren gerold en gegrild. Het zoete en zure valt prachtig samen met de vette vis.",
+  "hoofd": [
+   "makreel",
+   "medjooldadels",
+   "sinaasappelsap",
+   "citroen",
+   "wijnbladeren",
+   "waterkers",
+   "olijfolie"
+  ],
+  "tags": [
+   "vis",
+   "sinaasappel",
+   "citroen"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/fish/date-stuffed-whole-mackerel-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-rode-linzen-snijbiet-soep",
+  "t": "Rodelinzensoep met snijbiet en koriander",
+  "orig": "Red lentil and chard soup",
+  "keuken": "soep",
+  "kort": "Een stevige, half gepureerde linzensoep met rode ui, snijbiet en veel koriander, op smaak met komijn en kaneel. Geserveerd met citroen en zuurdesembrood: troost in een kom.",
+  "hoofd": [
+   "rode linzen",
+   "rode ui",
+   "snijbiet",
+   "koriander",
+   "komijn",
+   "kaneel",
+   "korianderzaad",
+   "knoflook",
+   "boter",
+   "citroen"
+  ],
+  "tags": [
+   "linzen",
+   "ui",
+   "knoflook",
+   "spinazie",
+   "koriander",
+   "kaneel",
+   "citroen"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/soups/red-lentil-and-chard-soup-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-rauwe-wortelgroenten",
+  "t": "Rauwe wintergroentesalade (zoetzure remoulade)",
+  "orig": "Raw root vegetables",
+  "keuken": "salade",
+  "kort": "Fijn geschaafde knolselderij en koolraap met kappertjes, dille, peterselie en gedroogde zure kersen in een mosterddressing. Licht, knapperig en zoetzuur: wintergroente zonder stoofpot.",
+  "hoofd": [
+   "knolselderij",
+   "koolraap",
+   "kappertjes",
+   "dille",
+   "peterselie",
+   "dijonmosterd",
+   "gedroogde zure kersen",
+   "citroen"
+  ],
+  "tags": [
+   "selderij",
+   "knoflook",
+   "citroen",
+   "bessen"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/salads/raw-root-vegetables-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-pompoen-saffraan-sinaasappelsoep",
+  "t": "Pompoen-saffraan-sinaasappelsoep met gekaramelliseerde pompoenpitten",
+  "orig": "Pumpkin, saffron & orange soup with caramelised pumpkin seeds",
+  "keuken": "soep",
+  "kort": "Een goudgele soep van pompoen en wortel met saffraan en sinaasappelrasp, met een schep crème fraîche. Bovenop knapperige, zoet-pittige pompoenpitten.",
+  "hoofd": [
+   "pompoen",
+   "wortel",
+   "ui",
+   "saffraan",
+   "sinaasappelrasp",
+   "crème fraîche",
+   "pompoenpitten",
+   "cayennepeper"
+  ],
+  "tags": [
+   "pompoen",
+   "wortel",
+   "ui",
+   "sinaasappel",
+   "zaden",
+   "peper"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/soups/pumpkin-saffron-orange-soup-with-caramelised-pumpkin-seeds-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-kip-dadels-olijven-kappertjes",
+  "t": "Geroosterde kip met dadels, olijven en kappertjes",
+  "orig": "Roast chicken with dates, olives and capers",
+  "keuken": "vlees",
+  "kort": "Kippenpoten die een tot twee dagen marineren met knoflook, oregano, olijven, kappertjes en dadels en dan in de oven glanzend bruin worden. Zoet, zout en zuur in één schaal.",
+  "hoofd": [
+   "kippenpoten",
+   "medjooldadels",
+   "groene olijven",
+   "kappertjes",
+   "verse oregano",
+   "knoflook",
+   "rodewijnazijn",
+   "witte wijn",
+   "dadelstroop"
+  ],
+  "tags": [
+   "kip",
+   "knoflook"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/meat/roasted-chicken-legs-with-dates-olives-and-capers-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-lamsbout-amandel-oranjebloesem",
+  "t": "Lamsbout van de barbecue met amandelen en oranjebloesem",
+  "orig": "Barbecued leg of lamb with almonds and orange blossom",
+  "keuken": "vlees",
+  "kort": "Stukken lamsbout in een tijm-citroenmarinade, eerst gegrild en dan in de oven, met geroosterde rode paprika en een geurige amandelsaus met honing, munt en oranjebloesemwater. Een feestschotel voor een grote tafel.",
+  "hoofd": [
+   "lamsbout",
+   "rode paprika",
+   "citroen",
+   "tijm",
+   "knoflook",
+   "amandelen",
+   "honing",
+   "oranjebloesemwater",
+   "munt",
+   "koriander"
+  ],
+  "tags": [
+   "lam",
+   "paprika",
+   "knoflook",
+   "citroen",
+   "noten",
+   "munt",
+   "koriander"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/meat/barbecued-leg-of-lamb-with-almonds-and-orange-blossom-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-kipgehaktballetjes-citroen-harissa",
+  "t": "Kipgehaktballetjes met ingemaakte citroen-harissarelish",
+  "orig": "Chicken meatballs with preserved lemon and harissa relish",
+  "keuken": "vlees",
+  "kort": "Luchtige gehaktballetjes van kip met gegrilde mais, koriander en komijn, geserveerd met een felle relish van ingemaakte citroen en harissa. De relish blijft weken goed en past bij bijna alles.",
+  "hoofd": [
+   "kipgehakt",
+   "maiskolf",
+   "ingemaakte citroen",
+   "harissa",
+   "koriander",
+   "peterselie",
+   "komijn",
+   "rode peper",
+   "ei"
+  ],
+  "tags": [
+   "kip",
+   "ei",
+   "ui",
+   "knoflook",
+   "citroen",
+   "koriander",
+   "peper"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/meat/chicken-meatballs-with-preserved-lemon-and-harissa-relish-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-turkse-groenten-yoghurt-pepersaus",
+  "t": "Turkse groenten met yoghurt en groene kruidenolie",
+  "orig": "Turkish style vegetables with yoghurt and green chilli oil",
+  "keuken": "groente",
+  "kort": "Gefrituurde aubergine, courgette, paprika en tomaat door een frisse muntyoghurt geschept, met een felgroene olie van peper, dille en peterselie. Een mezze-schotel om met brood leeg te vegen.",
+  "hoofd": [
+   "courgette",
+   "aubergine",
+   "groene paprika",
+   "pruimtomaten",
+   "Griekse yoghurt",
+   "munt",
+   "dille",
+   "peterselie",
+   "groene peper",
+   "piment"
+  ],
+  "tags": [
+   "courgette",
+   "paprika",
+   "tomaat",
+   "yoghurt",
+   "knoflook",
+   "munt",
+   "peper",
+   "citroen"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/cooked-vegetables/turkish-style-vegetables-with-yoghurt-and-green-chilli-oil-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-polenta-chips-avocado-yoghurt",
+  "t": "Krokante polentachips met avocado-yoghurtdip",
+  "orig": "Polenta crisps with avocado and yoghurt",
+  "keuken": "groente",
+  "kort": "Flinterdunne plakjes polenta met bieslook en Parmezaan, door griesmeel gehaald en goudbruin gebakken. Met een romige dip van avocado, yoghurt en limoen: een feestelijk borrelhapje.",
+  "hoofd": [
+   "polenta",
+   "kippenbouillon",
+   "bieslook",
+   "Parmezaanse kaas",
+   "griesmeel",
+   "avocado",
+   "Griekse yoghurt",
+   "limoen"
+  ],
+  "tags": [
+   "avocado",
+   "yoghurt",
+   "kaas"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/salads/polenta-crisps-with-avocado-and-yoghurt-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-saffraan-kip-kruidensalade",
+  "t": "Saffraankip met kruidensalade",
+  "orig": "Saffron chicken and herb salad",
+  "keuken": "salade",
+  "kort": "Gegrilde kipfilet in stukken gescheurd en gemengd met een pasta van hele, zachtgekookte sinaasappel met honing en saffraan, plus venkel en een berg verse kruiden. Supersappig en verfrissend.",
+  "hoofd": [
+   "kipfilet",
+   "sinaasappel",
+   "saffraan",
+   "honing",
+   "venkel",
+   "koriander",
+   "basilicum",
+   "munt",
+   "rode peper"
+  ],
+  "tags": [
+   "kip",
+   "kipfilet",
+   "sinaasappel",
+   "citroen",
+   "koriander",
+   "munt",
+   "peper",
+   "knoflook"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/meat/saffron-chicken-and-herb-salad-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-asperges-kappertjes-ei",
+  "t": "Asperges met kappertjes en geraspt ei",
+  "orig": "Asparagus with capers and egg",
+  "keuken": "groente",
+  "kort": "Groene asperges, net gaar, met een draadje olijfolie, kappertjes en een wolk geraspt hardgekookt ei. Vijf ingrediënten, tien minuten, pure lente.",
+  "hoofd": [
+   "groene asperges",
+   "ei",
+   "kappertjes",
+   "olijfolie",
+   "zeezout",
+   "zwarte peper"
+  ],
+  "tags": [
+   "ei"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/cooked-vegetables/asparagus-with-capers-and-egg-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-eieren-rund-gerookte-aubergine",
+  "t": "Gestoofde eieren met rundergehakt en gerookte aubergine",
+  "orig": "Braised eggs with beef, smoked aubergine and tomato",
+  "keuken": "arab",
+  "kort": "Een shakshuka-achtige pan met kruidig rundergehakt, rokerige aubergine en tomaat, waarin eieren zacht garen. Afgemaakt met tahinsaus, sumak en peterselie.",
+  "hoofd": [
+   "aubergine",
+   "rundergehakt",
+   "ui",
+   "knoflook",
+   "tomaat",
+   "ingemaakte citroen",
+   "eieren",
+   "tahin",
+   "sumak",
+   "kaneel"
+  ],
+  "tags": [
+   "rund",
+   "ei",
+   "ui",
+   "knoflook",
+   "tomaat",
+   "tomatenpuree",
+   "citroen",
+   "kaneel",
+   "zaden"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/meat/braised-eggs-with-beef-smoked-aubergine-and-tomato-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-varkenshaas-knoflook-sinaasappelsalsa",
+  "t": "Varkenshaas met gekaramelliseerde knoflook en sinaasappelsalsa",
+  "orig": "Pork tenderloin with caramelised garlic and orange salsa",
+  "keuken": "vlees",
+  "kort": "Varkenshaas gemarineerd met munt en sinaasappel, met een salsa van hele, zoet gekaramelliseerde knoflooktenen, gekonfijte sinaasappelschil en rode peper. Mager vlees met een verslavend zoete saus.",
+  "hoofd": [
+   "varkenshaas",
+   "knoflook",
+   "sinaasappel",
+   "gedroogde munt",
+   "verse munt",
+   "balsamico",
+   "rode peper",
+   "citroen"
+  ],
+  "tags": [
+   "knoflook",
+   "sinaasappel",
+   "munt",
+   "peper",
+   "citroen"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/meat/pork-tenderloin-with-caramelised-garlic-and-orange-salsa-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-broccoli-rijstnoedels-kokos",
+  "t": "Paarse broccoli met rijstnoedels en kokoscurry",
+  "orig": "Purple-sprouting broccoli with rice noodles",
+  "keuken": "wereld",
+  "kort": "Brede rijstnoedels met broccoli in een geurige groene kokossaus van zelfgemaakte currypasta met citroengras, galanga en limoenblad. Afgemaakt met basilicum, pistache en limoen.",
+  "hoofd": [
+   "paarse broccoli",
+   "rijstnoedels",
+   "kokosmelk",
+   "citroengras",
+   "galanga of gember",
+   "limoenblad",
+   "koriander",
+   "limoen",
+   "pistachenoten"
+  ],
+  "tags": [
+   "broccoli",
+   "kokos",
+   "gember",
+   "koriander",
+   "peper",
+   "ui",
+   "knoflook",
+   "noten"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/cooked-vegetables/purple-sprouting-broccoli-with-rice-noodles-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-lahmacun",
+  "t": "Lahmacun: Turkse pizza met pittig gehakt en salade",
+  "orig": "Lahmacun – Turkish pizza with spicy minced beef and salad topping",
+  "keuken": "arab",
+  "kort": "Dunne, krokante bodems belegd met rundergehakt, kaneel, piment, granaatappelmelasse en pijnboompitten, met een frisse salade van komkommer, tomaat en radijs erop. Oprollen en eten!",
+  "hoofd": [
+   "rundergehakt",
+   "bloem",
+   "gist",
+   "ui",
+   "granaatappelmelasse",
+   "sumak",
+   "tahin",
+   "pijnboompitten",
+   "komkommer",
+   "radijs"
+  ],
+  "tags": [
+   "rund",
+   "ui",
+   "tomaat",
+   "komkommer",
+   "kaneel",
+   "noten",
+   "citroen",
+   "peper"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/meat/lahmacun-turkish-pizza-with-spicy-minced-beef-and-salad-topping-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-viskofta-bietenrelish",
+  "t": "Viskofta's met bietenrelish",
+  "orig": "Fish koftas with beetroot relish",
+  "keuken": "vis",
+  "kort": "Fijngehakte witte vis met dille, munt, dragon en gember tot balletjes gevormd en krokant gebakken. Met gegrilde groene puntpaprika's en een roze relish van biet, zure room en mierikswortel.",
+  "hoofd": [
+   "witvisfilet",
+   "dille",
+   "munt",
+   "dragon",
+   "gember",
+   "rode biet",
+   "zure room",
+   "mierikswortel",
+   "groene puntpaprika"
+  ],
+  "tags": [
+   "vis",
+   "ei",
+   "paprika",
+   "gember",
+   "munt",
+   "citroen",
+   "knoflook"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/fish/fish-koftas-with-beetroot-relish-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-kikkererwten-tomaat-broodsoep",
+  "t": "Kikkererwten-tomatensoep met brood (ribollita-stijl)",
+  "orig": "Chickpea, tomato and bread soup",
+  "keuken": "soep",
+  "kort": "Een maaltijdsoep naar Toscaans voorbeeld: tomaat, venkel, wortel en bleekselderij met geroosterd zuurdesembrood en kikkererwten, afgemaakt met pesto. Zo vullend dat je er een dutje van wilt doen.",
+  "hoofd": [
+   "kikkererwten",
+   "tomaten uit blik",
+   "venkel",
+   "wortel",
+   "bleekselderij",
+   "zuurdesembrood",
+   "witte wijn",
+   "pesto",
+   "tijm"
+  ],
+  "tags": [
+   "kikkererwten",
+   "tomaat",
+   "tomatenpuree",
+   "ui",
+   "wortel",
+   "selderij"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/soups/chickpea-tomato-and-bread-soup-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-knolselderij-linzen-hazelnoot",
+  "t": "Knolselderij en linzen met hazelnoten en munt",
+  "orig": "Celeriac and lentils with hazelnuts and mint",
+  "keuken": "salade",
+  "kort": "Puy-linzen en blokjes knolselderij, warm aangemaakt met hazelnootolie en rode wijnazijn, met geroosterde hazelnoten en munt. Warm als stevig hoofdgerecht, koud als lunch voor onderweg.",
+  "hoofd": [
+   "puy-linzen",
+   "knolselderij",
+   "hazelnoten",
+   "hazelnootolie",
+   "rodewijnazijn",
+   "munt",
+   "tijm",
+   "laurier"
+  ],
+  "tags": [
+   "linzen",
+   "selderij",
+   "noten",
+   "munt"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/salads/celeriac-and-lentils-with-hazelnuts-and-mint-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-tahin-peterselie-dressing",
+  "t": "Tahin-peterseliedressing",
+  "orig": "Tahini parsley dressing",
+  "keuken": "dressing",
+  "kort": "Een romige saus van tahin, citroen en knoflook met veel peterselie. Lekker bij geroosterde groenten, vette vis en alles van de barbecue.",
+  "hoofd": [
+   "tahin",
+   "citroensap",
+   "knoflook",
+   "platte peterselie",
+   "water",
+   "zout"
+  ],
+  "tags": [
+   "citroen",
+   "knoflook",
+   "zaden"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/salads/tahini-parsley-dressing-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-mee-goreng",
+  "t": "Mee goreng (Maleisische gebakken noedels)",
+  "orig": "Mee Goreng",
+  "keuken": "wereld",
+  "kort": "Maleisisch straatvoedsel uit de wok: eiernoedels met tofu, sperziebonen, paksoi en taugé, gekruid met sambal oelek en ketjap. Klaar in een paar minuten, vol laagjes smaak.",
+  "hoofd": [
+   "eiernoedels",
+   "tofu",
+   "sperziebonen",
+   "paksoi",
+   "taugé",
+   "sambal oelek",
+   "sojasaus",
+   "gebakken uitjes",
+   "ijsbergsla"
+  ],
+  "tags": [
+   "pasta",
+   "sperziebonen",
+   "ui",
+   "sla",
+   "citroen",
+   "peper",
+   "koriander"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/cooked-vegetables/mee-goreng-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-zeebrasem-pijnboompitten-citroen",
+  "t": "Hele zeebrasem met pijnboompitten en citroen",
+  "orig": "Whole black bream with pine nuts and lemon",
+  "keuken": "vis",
+  "kort": "Zeebrasem in een vurige paprikamarinade, gevuld met rijst, pijnboompitten, kaneel en ingemaakte citroen, en geroosterd op een bed van aardappel en citroenschijfjes. Een Syrisch geïnspireerde ovenschotel.",
+  "hoofd": [
+   "zeebrasem",
+   "rijst",
+   "pijnboompitten",
+   "ingemaakte citroen",
+   "paprikapoeder",
+   "cayennepeper",
+   "kaneel",
+   "aardappelen",
+   "citroen"
+  ],
+  "tags": [
+   "vis",
+   "rijst",
+   "aardappel",
+   "noten",
+   "citroen",
+   "knoflook",
+   "ui",
+   "selderij",
+   "kaneel",
+   "peper"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/fish/whole-black-bream-with-pine-nuts-and-lemon-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-koolrabi-appel-bietsalade",
+  "t": "Koolrabi-appel-bietensalade",
+  "orig": "Kohlrabi, apple and beetroot salad",
+  "keuken": "salade",
+  "kort": "Knapperige plakjes koolrabi en appel met geraspte rode biet, koriander en een eenvoudige azijn-olijfoliedressing. Fris, kleurrijk en heerlijk naast kip, vis of een hartige taart.",
+  "hoofd": [
+   "koolrabi",
+   "appels (cox)",
+   "rode biet",
+   "koriander",
+   "knoflook",
+   "appelazijn",
+   "olijfolie"
+  ],
+  "tags": [
+   "appel",
+   "koriander",
+   "knoflook"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/salads/kohlrabi-apple-and-beetroot-salad-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-couscous-gegrilde-tomaatjes",
+  "t": "Couscous met gegrilde kerstomaatjes en verse kruiden",
+  "orig": "Couscous with grilled cherry tomatoes and fresh herbs",
+  "keuken": "arab",
+  "kort": "Luchtige couscous met zoet gekaramelliseerde uien, rozijnen en ras el hanout, geblakerde tomaatjes, amandelen en handenvol koriander, munt en peterselie. Een feestelijke schaal voor een groot gezelschap.",
+  "hoofd": [
+   "couscous",
+   "kerstomaatjes",
+   "uien",
+   "rozijnen",
+   "ras el hanout",
+   "amandelen",
+   "rucola",
+   "koriander",
+   "munt",
+   "peterselie"
+  ],
+  "tags": [
+   "couscous",
+   "tomaat",
+   "ui",
+   "knoflook",
+   "noten",
+   "sla",
+   "koriander",
+   "munt",
+   "citroen"
+  ],
+  "link": "https://www.ottolenghi.co.uk/recipes/salads/couscous-with-grilled-cherry-tomatoes-and-fresh-herbs-shop",
+  "boek": ""
+ },
+ {
+  "id": "o-champignons-sjalot-citroenricotta",
+  "t": "Champignons met knoflook, sjalotjes en citroenricotta",
+  "orig": "Yotam Ottolenghi's mushrooms, garlic and shallots with lemon ricotta",
+  "keuken": "groente",
+  "kort": "Een stevige winterstoof van drie soorten paddenstoelen met hele sjalotjes, hele knoflooktenen, kaneel en een scheut Pernod. Met een frisse schep ricotta met citroenrasp erop.",
+  "hoofd": [
+   "kastanjechampignons",
+   "portobello's",
+   "shimeji",
+   "sjalotjes",
+   "knoflook",
+   "kaneelstokje",
+   "Pernod",
+   "dragon",
+   "ricotta",
+   "citroen"
+  ],
+  "tags": [
+   "champignons",
+   "ui",
+   "knoflook",
+   "kaas",
+   "citroen",
+   "kaneel",
+   "munt"
+  ],
+  "link": "",
+  "boek": ""
+ },
+ {
+  "id": "o-gerookte-polentafrieten",
+  "t": "Gerookte polentafrieten met tomatensaus",
+  "orig": "Smoky polenta chips / Yotam Ottolenghi's smoked polenta chips recipe",
+  "keuken": "groente",
+  "kort": "Polenta met gerookte scamorza, opgesteven, in staven gesneden en goudbruin gefrituurd. Met een rokerige saus van zwartgeblakerde tomaten: verslavend borrelvoer.",
+  "hoofd": [
+   "polenta",
+   "groentebouillon",
+   "scamorza affumicata",
+   "boter",
+   "pruimtomaten",
+   "ui",
+   "knoflook",
+   "chilivlokken",
+   "bloem"
+  ],
+  "tags": [
+   "kaas",
+   "tomaat",
+   "ui",
+   "knoflook",
+   "peper"
+  ],
+  "link": "http://www.theguardian.com/lifeandstyle/2010/mar/27/smoky-polenta-chips-recipe-ottolenghi",
+  "boek": ""
+ },
+ {
+  "id": "o-gegrilde-groene-polenta",
+  "t": "Gegrilde groene polenta met rucolasalade",
+  "orig": "Grilled green polenta",
+  "keuken": "groente",
+  "kort": "Romige polenta gekleurd met een kruidenpasta van basilicum, peterselie, rucola en dragon, met wolkjes ricotta, opgesteven en onder de grill gekrokant. Met een frisse salade van rucola en tomaat.",
+  "hoofd": [
+   "polenta",
+   "basilicum",
+   "peterselie",
+   "rucola",
+   "dragon",
+   "Parmezaanse kaas",
+   "ricotta",
+   "kerstomaatjes",
+   "rode ui"
+  ],
+  "tags": [
+   "kaas",
+   "sla",
+   "tomaat",
+   "ui",
+   "knoflook",
+   "citroen"
+  ],
+  "link": "",
+  "boek": ""
+ },
+ {
+  "id": "o-asperges-polenta",
+  "t": "Gegrilde asperges op kaaspolenta met walnoten",
+  "orig": "Asparagus with polenta",
+  "keuken": "groente",
+  "kort": "Gegrilde groene asperges op een zachte polenta met Parmezaan, blauwe kaas en citroen, met zure room en knoflookwalnoten erover. Simpel en toch heel chic.",
+  "hoofd": [
+   "groene asperges",
+   "polenta",
+   "Parmezaanse kaas",
+   "stilton (blauwe kaas)",
+   "walnoten",
+   "citroen",
+   "zure room",
+   "peterselie"
+  ],
+  "tags": [
+   "kaas",
+   "noten",
+   "knoflook",
+   "citroen"
+  ],
+  "link": "",
+  "boek": ""
+ },
+ {
+  "id": "o-shakshuka",
+  "t": "Shakshuka",
+  "orig": "Shakshuka",
+  "keuken": "Midden-Oosten",
+  "kort": "Eieren die zacht garen in een dikke saus van paprika, tomaat, knoflook en komijn, pittig gemaakt met harissa. Met een flinke lepel labneh of yoghurt en brood om te dippen. Wendy maakte er een eigen receptkaart van.",
+  "hoofd": [
+   "paprika",
+   "tomaten",
+   "eieren",
+   "knoflook",
+   "komijn",
+   "harissa",
+   "labneh"
+  ],
+  "tags": [
+   "vega",
+   "ei"
+  ],
+  "link": "https://ottolenghi.co.uk",
+  "boek": ""
+ }
+]

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wendy's Kookboek</title>
+<meta name="claude:search" content="Een gratis kookboek-website met recepten uit Tunesië, Marokko, Suriname, Mexico en Indonesië, waarin je bij elke stap een kort filmpje ziet. Je kiest wat je in huis hebt en krijgt drie gerechten of smoothies voorgesteld, met smoothies per seizoen en een gezondheidsdeel in levels over bloedsuiker, bloeddruk, overgang en gewrichten. Lijkt op een kookvideo-app of receptenblog.">
+<meta name="description" content="Wendy's Kookboek: recepten van oma, vrienden en familie met een filmpje bij elke stap. Kies wat je in huis hebt en krijg 3 gerechten. Smoothies per seizoen en gezond eten in levels.">
+<meta name="theme-color" content="#b8321e"><meta name="apple-mobile-web-app-title" content="Kookboek"><meta property="og:title" content="Wendy's Kookboek">
+<meta property="og:description" content="Niet lezen, gewoon kijken: recepten met een filmpje bij elke stap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17110b);--ink:light-dark(#2a1a0c,#fbeed6);--mut:light-dark(#6b5a48,#c9b79c);--card:light-dark(#fff8ec,#241a11);--line:light-dark(#efe2cc,#3a2b1c);--sun:#f2a516;--chili:#b8321e;--leaf:#1f6b4f;--soft:light-dark(#f6e8cf,#3a2a16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}.w{max-width:1180px;margin:0 auto;padding:0 18px}
+button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+video{width:100%;display:block;border-radius:16px;background:#000}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" href="anjer.png"><link rel="apple-touch-icon" href="anjer-180.png">
+</head>
+<body>
+
+<style>
+.top{background:#962817;color:#fff;position:sticky;top:0;z-index:5}
+.top .w{display:flex;align-items:center;gap:6px;padding-block:8px}
+.logo{font:800 22px "Baloo 2",sans-serif;text-decoration:none;margin-inline-end:auto;white-space:nowrap}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;font-weight:800;font-size:15px;padding:10px 13px;border-radius:99px}
+.nav a.on{background:#fff;color:var(--chili)}
+@media(max-width:720px){.top .w{flex-wrap:wrap}.nav{width:100%;order:3;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}#taal{order:2}[dir=rtl] .nav{-webkit-mask-image:linear-gradient(270deg,#000 82%,transparent);mask-image:linear-gradient(270deg,#000 82%,transparent)}}
+#sz .chip{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.5)}#sz .chip[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+html,body{overflow-x:hidden}.skip{position:absolute;top:-60px;inset-inline-start:8px}.skip:focus{top:8px;z-index:9;background:#fff;color:#000;padding:8px}
+</style>
+<a class="skip" href="#app">Naar de inhoud</a><nav class="top" aria-label="Hoofdmenu"><div class="w">
+<a class="logo" href="#home" style="display:flex;align-items:center;gap:8px"><img src="anjer.png" alt="" width="40" height="40" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))"><span style="line-height:1">Wendy's Kookboek<small style="display:block;font:700 12px Nunito,sans-serif;opacity:.85;letter-spacing:.3px">wendyskookboek.nl</small></span></a>
+<div class="nav" id="nav" role="navigation">
+<a href="#home" data-i18n="nav_home">Home</a><a href="#koelkast" data-i18n="nav_kk">Wat heb ik?</a><a href="#recepten" data-i18n="nav_hoeken">Recepten</a><a href="#smoothies" data-i18n="nav_smoothies">Smoothies</a><a href="#inspiratie" data-i18n="nav_otto">Ottolenghi</a><a href="#gezond" data-i18n="nav_gezond">Gezond</a><a href="#verhaal" data-i18n="nav_verhaal">Verhaal</a>
+</div><select id="taal" aria-label="Taal / Language" style="flex:none;min-height:42px;border-radius:99px;border:0;padding:0 10px;font-weight:800;background:#fff;color:#b8321e"><option value="nl">🇳🇱 NL</option><option value="en">🇬🇧 EN</option><option value="ar">العربية</option><option value="es">🇪🇸 ES</option><option value="it">🇮🇹 IT</option><option value="de">🇩🇪 DE</option><option value="fr">🇫🇷 FR</option></select></div></nav>
+
+<main id="app"><p class="w" style="padding:40px 18px">Even laden…</p></main>
+
+<style>
+footer{background:var(--leaf);color:#fff;margin-top:40px}
+footer .w{padding-block:30px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+footer h3{font-size:22px;margin-bottom:6px}footer p,footer li{font-size:15px;margin:4px 0}footer ul{margin:0;padding-inline-start:18px}
+</style>
+<footer style="padding:18px 0;font-size:14px"><div class="w" style="display:block;opacity:.85">
+<p style="margin:0">💚 <span data-i18n="ft_1">Met en voor vrienden & familie</span> · Wendy & Claude</p>
+<details style="margin-top:6px"><summary style="cursor:pointer;min-height:36px;font-weight:700" data-i18n="ft_2">Geen medisch advies</summary>
+<p data-i18n="ft_2p" style="margin:6px 0">Het deel Gezond leven is algemene informatie, geen behandeling. Heb je een aandoening of gebruik je medicijnen? Overleg dan met je huisarts of diëtist.</p>
+<p style="margin:10px 0 4px;font-weight:700" data-i18n="ft_3">Bronnen</p><ul id="bronnen" style="margin:0"></ul></details>
+</div></footer>
+
+<style>
+/* gedeelde blokken */
+.hero{background:var(--chili);color:#fff}.hero .btn.alt{background:#f6e8cf;color:#2a1a0c}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:28px}
+.hero h1{font-size:clamp(38px,7vw,60px)}
+.hero p{font-size:18px;max-width:34em}
+.hero video{max-height:62vh;object-fit:cover;box-shadow:0 14px 30px #0004}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}.hero video{max-height:46vh}}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:99px;border:0;background:#2a1a0c;color:#fff8ec;font-weight:800;text-decoration:none}
+.btn.alt{background:#fff;color:#2a1a0c}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.band{padding-block:34px}
+.band h2{font-size:clamp(28px,4.6vw,40px);margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:46em}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--soft)}
+.card .ph{aspect-ratio:4/3;display:grid;place-items:center;font:800 44px "Baloo 2",sans-serif;color:#fff}
+.card .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:21px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:15px;color:var(--mut);font-weight:700}
+.pill{display:inline-block;background:var(--soft);color:var(--ink);border-radius:99px;padding:2px 9px;font-size:13px;font-weight:800}
+.pill.v{background:var(--chili);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:15px}
+.chip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-inline-start:20px}.box li{margin:4px 0}
+.note{font-size:14px;color:var(--mut)}
+</style>
+
+<script src="data.js"></script>
+<script src="otto-rec-1.js" onerror="0"></script>
+<script src="otto-rec-2.js" onerror="0"></script>
+<script>(window.OTTOREC||[]).forEach(r=>{if(!RECEPTEN.some(x=>x.id===r.id))RECEPTEN.push(r)});</script>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const land=id=>LANDEN.find(l=>l.id===id)||{naam:'',kleur:'#999'};
+const byId=id=>RECEPTEN.find(r=>r.id===id);
+const sm=id=>SMOOTHIES.find(s=>s.id===id);
+const VIDS=new Set(['rijst','kipragout','camper1','camper2','camper3','camper4','camper5','hofstraat','sambal','kipgaar','faj1','faj2','faj3','faj4','gamba','zk1','zk2','zk3','zk4','tonijn','porto','aard1','aard2','smoothie','cocktail']);
+const KAART=new Set(['ezja','rode-batata','gele-batata','roti','couscous-mama','harira','brik']);
+let ILLU=new Set();fetch('i/list.json').then(r=>r.ok?r.json():[]).then(j=>{ILLU=new Set(j);if(j.length&&ORIG)route()}).catch(()=>{});
+const PROD={masala:['p/prod-masala.jpg','Faja Lobi Roti Kip Masala'],trafasie:['p/prod-trafasie.jpg','Faja Lobi Nasi Trafasie Speciaal'],balsamico:['p/prod-balsamico.jpg','Balsamicocrème met sinaasappel']};
+const PRODR={'roti':['masala'],'roti-kipfilet':['masala','trafasie'],'roti-hofstraat':['masala'],'zuurkoolstamp':['balsamico']};
+const WVID={'harira':'harira-wendy'};
+const RIJSTBIJ=['roti','roti-kipfilet','roti-hofstraat'];
+const FOTO={'roti-kipfilet':['p/roti-kipfilet.jpg','p/roti-kipfilet-2.jpg'],'guacamole':['p/guacamole.jpg'],'tacotubs':['p/tacotubs.jpg','p/tacotubs-2.jpg','p/tacotubs-3.jpg'],'huevos-rancheros':['p/huevos-rancheros.jpg']};
+const thumb=r=>{if(FOTO[r.id])return FOTO[r.id][0];if(KAART.has(r.id))return `k/${r.id}-1.jpg`;if(ILLU.has(r.id))return `i/${r.id}.jpg`;const v=(r.steps||[]).map(s=>s[1]).filter(Boolean);const k=r.id==='roti'?'camper4':v[v.length-1];return k&&VIDS.has(k)?`v/${k}.jpg`:null};
+const euro=n=>'€'.repeat(n||1);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('wk-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('wk-'+k,JSON.stringify(v))}catch(e){}}};
+
+$('#bronnen').innerHTML=BRONNEN.map(b=>`<li><a href="${esc(b[1])}">${esc(b[0])}</a></li>`).join('');
+
+function card(r){
+  const t=thumb(r),l=land(r.land);
+  return `<a class="card" href="#r-${r.id}">${t?`<img src="${t}" alt="" loading="lazy">`:`<div class="ph" style="background:${l.kleur}">${esc(r.t[0])}</div>`}
+  <div class="b"><div class="meta"><span>${esc(l.naam)}</span>${r.video?`<span class="pill v">▶ ${T('video')}</span>`:''}</div><h3>${esc(r.t)}</h3>
+  <div class="meta"><span>${r.p} ${esc(r.eenheid||T('pers'))}</span><span>· <bdi>${esc(r.tijd)}</bdi></span><span>· ${euro(r.prijs)}</span>${r.van?`<span>· ${T('van')} ${esc(r.van)}</span>`:''}</div></div></a>`;
+}
+
+/* ---------- HOME ---------- */
+function home(){
+  const top=RECEPTEN.filter(r=>r.top);
+  app.innerHTML=`
+  <header class="hero"><div class="w">
+   <div><h1>${T('hero_t')}</h1>
+   ${T('hero_p').split('\n\n').map(x=>`<p>${x}</p>`).join('')}
+   <div class="cta"><a class="btn" href="#koelkast">${T('btn_kk')}</a><a class="btn alt" href="#recepten">${T('btn_all')}</a></div></div>
+   <a href="#r-roti" style="display:block;position:relative;text-decoration:none;color:#fff"><video src="v/camper4.mp4" poster="v/camper4.jpg" autoplay muted loop playsinline aria-label="Roti in de pan">${subs('camper4',false)}</video><span style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.62);padding:8px 14px;border-radius:99px;font-weight:800">${esc(byId('roti').t)} · ${T('kook_dit')}</span></a>
+  </div></header>
+  <section class="band" style="background:var(--bg)"><div class="w">
+   <h2>${T('hoeken_t')}</h2><p class="lead">${T('hoeken_p')}</p>
+   ${hoekTegels()}
+  </div></section>
+  <section class="band" style="background:var(--soft)"><div class="w">
+   <h2>${T('fav_t')}</h2><p class="lead">${T('fav_p')}</p>
+   <div class="grid">${top.map(card).join('')}</div>
+  </div></section>
+  <section class="band"><div class="w grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+   <a class="box" href="#smoothies" style="text-decoration:none"><h3>${T('box_sm_t')}</h3><p>${T('box_sm_p')}</p></a>
+   <a class="box" href="#gezond" style="text-decoration:none"><h3>${T('box_gz_t')}</h3><p>${T('box_gz_p')}</p></a>
+   <div class="box"><h3>${T('app_t')}</h3><p style="margin:0">${T('app_p')}</p></div>
+   <a class="box" href="#verhaal" style="text-decoration:none"><h3>${T('box_vh_t')}</h3><p>${T('box_vh_p')}</p></a>
+  </div></section>`;
+}
+
+/* ---------- RECEPTEN ---------- */
+function lijst(filter){
+  const ls=filter?[land(filter)]:LANDEN;
+  const L=filter?land(filter):null,W=filter?WINKELS[filter]:null;
+  app.innerHTML=`${L?`<header class="hero" style="background:${L.kleur};color:${L.tekst||'#fff'}"><div class="w" style="grid-template-columns:1fr"><div><p style="margin:0;font-weight:800"><a href="#recepten" style="color:inherit">${T('terug_hoeken')}</a></p><h1>${esc(L.naam)}</h1><p style="max-width:44em">${esc(L.intro||L.sub)}</p>${W?`<p style="max-width:44em;opacity:.95">🏪 ${esc(W.tip)}</p>`:''}</div></div></header>`:''}<section class="band"><div class="w">
+   ${L?'':`<input id="zoek" type="search" aria-label="${T('zoek')}" placeholder="🔍 ${T('zoek')}" style="width:100%;min-height:52px;font-size:18px;border-radius:99px;border:2px solid var(--line);padding:0 18px;margin:0 0 18px"><div class="grid" id="zres" style="margin-bottom:18px"></div><h2>${T('alle_hoeken')}</h2>${hoekTegels()}<h2 style="margin-top:34px">${T('alle_recepten')} (${RECEPTEN.length})</h2>`}
+   <div class="chips" style="margin-bottom:22px"><a class="chip" style="text-decoration:none" href="#recepten" aria-pressed="${!filter}">Alles</a>${LANDEN.map(l=>`<a class="chip" style="text-decoration:none" href="#land-${l.id}" aria-pressed="${filter===l.id}">${esc(l.naam)}</a>`).join('')}</div>
+   ${ls.map(l=>{const rs=RECEPTEN.filter(r=>r.land===l.id);return rs.length?`${L?'':`<h3 style="font-size:28px;margin:22px 0 4px">${esc(l.naam)}</h3>`}<p class="note" style="margin:0 0 12px">${esc(l.sub)}</p><div class="grid">${rs.map(card).join('')}</div>`:''}).join('')}
+  </div></section>`;
+  const z=$('#zoek');if(z){const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');z.oninput=()=>{const q=norm(z.value.trim());$('#zres').innerHTML=q.length<2?'':(RECEPTEN.filter(r=>norm([r.t,r.intro,r.van,(r.ing||[]).join(' ')].join(' ')).includes(q)).slice(0,12).map(card).join('')||`<p class="note">${T('zoek_niks')}</p>`)}}
+}
+
+/* ---------- HOEKEN ---------- */
+const CAMPER=['roti','roti-kipfilet','rijst','kipragout','tacotubs','huevos-rancheros','fajitas','sambal-wendy','pasta-tonijn','zuurkoolstamp','aardappeltjes','portobello','guacamole'];
+const hoekSet=id=>({otto:RECEPTEN.filter(r=>/Ottolenghi/.test(r.bron||'')),chefs:RECEPTEN.filter(r=>/Gordon Ramsay|Jamie Oliver/.test(r.bron||'')),tiktok:RECEPTEN.filter(r=>r.tiktok),camper:RECEPTEN.filter(r=>CAMPER.includes(r.id)),friends:RECEPTEN.filter(r=>r.van&&!/^(Wendy|Oma|Mama|Bonny|vriendin|vrienden|Instagram-inspiratie|Wendy's favoriet)$/.test(r.van)),vega:RECEPTEN.filter(r=>VEG.includes(r.id)||(r.id.startsWith('x-')&&r.land==='bak')),vegan:RECEPTEN.filter(r=>VEGAN.includes(r.id)),hf:RECEPTEN.filter(r=>HF.includes(r.id)||/zaden|koolhydraatarm|cracker|briks/i.test(r.t))}[id]||[]);
+function hoekTegels(){
+  const TT=[...LANDEN.map(l=>({h:'#land-'+l.id,n:l.naam,s:l.sub,k:l.kleur,tx:l.tekst,c:RECEPTEN.filter(r=>r.land===l.id).length})),
+   ...HOEKEN.map(x=>({h:'#hoek-'+x.id,n:x.naam,s:x.sub,k:x.kleur,c:hoekSet(x.id).length})),
+   {h:'#smoothies',n:T('tile_sm'),s:T('tile_sm_s'),k:'#1f6b4f',c:SMOOTHIES.length},
+   {h:'#gezond',n:T('tile_gz'),s:T('tile_gz_s'),k:'#b8321e',c:GEZOND.length}];
+  return `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))">${TT.map(t=>`<a href="${t.h}" style="text-decoration:none;background:${t.k};color:${t.tx||'#fff'};border-radius:18px;padding:14px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between"><b style="font:800 clamp(18px,5vw,22px)/1.05 'Baloo 2',sans-serif;overflow-wrap:anywhere;hyphens:auto">${esc(t.n)}</b><span style="font-size:14px;opacity:.92">${esc(t.s)} · ${t.c}</span></a>`).join('')}</div>`;
+}
+function hoek(id){
+  const H=HOEKEN.find(x=>x.id===id);if(!H)return lijst();const rs=hoekSet(id);
+  app.innerHTML=`<header class="hero" style="background:${H.kleur};color:#fff"><div class="w" style="grid-template-columns:1fr"><div><p style="margin:0;font-weight:800"><a href="#recepten" style="color:inherit">${T('terug_hoeken')}</a></p><h1>${esc(H.naam)}</h1><p style="max-width:44em">${esc(H.intro)}</p></div></div></header>
+  <section class="band"><div class="w"><div class="grid">${rs.map(card).join('')}</div></div></section>`;
+}
+
+/* ---------- ÉÉN RECEPT ---------- */
+function fmt(q){if(q>=100)return String(Math.round(q/10)*10);if(q>=10)return String(Math.round(q/5)*5||Math.round(q));q=Math.round(q*4)/4;const w=Math.floor(q),f=q-w;const fr=[[.25,'¼'],[.33,'⅓'],[.5,'½'],[.67,'⅔'],[.75,'¾']].find(x=>Math.abs(x[0]-f)<.06);if(f<.06)return String(w||'');if(fr)return (w||'')+fr[1];return q.toFixed(1).replace('.',',')}
+function ingLine(s,k){const [q,u,n]=s.split('|');if(n===undefined)return esc(s);const num=parseFloat(String(q).replace(',','.'));const amt=isNaN(num)?'':fmt(num*k);const mv=isNaN(num)||u||num*k>1.01;const nm=n.replace(/([A-Za-zÀ-ÿ]+)\(([a-zà-ÿ]{1,5})\)/g,(m,b,e)=>mv?b+e:b);return `<b>${esc([amt,u].filter(Boolean).join(' '))}</b> ${esc(nm)}`}
+function recept(id){
+  const r=byId(id);if(r&&!r.gear)r.gear=[];if(!r){lijst();return}
+  let n=r.p;const l=land(r.land),w=WINKELS[r.land];
+  app.innerHTML=`
+  <header class="hero" style="background:${l.kleur};color:${l.tekst||"#fff"}"><div class="w">
+   <div><p style="margin:0;font-weight:800"><a href="#land-${r.land}" style="color:#fff">← ${esc(l.naam)}</a></p>
+   <h1>${esc(r.t)}</h1><p>${esc(r.intro)}</p>
+   <div class="meta" style="color:inherit;font-size:15px"><span class="pill">⏱ <bdi>${esc(r.tijd)}</bdi></span><span class="pill">${euro(r.prijs)} <span style="font-weight:600">${T('indicatie')}</span></span>${r.van?`<span class="pill">${T('van')} ${esc(r.van)}</span>`:''}${r.bron?(r.link?`<a class="pill" href="${esc(r.link)}" target="_blank" rel="noopener">💡 ${esc(r.bron)} ↗</a>`:`<span class="pill">💡 ${esc(r.bron)}</span>`):''}</div>
+   <div class="cta"><button class="btn" id="kook" style="background:#fff;color:#2a1a0c;font-size:19px;min-height:54px">${T('start_kook')}</button></div>
+   ${r.video?`<p style="font-weight:800">${T('geluid')}</p>`:''}</div>
+   ${thumb(r)?`<img src="${thumb(r)}" alt="" style="width:100%;border-radius:16px;max-height:52vh;object-fit:cover">`:''}
+  </div></header>
+  ${WVID[r.id]?`<section class="band" style="padding-bottom:0"><div class="w"><div class="box"><h3>👩‍🍳 ${T('wendy_vertelt')}</h3><video src="v/${WVID[r.id]}.mp4" poster="v/${WVID[r.id]}.jpg" controls playsinline preload="metadata" style="max-height:70vh;width:100%;object-fit:contain;border-radius:12px;background:#000">${subs(WVID[r.id])}</video></div></div></section>`:''}
+  ${PRODR[r.id]?`<section class="band" style="padding-bottom:0"><div class="w"><h3>🛒 Dit zoek je in de winkel</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${PRODR[r.id].map(k=>`<figure style="margin:0"><img src="${PROD[k][0]}" alt="${esc(PROD[k][1])}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px"><figcaption class="note">${esc(PROD[k][1])}</figcaption></figure>`).join('')}</div><p class="note">📸 Foto's van Wendy.</p></div></section>`:''}
+  ${(r.kijk||[]).length?`<section class="band" style="padding-bottom:0"><div class="w"><div class="box"><h3>🎬 Kijk hoe het moet</h3><ul style="margin:0">${r.kijk.map(k=>`<li><a href="${esc(k[1])}" target="_blank" rel="noopener">${esc(k[0])} ↗</a></li>`).join('')}</ul></div></div></section>`:''}
+  ${RIJSTBIJ.includes(r.id)?`<section class="band" style="padding-bottom:0"><div class="w"><div class="box"><h3>🍚 Rijst erbij? Op z'n Wendy's</h3><video src="v/rijst.mp4" poster="v/rijst.jpg" controls playsinline preload="none" style="max-height:50vh;width:100%;object-fit:contain;border-radius:12px">${subs('rijst')}</video><p style="margin:8px 0 0"><a href="#r-rijst">→ Naar het rijst-recept</a></p></div></div></section>`:''}
+  ${(FOTO[r.id]||[]).length>1?`<section class="band" style="padding-bottom:0"><div class="w"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">${FOTO[r.id].slice(1).map(f=>`<img src="${f}" alt="${esc(r.t)}" loading="lazy" style="width:100%;border-radius:18px;aspect-ratio:4/3;object-fit:cover">`).join('')}</div><p class="note" style="margin:6px 0 0">📸 Wendy</p></div></section>`:''}
+  <section class="band"><div class="w" style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+   <div class="box"><h3>${T('ingr')}</h3>
+    <div style="display:flex;align-items:center;gap:10px;margin:6px 0 12px"><button class="btn sm" style="min-width:52px;min-height:52px;font-size:24px" id="min" aria-label="minder personen">−</button><b id="np" style="min-width:5em;text-align:center"></b><button class="btn sm" style="min-width:52px;min-height:52px;font-size:24px" id="plus" aria-label="meer personen">+</button></div>
+    <ul id="ing"></ul><p><button class="btn sm alt" id="copy" style="border:2px solid var(--line)">${T('kopieer')}</button> <span id="cmsg" class="note"></span></p></div>
+   <div class="box"><h3>${T('gear')}</h3><ul>${r.gear.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
+    ${w?`<details style="margin-top:16px"><summary style="font-weight:800;font-size:19px;cursor:pointer;min-height:44px">${T('waar')}</summary><p style="margin:0 0 6px">${esc(w.tip)}</p>${w.eindhoven.length?`<p style="margin:6px 0 2px"><b>Eindhoven</b></p><ul>${w.eindhoven.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${w.amsterdam.length?`<p style="margin:6px 0 2px"><b>Amsterdam</b></p><ul>${w.amsterdam.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</details>`:''}</div>
+  </div></section>
+  <style>.stp{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:center;padding-block:16px;border-top:1px solid #ffffff33}.stp:first-of-type{border-top:0}.stp.nv{grid-template-columns:auto 1fr}.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);color:#2a1a0c;font:800 22px "Baloo 2",sans-serif}.stp p{margin:6px 0 0;font-size:18px}.stp video{max-height:66vh;object-fit:contain}@media(max-width:700px){.stp{grid-template-columns:1fr}}</style>
+  <section class="band" style="background:var(--leaf);color:#fff"><div class="w"><h2>${T('stappen')}</h2>
+   ${r.steps.map((s,i)=>`<div class="stp ${s[1]?'':'nv'}">${s[1]?`<video src="v/${s[1]}.mp4" poster="v/${s[1]}.jpg" controls playsinline preload="none">${subs(s[1])}</video>`:''}<div><span class="num">${i+1}</span><p>${esc(s[0])}</p></div></div>`).join('')}
+  </div></section>
+  <section class="band"><div class="w" style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+   ${r.tip?`<div class="box" style="background:var(--soft)"><h3>${T('tip')}</h3><p style="margin:0">${esc(r.tip)}</p></div>`:''}
+   ${KAART.has(r.id)?`<div class="box" style="grid-column:1/-1"><h3>${T('kaart')}</h3><p class="note" style="margin:0 0 10px">Om uit te printen of te delen.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"><img src="k/${r.id}-1.jpg" alt="Voorkant receptkaart ${esc(r.t)}" style="width:100%;border-radius:12px"><img src="k/${r.id}-2.jpg" alt="Achterkant receptkaart ${esc(r.t)}" style="width:100%;border-radius:12px"></div></div>`:''}
+   ${r.check&&r.check.length&&/nagekeken/.test(location.search)?`<div class="box"><h3>${T('check')}</h3><ul>${r.check.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`:''}
+  </div></section>`;
+  const draw=()=>{const k=n/r.p;$('#np').textContent=n+' '+(r.eenheid||(n===1?T('persoon'):T('personen')));$('#ing').innerHTML=r.ing.map(s=>`<li>${ingLine(s,k)}</li>`).join('')};
+  $('#kook').onclick=()=>kookmodus(r,n);
+  $('#min').onclick=()=>{if(n>1){n--;draw()}};$('#plus').onclick=()=>{n++;draw()};draw();
+  $('#copy').onclick=()=>{const t=r.t+' ('+$('#np').textContent+')\n'+[...$('#ing').children].map(li=>'- '+li.textContent).join('\n');navigator.clipboard.writeText(t).then(()=>$('#cmsg').textContent=T('gekopieerd')).catch(()=>$('#cmsg').textContent='Kopiëren lukt hier niet.')};
+  const ld=document.createElement('script');ld.type='application/ld+json';ld.id='ld';ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Recipe",name:r.t,description:r.intro,author:{"@type":"Person",name:r.van||'Wendy'},recipeYield:r.p+' porties',recipeCuisine:l.naam,recipeIngredient:r.ing.map(s=>s.replace(/\|/g,' ').trim()),recipeInstructions:r.steps.map(s=>({"@type":"HowToStep",text:s[0]}))});document.getElementById('ld')?.remove();document.head.appendChild(ld);
+  scrollTo(0,0);
+}
+
+/* ---------- KOELKAST ---------- */
+function koelkast(){
+  let sel=new Set(store.get('kk',[]));
+  app.innerHTML=`<section class="band" style="background:var(--sun);color:#2a1a0c"><div class="w">
+   <h2>${T('kk_t')}</h2><p style="margin:0 0 14px;max-width:44em">${T('kk_p')}</p>
+   <input id="zk" type="search" placeholder="${T('kk_zoek')}" style="width:100%;max-width:420px;min-height:46px;border-radius:99px;border:0;padding:0 18px;margin-bottom:12px">
+   <div class="chips" id="kchips"></div>
+   <p style="margin-top:12px"><button class="btn sm" id="wis">${T('kk_wis')}</button></p></div></section>
+  <section class="band"><div class="w"><h2>${T('kk_3g')}</h2><div class="grid" id="kres"></div>
+   <h2 style="margin-top:30px">${T('kk_3s')}</h2><div class="grid" id="kres2"></div></div></section>`;
+  const chips=()=>{const q=$('#zk').value.toLowerCase();$('#kchips').innerHTML=KOELKAST.filter(k=>!q||k[1].toLowerCase().includes(q)).map(k=>`<button class="chip" data-t="${k[0]}" aria-pressed="${sel.has(k[0])}">${esc(k[1])}</button>`).join('')};
+  const has=t=>sel.has(t)||[...sel].some(q=>t.startsWith(q));const best=(list,all)=>list.map(x=>{const hit=x.tags.filter(has);return {x,hit,mis:x.tags.filter(t=>!has(t)),s:hit.length*10+hit.length/x.tags.length}}).filter(o=>all||o.hit.length).sort((a,b)=>b.s-a.s).slice(0,3);
+  const lab=t=>(KOELKAST.find(k=>k[0]===t)||[t,t])[1].toLowerCase();
+  const res=()=>{store.set('kk',[...sel]);
+    if(!sel.size){$('#kres').innerHTML=`<p class="note">${T('kk_leeg')}</p>`;$('#kres2').innerHTML='';return}
+    const a=best(RECEPTEN);let b=best(SMOOTHIES);if(!b.length){const m=new Date().getMonth(),nu=m<2||m==11?'winter':m<5?'lente':m<8?'zomer':'herfst';b=best(SMOOTHIES.filter(x=>x.seiz.includes(nu)),1)}
+    $('#kres').innerHTML=a.length?a.map(o=>`<div>${card(o.x)}<p class="note" style="margin:6px 4px">${T('kk_heb')} ${o.hit.map(lab).join(', ')}${o.mis.length?`<br>${T('kk_nodig')} ${o.mis.map(lab).join(', ')}`:''}</p></div>`).join(''):`<p class="note">${T('kk_geen_g')}</p>`;
+    $('#kres2').innerHTML=b.length?b.map(o=>`<a class="box" href="#smoothies" style="text-decoration:none"><h3>${esc(o.x.t)}</h3><p class="note" style="margin:0">${o.hit.length?`${T('kk_heb')} ${o.hit.map(lab).join(', ')}<br>`:''}${o.mis.length?`${T('kk_nodig')} ${o.mis.map(lab).join(', ')}`:''}</p></a>`).join(''):`<p class="note">${T('kk_geen_s')}</p>`;
+  };
+  $('#kchips').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);b.setAttribute('aria-pressed',sel.has(t));res()};
+  $('#zk').oninput=chips;$('#wis').onclick=()=>{sel.clear();chips();res()};chips();res();
+}
+
+/* ---------- SMOOTHIES ---------- */
+function smoothies(){
+  const mnd=new Date().getMonth(),nu=mnd<2||mnd==11?'winter':mnd<5?'lente':mnd<8?'zomer':'herfst';
+  let s=nu;
+  app.innerHTML=`<section class="band" style="background:var(--leaf);color:#fff"><div class="w">
+   <h2>${T('sm_t')}</h2><p style="max-width:46em;margin:0 0 14px">${T('sm_intro')}</p>
+   <div class="chips" id="sz">${['lente','zomer','herfst','winter'].map(x=>`<button class="chip" data-s="${x}">${T(x)}${x===nu?` (${T('nu')})`:''}</button>`).join('')}</div></div></section>
+  <section class="band"><div class="w"><div class="grid" id="sl" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))"></div></div></section>
+  <section class="band" style="background:var(--soft)"><div class="w"><h2>${T('water_t')}</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">${DRANKJES.map(d=>`<div class="box"><h3>${esc(d.t)}</h3>${d.video?`<video src="v/${d.video}.mp4" poster="v/${d.video}.jpg" controls playsinline preload="none" style="max-height:50vh;object-fit:contain;margin:6px 0">${subs(d.video)}</video>`:''}<p style="margin:0">${esc(d.tekst)}</p></div>`).join('')}</div></div></section>`;
+  const draw=()=>{[...$('#sz').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
+    $('#sl').innerHTML=SMOOTHIES.filter(x=>x.seiz.includes(s)).map(x=>`<div class="box"><h3>${esc(x.t)}</h3>${x.video?`<video src="v/${x.video}.mp4" poster="v/${x.video}.jpg" controls playsinline preload="none" style="max-height:50vh;object-fit:contain;margin:6px 0">${subs(x.video)}</video>`:''}<ul>${x.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><p><b>${T('zo')}</b> ${esc(x.hoe)}</p><p style="margin:0;background:var(--soft);border-radius:12px;padding:10px"><b>${T('waarom')}</b> ${esc(x.waarom)}</p></div>`).join('')};
+  $('#sz').onclick=e=>{const b=e.target.closest('[data-s]');if(b){s=b.dataset.s;draw()}};draw();
+}
+
+/* ---------- GEZOND ---------- */
+function gezond(){
+  const done=new Set(store.get('lvl',[]));
+  const link=id=>{const r=byId(id),x=sm(id);return r?`<a href="#r-${id}">${esc(r.t)}</a>`:x?`<a href="#smoothies">${esc(x.t)}</a>`:''};
+  const draw=()=>{
+  app.innerHTML=`<section class="band" style="background:var(--chili);color:#fff"><div class="w">
+   <h2>${T('gz_t')}</h2><p style="max-width:46em;margin:0 0 12px">${T('gz_p')}</p><p style="max-width:46em;margin:0 0 12px;background:rgba(0,0,0,.18);padding:10px 14px;border-radius:12px;font-weight:700">${T('gz_disc')}</p>
+   <div style="background:#ffffff33;border-radius:99px;height:16px;max-width:420px"><div style="background:var(--sun);height:100%;border-radius:99px;width:${done.size/GEZOND.length*100}%"></div></div>
+   <p style="font-weight:800"><bdi>${done.size}/${GEZOND.length}</bdi> ${T('gz_levels')}${done.size===GEZOND.length?' — 🏆':''}</p></div></section>
+  <section class="band"><div class="w" style="display:grid;gap:18px">
+   ${GEZOND.map(g=>`<article class="box" style="border-left:8px solid ${done.has(g.lvl)?'var(--leaf)':'var(--sun)'}">
+    <p class="note" style="margin:0;font-weight:800">${T('level')} <bdi>${g.lvl}</bdi></p><h3 style="font-size:28px">${esc(g.t)}</h3><p style="margin:2px 0 10px;font-weight:800;color:var(--mut)">${esc(g.kort)}</p>
+    ${g.uitleg.map(p=>`<p>${esc(p)}</p>`).join('')}
+    <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
+     <div style="background:var(--soft);border-radius:14px;padding:14px"><b>${T('gz_wet')}</b><p style="margin:6px 0 0">${esc(g.wetenschap)}</p></div>
+     <div style="background:var(--soft);border-radius:14px;padding:14px"><b>${T('gz_keuken')}</b><ul>${g.keuken.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></div>
+    </div>
+    <p><b>${T('gz_probeer')}</b> ${g.recepten.map(link).filter(Boolean).join(' · ')}</p>
+    <button class="chip" data-l="${g.lvl}" aria-pressed="${done.has(g.lvl)}">${done.has(g.lvl)?T('gz_gelezen'):T('gz_markeer')}</button>
+   </article>`).join('')}
+   ${(window.OVERIG||[]).filter(x=>x.type==='info').map(x=>`<article class="box" style="border-left:8px solid var(--leaf)"><p class="note" style="margin:0;font-weight:800">${T('extra')}</p><h3 style="font-size:26px">${esc(x.t)}</h3><p>${esc(x.kort)}</p>${(x.hoofd||[]).length?`<p style="margin-bottom:4px"><b>${T('gz_waar')}</b></p><ul>${x.hoofd.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}</article>`).join('')}
+  </div></section>`;
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const v=+b.dataset.l;done.has(v)?done.delete(v):done.add(v);store.set('lvl',[...done]);const y=scrollY;draw();scrollTo(0,y)});
+  };draw();
+}
+
+/* ---------- VERHAAL ---------- */
+function verhaal(){
+  const namen=[...new Set(RECEPTEN.map(r=>r.van).filter(v=>v&&!/^(Wendy|vriendin|vrienden|Instagram-inspiratie|Wendy's favoriet)$/.test(v)&&!/\s/.test(v.replace('Oma ',''))))];
+  app.innerHTML=`<section class="band" style="background:var(--sun);color:#2a1a0c"><div class="w" style="max-width:780px">
+   <h2>${T('vh_t')}</h2>
+   <p style="font-size:19px">Van jongs af aan keek Wendy in de keuken hoe de Tunesische gerechten van haar familie werden gemaakt. Hoeveelheden kreeg je niet: "alles gaat op gevoel en op smaak."</p>
+   <p>Haar familie aan moederskant komt uit Tunesië. Haar eerste erwtensoep maakte ze toen ze acht was, en vanaf haar twaalfde schreef ze gerechten op. Zo groeide het boek uit tot 160 pagina's, aangevuld met recepten van vrienden, collega's en familie.</p>
+   <p>"Gerechten waar een naam achter staat, van mezelf, mijn vrienden of familie, die heb ik uitvoerig geproefd en daar heb ik ontzettend van genoten." Nu kookt ze op twee pitten in haar camper, en filmt ze het, zodat jij kunt meekijken.</p>
+   <p style="font-weight:800">"Eten met je geliefden, familie, vrienden en je hebt een heel bijzonder feest. Daarom stond de deur altijd open voor iedereen die aan wilde schuiven."</p>
+  </div></section>
+  <section class="band"><div class="w"><h2>${T('vh_namen')}</h2><p class="lead">Vrienden, collega's en familie die hun lievelingsrecept gaven.</p>
+   <div class="chips">${namen.map(n=>`<span class="chip">${esc(n)}</span>`).join('')}</div></div></section>`;
+}
+
+
+/* ---------- KOOKMODUS ---------- */
+const CHEF=`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="72" r="34" fill="#f6c9a0"/><path d="M30 44c-10 0-14-16-2-20 2-12 18-14 24-6 6-10 24-8 26 4 12-2 16 16 4 22z" fill="#fff" stroke="#e8dccb" stroke-width="2"/><rect x="34" y="40" width="52" height="12" rx="4" fill="#fff" stroke="#e8dccb" stroke-width="2"/><path d="M27 70c0-22 12-20 12-20s-8 30 6 44c-14-2-18-12-18-24zM93 70c0-22-12-20-12-20s8 30-6 44c14-2 18-12 18-24z" fill="#3b2314"/><circle cx="48" cy="72" r="4" fill="#2a1a0c"/><circle cx="72" cy="72" r="4" fill="#2a1a0c"/><path d="M48 86q12 10 24 0" stroke="#b8321e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="40" cy="82" r="5" fill="#f2a08a" opacity=".6"/><circle cx="80" cy="82" r="5" fill="#f2a08a" opacity=".6"/></svg>`;
+function kookmodus(r,n){
+  const k=n/r.p;
+  const stappen=[{t:T('km_klaar'),lijst:r.ing.map(s=>ingLine(s,k)),v:''},...r.steps.map(s=>({t:s[0],v:s[1]})),{t:T('km_eet')+(r.tip?' Tip: '+r.tip:''),v:'',eind:true}];
+  let i=0,timer=null,lock=null,praat=store.get('praat',false);
+  const ov=document.createElement('div');ov.id='km';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Kookmodus '+r.t);
+  ov.innerHTML=`<style>#km input[type=checkbox]{appearance:none;-webkit-appearance:none;width:30px;height:30px;border:3px solid #c9b8a0;border-radius:8px;background:#fff;flex:none;vertical-align:middle;margin-inline-end:10px}#km input[type=checkbox]:checked{background:#1e7a46;border-color:#1e7a46;box-shadow:inset 0 0 0 4px #fff}#km{position:fixed;inset:0;z-index:50;background:#1b120a;color:#fff8ec;display:flex;flex-direction:column}#km header{display:flex;align-items:center;gap:10px;padding:10px 14px}#km .x{margin-inline-start:auto;background:#ffffff22;color:#fff;border:0;border-radius:99px;min-width:46px;min-height:46px;font-size:22px}#km .dots{display:flex;gap:6px;padding:0 14px}#km .dots i{flex:1;height:6px;border-radius:9px;background:#ffffff33}#km .dots i.on{background:var(--sun)}#km .body{flex:1;overflow:auto;padding:14px 16px;display:grid;gap:14px;align-content:start;max-width:900px;width:100%;margin:0 auto}#km video{max-height:40vh;object-fit:contain}#km .chef{display:flex;gap:12px;align-items:flex-start}#km .chef svg{width:68px;flex:none;animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}#km .bub{background:#fff8ec;color:#2a1a0c;border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:clamp(19px,4.6vw,26px);line-height:1.35;font-weight:700}#km .bub ul{margin:0;padding-inline-start:20px;font-size:18px}#km .bub li{margin:5px 0}#km .bub label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}#km .bub input{width:22px;height:22px;margin-top:3px;flex:none}#km footer{display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#2a1a0c}#km footer .btn{flex:1;justify-content:center;font-size:19px;min-height:56px}#km .tools{display:flex;flex-wrap:wrap;gap:8px}#km .tools button{background:#ffffff1f;color:#fff;border:0;border-radius:99px;min-height:46px;padding:8px 16px;font-weight:800}#km .tools button[aria-pressed=true]{background:var(--leaf)}#km .tm{font:800 34px "Baloo 2",sans-serif;color:var(--sun)}</style>
+   <header><b style="font:800 20px 'Baloo 2',sans-serif">${esc(r.t)}</b><button class="x" aria-label="Kookmodus sluiten">✕</button></header>
+   <div class="dots">${stappen.map(()=>'<i></i>').join('')}</div>
+   <div class="body" id="kmb"></div>
+   <footer><button class="btn alt" id="kmv">${T('km_terug')}</button><button class="btn" id="kmn" style="background:var(--sun);color:#2a1a0c">${T('km_volgende')}</button></footer>`;
+  document.body.appendChild(ov);document.body.style.overflow='hidden';
+  try{navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{})}catch(e){}
+  const spreek=t=>{try{speechSynthesis.cancel();if(!praat)return;const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang=VOICE[LANG]||'nl-NL';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(LANG));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+  const piep=()=>{try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.3,a.currentTime+d);o.start(a.currentTime+d);o.stop(a.currentTime+d+.25)})}catch(e){};try{navigator.vibrate?.([300,150,300])}catch(e){}};
+  const minuten=t=>{const m=t.match(/(\d+)(?:\s*[–-]\s*(\d+))?\s*(min|minuten|minuutje|uur)/i);if(!m)return 0;const n=+(m[2]||m[1]);return /uur/i.test(m[3])?n*60:n};
+  const draw=()=>{clearInterval(timer);const s=stappen[i];
+    ov.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j<=i));
+    const mins=s.eind||s.lijst?0:minuten(s.t||'');
+    $('#kmb').innerHTML=`${s.v?`<video src="v/${s.v}.mp4" poster="v/${s.v}.jpg" controls playsinline autoplay></video>`:''}
+     <div class="chef">${CHEF}<div class="bub">${s.lijst?`<p style="margin:0 0 8px">${esc(s.t)} (${n} ${esc(r.eenheid||T('pers'))}):</p><ul style="list-style:none;padding:0">${s.lijst.map((l,j)=>`<li><label><input type="checkbox"><span>${l}</span></label></li>`).join('')}</ul>`:`<span style="opacity:.6;font-size:15px">${s.eind?'🎉':`${T('km_stap')} ${i} ${T('km_van')} ${stappen.length-2}`}</span><br>${esc(s.t)}`}</div></div>
+     <div class="tools"><button id="kmp" aria-pressed="${praat}">${T('km_lees')}</button>${mins?`<button id="kmt">${T('km_timer')} ${mins} min</button><span class="tm" id="kmtv"></span>`:''}${s.v?'':''}</div>`;
+    $('#kmv').disabled=i===0;$('#kmn').textContent=s.eind?T('km_sluiten'):T('km_volgende');
+    $('#kmp').onclick=e=>{praat=!praat;store.set('praat',praat);e.currentTarget.setAttribute('aria-pressed',praat);praat?spreek(s.lijst?T('km_klaar'):s.t):speechSynthesis.cancel()};
+    if($('#kmt'))$('#kmt').onclick=()=>{let left=mins*60;clearInterval(timer);const show=()=>{const el=$('#kmtv');if(el)el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};show();timer=setInterval(()=>{left--;show();if(left<=0){clearInterval(timer);piep();const el=$('#kmtv');if(el)el.textContent='Klaar! ⏰'}},1000)};
+    spreek(s.lijst?T('km_klaar'):s.t);
+  };
+  const sluit=()=>{clearInterval(timer);try{speechSynthesis.cancel()}catch(e){};try{lock?.release()}catch(e){};ov.remove();document.body.style.overflow='';removeEventListener('keydown',key);removeEventListener('hashchange',sluit)};
+  const next=()=>{if(stappen[i].eind)return sluit();i++;draw()},prev=()=>{if(i>0){i--;draw()}};
+  const key=e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();if(e.key==='Escape')sluit()};addEventListener('keydown',key);addEventListener('hashchange',sluit);
+  let x0=null;ov.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});ov.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>70&&!e.target.closest('video'))dx<0?next():prev();x0=null});
+  ov.querySelector('.x').onclick=sluit;$('#kmn').onclick=next;$('#kmv').onclick=prev;draw();
+}
+
+
+/* ---------- INSPIRATIE (Ottolenghi & andere koks) ---------- */
+function inspiratie(){
+  const O=(window.OTTO||[]).filter(x=>!byId(x.id)),B=(window.OVERIG||[]).filter(x=>x.type==='bron');
+  const kaart=x=>`<article class="box" style="display:flex;flex-direction:column;gap:6px"><h3>${esc(x.t)}</h3>${x.orig?`<p class="note" style="margin:0">${esc(x.orig)}</p>`:''}<p style="margin:0">${esc(x.kort)}</p>${(x.hoofd||[]).length?`<p style="margin:0" class="note"><b>${T('hoofding')}</b> ${x.hoofd.map(esc).join(', ')}</p>`:''}<div class="meta">${x.bron?`<span class="pill">${esc(x.bron)}</span>`:''}${x.boek?`<span class="pill">${esc(x.boek)}</span>`:''}${x.glutenvrij?'<span class="pill">glutenvrij</span>':''}</div>${x.link?`<a class="btn sm alt" style="border:2px solid var(--line);align-self:flex-start" href="${esc(x.link)}">${T('orig')}</a>`:''}</article>`;
+  app.innerHTML=`<header class="hero" style="background:#2c3e50;color:#fff"><div class="w" style="grid-template-columns:1fr"><div><h1>Inspiratie</h1><p style="max-width:44em">Gerechten van koks en websites waar Wendy fan van is. Hier staat in het kort wat het is, met een link naar het originele recept. Zodra Wendy er zelf een maakt en filmt, wordt het een eigen recept in het kookboek.</p></div></div></header>
+  <section class="band"><div class="w"><h2>Ottolenghi ${O.length?`<span class="note">(${O.length})</span>`:''}</h2><p class="lead">Midden-Oosterse smaken die prachtig passen bij oma's keuken.</p>
+   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">${O.length?O.map(kaart).join(''):'<p class="note">Wordt nog aangevuld.</p>'}</div></div></section>
+  ${B.length?`<section class="band" style="background:var(--soft)"><div class="w"><h2>Andere koks & websites <span class="note">(${B.length})</span></h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">${B.map(kaart).join('')}</div></div></section>`:''}`;
+}
+async function laadExtra(){
+  const get=f=>fetch(f).then(r=>r.ok?r.json():[]).catch(()=>[]);
+  const [o,x]=await Promise.all([get('otto.json'),get('overig.json')]);
+  window.OTTO=Array.isArray(o)?o:[];window.OVERIG=Array.isArray(x)?x:[];
+  const catLand={ontbijt:'bak',brood:'bak',bakken:'bak',snack:'bak',drank:'bak',lunch:'soep',salade:'soep',soep:'soep',hoofd:'wereld'};
+  OVERIG.filter(e=>e.type==='eigen'&&e.ing&&e.steps).forEach(e=>{if(byId(e.id))return;RECEPTEN.push({id:e.id,t:e.t,land:catLand[e.cat]||'bak',van:e.bron&&e.bron!=='Wendy/vrienden'?e.bron:'vrienden',p:e.p||4,tijd:e.tijd||'',prijs:1,intro:e.kort||'',tags:[],ing:e.ing,gear:[],steps:e.steps.map(t=>[t,'']),check:[...(e.glutenvrij?['Glutenvrij recept.']:[]),...(/Natuurhoekje|Liebete|Folkersma/.test(e.bron||'')?['Recept van '+e.bron+'. Wendy vraagt nog even of het hier mag staan.']:[])]})});
+}
+
+
+/* ---------- TALEN ---------- */
+let LANG=store.get('taal','nl'),PACK=null,UI={},UI_NL={};
+/* ---------- ONDERTITELS (v/<naam>.<taal>.vtt) ---------- */
+const SUBS=new Set(["harira-wendy","aard1", "aard2", "camper1", "camper2", "camper3", "camper4", "camper5", "cocktail", "faj1", "faj2", "faj3", "faj4", "gamba", "hofstraat", "kipgaar", "kipragout", "porto", "rijst", "sambal", "smoothie", "tonijn", "zk1", "zk2", "zk3", "zk4"]);
+const SUBLANG={nl:'Nederlands',en:'English',it:'Italiano',es:'Español',de:'Deutsch',fr:'Français',ar:'العربية'};
+function subs(n,def=true){if(!SUBS.has(n))return'';const cur=SUBLANG[LANG]?LANG:'nl';return Object.keys(SUBLANG).map(l=>`<track kind="subtitles" src="v/${n}.${l}.vtt" srclang="${l}" label="${SUBLANG[l]}"${def&&l===cur?' default':''}>`).join('')}
+const VOICE={nl:'nl-NL',en:'en-GB',ar:'ar-SA',es:'es-ES',de:'de-DE',fr:'fr-FR',it:'it-IT'};
+const T=k=>(PACK&&PACK.ui&&PACK.ui[k])||UI_NL[k]||k;
+let ORIG=null;
+function snapshot(){ORIG=JSON.parse(JSON.stringify({R:RECEPTEN,L:LANDEN,H:HOEKEN,S:SMOOTHIES,D:DRANKJES,G:GEZOND,W:WINKELS,O:window.OTTO||[],X:window.OVERIG||[]}))}
+function restore(){const c=JSON.parse(JSON.stringify(ORIG));RECEPTEN.splice(0,RECEPTEN.length,...c.R);LANDEN.splice(0,LANDEN.length,...c.L);HOEKEN.splice(0,HOEKEN.length,...c.H);SMOOTHIES.splice(0,SMOOTHIES.length,...c.S);DRANKJES.splice(0,DRANKJES.length,...c.D);GEZOND.splice(0,GEZOND.length,...c.G);Object.assign(WINKELS,c.W);WINKELS.ma=WINKELS.tn;window.OTTO=c.O;window.OVERIG=c.X}
+const put=(o,k,v)=>{if(v!=null&&v!=='')o[k]=v};
+function overlay(P){
+  RECEPTEN.forEach(r=>{const x=P.r&&P.r[r.id];if(!x)return;put(r,'t',x.t);put(r,'intro',x.intro);put(r,'tip',x.tip);
+    if(Array.isArray(x.ing)&&x.ing.length===r.ing.length)r.ing=x.ing;if(Array.isArray(x.gear)&&x.gear.length===(r.gear||[]).length)r.gear=x.gear;
+    if(Array.isArray(x.steps))x.steps.forEach((t,i)=>{if(r.steps[i]&&t)r.steps[i][0]=t});if(Array.isArray(x.check)&&r.check&&x.check.length===r.check.length)r.check=x.check});
+  LANDEN.forEach(l=>{const x=P.landen&&P.landen[l.id];if(x){put(l,'naam',x.naam);put(l,'sub',x.sub);put(l,'intro',x.intro)}});
+  HOEKEN.forEach(l=>{const x=P.hoeken&&P.hoeken[l.id];if(x){put(l,'naam',x.naam);put(l,'sub',x.sub);put(l,'intro',x.intro)}});
+  SMOOTHIES.forEach(m=>{const x=P.s&&P.s[m.id];if(!x)return;put(m,'t',x.t);put(m,'hoe',x.hoe);put(m,'waarom',x.waarom);if(Array.isArray(x.ing)&&x.ing.length===m.ing.length)m.ing=x.ing});
+  (P.d||[]).forEach((x,i)=>{if(DRANKJES[i]){put(DRANKJES[i],'t',x.t);put(DRANKJES[i],'tekst',x.tekst)}});
+  GEZOND.forEach(g=>{const x=P.g&&P.g[g.lvl];if(!x)return;['t','kort','wetenschap'].forEach(k=>put(g,k,x[k]));if(Array.isArray(x.uitleg))g.uitleg=x.uitleg;if(Array.isArray(x.keuken))g.keuken=x.keuken});
+  [...(window.OTTO||[]),...(window.OVERIG||[])].forEach(e=>{const x=P.x&&P.x[e.id];if(x){put(e,'t',x.t);put(e,'kort',x.kort);if(Array.isArray(x.hoofd)&&e.hoofd&&x.hoofd.length===e.hoofd.length)e.hoofd=x.hoofd}});
+  Object.keys(P.w||{}).forEach(k=>{if(WINKELS[k]&&P.w[k].tip)WINKELS[k]={...WINKELS[k],tip:P.w[k].tip}});
+}
+async function zetTaal(code){
+  LANG=code;store.set('taal',code);$('#taal').value=code;
+  if(!ORIG)snapshot();restore();PACK=null;
+  if(code!=='nl'){try{PACK=await fetch('i18n/'+code+'.json').then(r=>r.ok?r.json():null)}catch(e){PACK=null}if(PACK)overlay(PACK);else{LANG='nl'}}
+  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=T(el.dataset.i18n));
+  route();
+}
+$('#taal').onchange=e=>zetTaal(e.target.value);
+
+/* ---------- ROUTER ---------- */
+function route(){
+  const h=location.hash.slice(1)||'home';
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(h.startsWith('r-')||h.startsWith('land-')||h.startsWith('hoek-')?'recepten':h)));
+  if(!h.startsWith('r-'))document.getElementById('ld')?.remove();
+  if(h.startsWith('r-'))return recept(h.slice(2));
+  if(h.startsWith('land-')){lijst(h.slice(5));return scrollTo(0,0)}
+  if(h.startsWith('hoek-')){hoek(h.slice(5));return scrollTo(0,0)}
+  ({home,recepten:()=>lijst(),koelkast,smoothies,gezond,verhaal,inspiratie}[h]||home)();scrollTo(0,0);
+}
+addEventListener('hashchange',route);Promise.all([laadExtra(),fetch('i18n/ui-nl.json').then(r=>r.json()).then(j=>UI_NL=j).catch(()=>{})]).then(()=>{snapshot();zetTaal(LANG)});
+addEventListener('claude:export',e=>e.detail.setRows('#app',RECEPTEN.map(r=>({Recept:r.t,Keuken:land(r.land).naam,Personen:r.p,Tijd:r.tijd,Van:r.van||'',Ingrediënten:r.ing.map(s=>s.replace(/\|/g,' ').trim()).join('; ')}))));
+}
+</script>
+</body>
+</html>

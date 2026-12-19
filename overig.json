@@ -1,0 +1,661 @@
+[
+ {
+  "id": "x-noorse-eiercrackers",
+  "type": "eigen",
+  "t": "Noorse zaden-'briks' (zachte crackers)",
+  "cat": "brood",
+  "glutenvrij": true,
+  "kort": "Zachte zadencrackers van ei, pitten en noten – gluten- en zuivelvrij, snel klaar en goed in te vriezen.",
+  "hoofd": [
+   "eieren",
+   "zonnebloempitten",
+   "lijnzaad",
+   "sesamzaad",
+   "walnoten"
+  ],
+  "bron": "Wendy/vrienden (Noorse broden & crackers)",
+  "link": "",
+  "p": 20,
+  "tijd": "25 min",
+  "ing": [
+   "5||eieren",
+   "250|ml|zonnebloempitten",
+   "250|ml|geplet lijnzaad",
+   "250|ml|sesamzaad",
+   "250|ml|gehakte walnoten (of andere noten)",
+   "1|tl|zout"
+  ],
+  "steps": [
+   "Verwarm de oven voor op 190 °C.",
+   "Klop de eieren los en meng de rest van de ingrediënten erdoor.",
+   "Smeer het mengsel uit op een bakplaat met bakpapier.",
+   "Bak in het midden van de oven 10–15 minuten.",
+   "Snijd voorzichtig in rechthoekjes.",
+   "Bewaar 4–5 dagen in de koelkast of vries in; ontdooien duurt maar een paar minuten."
+  ]
+ },
+ {
+  "id": "x-knekkebrod",
+  "type": "eigen",
+  "t": "Knäckebröd met sesam en amandel",
+  "cat": "brood",
+  "glutenvrij": true,
+  "kort": "Krokant zadenknäckebröd zonder meel. Met oregano erover krijg je een pizzasmaakje.",
+  "hoofd": [
+   "sesamzaad",
+   "lijnzaad",
+   "amandelmeel",
+   "psylliumvezel"
+  ],
+  "bron": "Wendy/vrienden (Noorse broden & crackers)",
+  "link": "",
+  "p": 15,
+  "tijd": "50 min",
+  "ing": [
+   "100|g|sesamzaad",
+   "25|g|lijnzaad",
+   "50|g|gemalen amandelen (amandelmeel)",
+   "1|el|psylliumvezels (vlozaad)",
+   "0.25|tl|zout",
+   "250|ml|water",
+   "||eventueel 1 tl gedroogde oregano"
+  ],
+  "steps": [
+   "Roer alle ingrediënten in een kom en laat 5 minuten zwellen. Voeg wat water toe als het te droog is.",
+   "Verwarm de oven voor op 160 °C hete lucht.",
+   "Spreid het mengsel dun uit op een bakplaat met bakpapier en snijd rechthoeken met een pizzaroller of mes.",
+   "Bestrooi eventueel met oregano.",
+   "Bak 30–40 minuten in het midden van de oven en laat afkoelen op een rooster."
+  ]
+ },
+ {
+  "id": "x-friendly-crackers",
+  "type": "eigen",
+  "t": "Maagvriendelijke zadencrackers",
+  "cat": "brood",
+  "glutenvrij": true,
+  "kort": "Ongeveer 30 dunne, knapperige crackers van pitten en amandelmeel – zacht voor de maag.",
+  "hoofd": [
+   "pompoenpitten",
+   "zonnebloempitten",
+   "sesamzaad",
+   "amandelmeel"
+  ],
+  "bron": "Wendy/vrienden (Noorse broden & crackers)",
+  "link": "",
+  "p": 30,
+  "tijd": "1 uur 20 min",
+  "ing": [
+   "100|ml|pompoenpitten",
+   "250|ml|zonnebloempitten",
+   "200|ml|sesamzaad",
+   "200|ml|amandelmeel",
+   "2|el|psylliumvezels",
+   "0.5|tl|zout",
+   "||kruiden naar smaak (bijv. oregano)",
+   "500|ml|water"
+  ],
+  "steps": [
+   "Verwarm de oven voor op 160 °C.",
+   "Meng eerst alle droge ingrediënten en roer dan het water erdoor.",
+   "Verdeel over twee bakplaten met bakpapier en druk met je handen overal even dun uit.",
+   "Bak beide platen tegelijk; wissel halverwege van plek.",
+   "Snijd halverwege de crackers met een pizzaroller en bak verder.",
+   "Totale baktijd 65–70 minuten; breek ze daarna in stukken."
+  ]
+ },
+ {
+  "id": "x-licht-kokosbrood",
+  "type": "eigen",
+  "t": "Licht kokos-amandelbrood",
+  "cat": "brood",
+  "glutenvrij": true,
+  "kort": "Zacht, licht zoetig brood van kokos- en amandelmeel. Heerlijk met zelfgemaakte jam.",
+  "hoofd": [
+   "eieren",
+   "kokosmeel",
+   "amandelmeel",
+   "boter"
+  ],
+  "bron": "Wendy/vrienden (Noorse broden & crackers)",
+  "link": "",
+  "p": 1,
+  "tijd": "55 min",
+  "ing": [
+   "10||eieren",
+   "150|ml|kokosmeel",
+   "50|ml|amandelmeel",
+   "2|tl|bakpoeder",
+   "100|g|ongezouten boter"
+  ],
+  "steps": [
+   "Smelt de boter en laat afkoelen. Verwarm de oven voor op 175 °C.",
+   "Klop de eieren los.",
+   "Meng de droge ingrediënten en klop ze door de eieren.",
+   "Roer alles door de nog vloeibare boter.",
+   "Bekleed een bakvorm van 1,5 liter met bakpapier en giet het beslag erin.",
+   "Bak 40 minuten in het midden van de oven."
+  ]
+ },
+ {
+  "id": "x-koolhydraatarm-zadenbrood",
+  "type": "eigen",
+  "t": "Koolhydraatarm zadenbrood",
+  "cat": "brood",
+  "glutenvrij": true,
+  "kort": "Stevig brood vol zaden met crème fraîche of kwark – glutenvrij (gebruik glutenvrije haverzemelen).",
+  "hoofd": [
+   "eieren",
+   "kwark",
+   "lijnzaad",
+   "haverzemelen",
+   "zonnebloempitten"
+  ],
+  "bron": "Wendy/vrienden (Noorse broden & crackers)",
+  "link": "",
+  "p": 1,
+  "tijd": "1 uur 5 min",
+  "ing": [
+   "4||eieren (bij voorkeur biologisch)",
+   "250|ml|crème fraîche of kwark",
+   "3|el|koudgeperste olijfolie of koolzaadolie",
+   "1|el|bakpoeder",
+   "0.5|tl|zout",
+   "50|g|geplet lijnzaad",
+   "60|g|(glutenvrije) haverzemelen",
+   "50|g|sesamzaad",
+   "50|g|zonnebloempitten"
+  ],
+  "steps": [
+   "Verwarm de oven voor op 180 °C.",
+   "Klop de eieren met de crème fraîche of kwark en de olie.",
+   "Voeg de droge ingrediënten toe en klop goed door: het beslag moet zo dik zijn als pap. Te dun? Voeg wat zaden of zemelen toe.",
+   "Bekleed een broodvorm (30 x 12 cm) met bakpapier – belangrijk!",
+   "Giet het beslag erin en bak 55 minuten op de onderste richel (dubbele portie: 10 minuten langer)."
+  ]
+ },
+ {
+  "id": "x-cottage-cheese-zadenbrood",
+  "type": "eigen",
+  "t": "Zadenbrood met cottage cheese",
+  "cat": "brood",
+  "glutenvrij": true,
+  "kort": "Smeuïg notenbrood met cottage cheese en kokosolie; blijft een week goed in de koelkast en is geroosterd top.",
+  "hoofd": [
+   "cottage cheese",
+   "eieren",
+   "lijnzaad",
+   "walnoten",
+   "kokosolie"
+  ],
+  "bron": "Wendy/vrienden (Noorse broden & crackers)",
+  "link": "",
+  "p": 1,
+  "tijd": "1 uur 30 min",
+  "ing": [
+   "2||eieren",
+   "1|beker|cottage cheese",
+   "4|el|lijnzaad",
+   "4|el|(glutenvrije) havermout",
+   "4|el|amandelmeel",
+   "100|ml|sesamzaad",
+   "100|ml|zonnebloempitten",
+   "1|tl|zout",
+   "1.5|tl|bakpoeder",
+   "50|g|grof gehakte walnoten",
+   "3|el|kokosolie (reukloos)"
+  ],
+  "steps": [
+   "Verwarm de oven voor op 210 °C.",
+   "Mix cottage cheese en eieren met een staafmixer of roer heel goed.",
+   "Roer de rest van de ingrediënten er met een lepel door. Te los? Voeg zonnebloempitten toe.",
+   "Giet in een bakblik met bakpapier en bestrijk de bovenkant met water.",
+   "Bak 70–80 minuten onderin de oven.",
+   "Bewaar in de koelkast (± 1 week)."
+  ]
+ },
+ {
+  "id": "x-teffbrood",
+  "type": "eigen",
+  "t": "Teff-boekweitbrood",
+  "cat": "brood",
+  "glutenvrij": true,
+  "kort": "Glutenvrij brood van teff-, boekweit- en rijstmeel dat eindelijk niet klef is – de kinderen vroegen om meer!",
+  "hoofd": [
+   "teffmeel",
+   "boekweitmeel",
+   "rijstmeel",
+   "eieren"
+  ],
+  "bron": "Wendy/vrienden (Noorse broden & crackers)",
+  "link": "",
+  "p": 1,
+  "tijd": "1 uur 30 min",
+  "ing": [
+   "150|g|witte (of bruine) teffmeel",
+   "120|g|boekweitmeel",
+   "30|g|boekweitgrutten",
+   "175|g|rijstmeel",
+   "20|g|voedingsvezel (bijv. Fibrex)",
+   "40|g|roomboter",
+   "4||eieren",
+   "2|el|wijnsteenbakpoeder",
+   "||water of bruisend water, op gevoel"
+  ],
+  "steps": [
+   "Doe alles in de keukenmachine en voeg op gevoel water toe tot een klef deeg.",
+   "Vet een bakblik in en verwarm de oven voor op 75 °C.",
+   "Bak het brood eerst 30 minuten op 75 °C.",
+   "Zet de oven daarna op 175 °C en bak nog 50 minuten.",
+   "Het lekkerst nog een beetje warm!"
+  ]
+ },
+ {
+  "id": "x-kokosmakronen",
+  "type": "eigen",
+  "t": "Kokosmakronen",
+  "cat": "bakken",
+  "glutenvrij": true,
+  "kort": "Makkelijke koekjes van maar twee ingrediënten: eiwit en kokos. Variatie: rasp er pure chocolade door.",
+  "hoofd": [
+   "kokosrasp",
+   "eiwit"
+  ],
+  "bron": "Wendy/vrienden (Noorse broden & crackers)",
+  "link": "",
+  "p": 12,
+  "tijd": "30 min",
+  "ing": [
+   "100|g|kokosrasp of kokosschaafsel (bio)",
+   "2||eiwitten",
+   "||stevia naar smaak (optioneel)",
+   "||eventueel pure chocolade (>72%), geraspt"
+  ],
+  "steps": [
+   "Verwarm de oven voor op 160 °C.",
+   "Klop de eiwitten stijf en spatel de kokos (en eventueel stevia of chocolade) erdoor.",
+   "Schep bergjes op een bakplaat met bakpapier.",
+   "Bak 15–20 minuten tot ze bruin kleuren."
+  ]
+ },
+ {
+  "id": "x-amandelbrood",
+  "type": "eigen",
+  "t": "Amandelbrood met kaneel",
+  "cat": "brood",
+  "glutenvrij": true,
+  "kort": "Zuivelvrij brood van amandelmeel en sojayoghurt met een vleugje kaneel.",
+  "hoofd": [
+   "amandelmeel",
+   "kokosolie",
+   "sojayoghurt",
+   "eieren",
+   "kaneel"
+  ],
+  "bron": "Wendy/vrienden (Noorse broden & crackers)",
+  "link": "",
+  "p": 1,
+  "tijd": "1 uur 10 min",
+  "ing": [
+   "250|g|amandelmeel",
+   "30|g|kokosolie",
+   "2||eieren",
+   "150|ml|sojayoghurt naturel",
+   "1|tl|zuiveringszout",
+   "||snufje zout",
+   "1|tl|kaneel (of iets meer, proeven)"
+  ],
+  "steps": [
+   "Verwarm de oven voor op 140 °C.",
+   "Mix kokosolie, eieren, kaneel, zout en sojayoghurt.",
+   "Mix het amandelmeel erdoor en als laatste het zuiveringszout.",
+   "Doe in een bakblik met bakpapier.",
+   "Bak ongeveer een uur; controleer met een satéprikker en bak eventueel iets langer."
+  ]
+ },
+ {
+  "id": "x-kruidkoek-amandelmeel",
+  "type": "eigen",
+  "t": "Kruidkoek van amandelmeel",
+  "cat": "bakken",
+  "glutenvrij": true,
+  "kort": "Kruidige koek met koffie, cacao en speculaasachtige specerijen, gezoet met stevia.",
+  "hoofd": [
+   "amandelmeel",
+   "eieren",
+   "boter",
+   "kaneel",
+   "koffie"
+  ],
+  "bron": "Wendy/vrienden (Noorse broden & crackers)",
+  "link": "",
+  "p": 12,
+  "tijd": "45 min",
+  "ing": [
+   "500|g|amandelmeel",
+   "125|g|boter op kamertemperatuur",
+   "4||eieren",
+   "1|el|cacaopoeder",
+   "1.5|tl|kaneel",
+   "0.5|tl|nootmuskaat",
+   "||mespuntje gemalen kruidnagel",
+   "||stevia naar smaak (± 7 kleine theelepeltjes)",
+   "0.5|tl|zout",
+   "2|tl|wijnsteenbakpoeder",
+   "180|ml|koffie op kamertemperatuur"
+  ],
+  "steps": [
+   "Verwarm de oven voor op 180 °C en vet een bakvorm in of bekleed met bakpapier.",
+   "Klop de boter licht en luchtig.",
+   "Meng de kruiden, stevia, cacao en zout erdoor.",
+   "Klop de eieren erdoor.",
+   "Roer het amandelmeel met het bakpoeder en de koffie erdoor.",
+   "Giet in de vorm en bak ± 30 minuten, tot een prikker er schoon uitkomt."
+  ]
+ },
+ {
+  "id": "x-ontbijtcrumble",
+  "type": "eigen",
+  "t": "Ontbijtcrumble met appel en abrikoos",
+  "cat": "ontbijt",
+  "glutenvrij": false,
+  "kort": "Warme appelcrumble als ontbijt, met havermout, honing en kokosolie. Lekker met Griekse yoghurt.",
+  "hoofd": [
+   "appel",
+   "gedroogde abrikozen",
+   "havermout",
+   "honing",
+   "kokosolie"
+  ],
+  "bron": "Wendy/vrienden",
+  "link": "",
+  "p": 1,
+  "tijd": "30 min",
+  "ing": [
+   "1||appel (liefst goudreinet)",
+   "2||gedroogde abrikozen",
+   "||kaneel",
+   "1|el|kokosolie",
+   "1|el|honing",
+   "6|el|havermout"
+  ],
+  "steps": [
+   "Verwarm de oven voor op 200 °C.",
+   "Schil de appel, haal het klokhuis eruit en snijd in stukjes. Snijd de abrikozen klein.",
+   "Doe appel, abrikoos en kaneel in een ovenschaaltje.",
+   "Smelt kokosolie en honing in een steelpan en roer de havermout erdoor.",
+   "Verdeel over het fruit en bak 20 minuten.",
+   "Serveer met een schep Griekse yoghurt. Variatie: rozijnen i.p.v. abrikozen, of een deel noten i.p.v. havermout."
+  ]
+ },
+ {
+  "id": "x-amandel-pizzabodem",
+  "type": "bron",
+  "t": "Pizzabodem van amandelmeel",
+  "cat": "brood",
+  "glutenvrij": true,
+  "kort": "Glutenvrije pizzabodem van amandelmeel, ei, olijfolie en oregano; eerst kort voorbakken, dan beleggen. Doorgegeven door een vriendin.",
+  "hoofd": [
+   "amandelmeel",
+   "ei",
+   "olijfolie",
+   "oregano"
+  ],
+  "bron": "Elana's Pantry (via vriendin)",
+  "link": "https://www.elanaspantry.com/gluten-free-pizza-crust-video/"
+ },
+ {
+  "id": "x-maisbrood-pruim-walnoot",
+  "type": "bron",
+  "t": "Maïsbrood met pruimen en walnoten",
+  "cat": "brood",
+  "glutenvrij": true,
+  "kort": "Platte koek van polenta met honing, pruimen en walnoten uit de oven.",
+  "hoofd": [
+   "polenta",
+   "pruimen",
+   "walnoten",
+   "honing",
+   "olijfolie"
+  ],
+  "bron": "wiebaktmee.nl",
+  "link": ""
+ },
+ {
+  "id": "x-rm-zoete-aardappel-boontjes",
+  "type": "bron",
+  "t": "Zoete aardappel met boontjes en broccoli",
+  "cat": "hoofd",
+  "glutenvrij": true,
+  "kort": "Geroosterde zoete aardappel met gestoomde groente, cashews, munt en yoghurt.",
+  "hoofd": [
+   "zoete aardappel",
+   "sperziebonen",
+   "broccoli",
+   "cashewnoten",
+   "Griekse yoghurt"
+  ],
+  "bron": "Receptenmaker (Fleur)",
+  "link": "https://www.receptenmaker.com"
+ },
+ {
+  "id": "x-rm-broccoli-kip-gorgonzola",
+  "type": "bron",
+  "t": "Salade met broccoli, kip en gorgonzola",
+  "cat": "salade",
+  "glutenvrij": true,
+  "kort": "Stevige salade met gepocheerde kip, broccoli, rucola, walnoten en gorgonzola.",
+  "hoofd": [
+   "kipfilet",
+   "broccoli",
+   "rucola",
+   "walnoten",
+   "gorgonzola"
+  ],
+  "bron": "Receptenmaker",
+  "link": "https://www.receptenmaker.com"
+ },
+ {
+  "id": "x-rm-kip-bloemkoolrijst-linzen",
+  "type": "bron",
+  "t": "Malse kip met bloemkoolrijst, linzen en Parmezaan",
+  "cat": "hoofd",
+  "glutenvrij": true,
+  "kort": "Platgeslagen kip met een Parmezaan-kruidenkorstje op bloemkoolrijst met linzen.",
+  "hoofd": [
+   "kipdijfilet",
+   "bloemkoolrijst",
+   "linzen",
+   "Parmezaanse kaas",
+   "citroen"
+  ],
+  "bron": "Receptenmaker",
+  "link": "https://www.receptenmaker.com"
+ },
+ {
+  "id": "x-rm-marokkaanse-bloemkoolrijst",
+  "type": "bron",
+  "t": "Marokkaans gekruide bloemkoolrijst met feta",
+  "cat": "salade",
+  "glutenvrij": true,
+  "kort": "Frisse bloemkoolrijst met kerrie, komijn, tomaatjes, maïs, munt en feta; desgewenst met witvis.",
+  "hoofd": [
+   "bloemkoolrijst",
+   "feta",
+   "tomaatjes",
+   "maïs",
+   "munt"
+  ],
+  "bron": "Receptenmaker (Fleur)",
+  "link": "https://www.receptenmaker.com"
+ },
+ {
+  "id": "x-rm-rode-biet-geitenkaas",
+  "type": "bron",
+  "t": "Rode biet en geitenkaas salade",
+  "cat": "salade",
+  "glutenvrij": true,
+  "kort": "Salade met gekookte biet, gekaramelliseerde walnoten, geitenkaas en een sinaasappeldressing.",
+  "hoofd": [
+   "rode biet",
+   "walnoten",
+   "ahornsiroop",
+   "geitenkaas",
+   "sinaasappel"
+  ],
+  "bron": "Receptenmaker",
+  "link": "https://www.receptenmaker.com"
+ },
+ {
+  "id": "x-rm-pita-falafel",
+  "type": "bron",
+  "t": "Pita met falafel en avocadosalade",
+  "cat": "lunch",
+  "glutenvrij": false,
+  "kort": "Gevulde pitabroodjes met falafel, avocado, erwtjes, rucola en tzatziki.",
+  "hoofd": [
+   "pitabroodjes",
+   "falafel",
+   "avocado",
+   "doperwten",
+   "Griekse yoghurt"
+  ],
+  "bron": "Receptenmaker (Fleur)",
+  "link": "https://www.receptenmaker.com"
+ },
+ {
+  "id": "x-gr-gegrilde-kippendijen",
+  "type": "bron",
+  "t": "Gegrilde kippendijen met kikkererwten en paprika",
+  "cat": "hoofd",
+  "glutenvrij": true,
+  "kort": "Krokant gegrilde kippendijen met een salade van kikkererwten, geroosterde paprika, kapperbessen en basilicum.",
+  "hoofd": [
+   "kippendijen",
+   "kikkererwten",
+   "geroosterde paprika",
+   "kapperbessen",
+   "basilicum"
+  ],
+  "bron": "Gordon Ramsay / LifeStyle FOOD",
+  "link": "http://www.lifestylefood.com.au/recipes/22600/griddled-chicken-thighs"
+ },
+ {
+  "id": "x-clf-healthy-banana-bread",
+  "type": "bron",
+  "t": "Gezond bananenbrood",
+  "cat": "bakken",
+  "glutenvrij": true,
+  "kort": "Bananenbrood zonder tarwe en geraffineerde suiker, op basis van amandelmeel en honing.",
+  "hoofd": [
+   "banaan",
+   "amandelmeel",
+   "honing",
+   "eieren",
+   "noten"
+  ],
+  "bron": "Chickslovefood",
+  "link": "http://chickslovefood.com/healthy-banana-bread/"
+ },
+ {
+  "id": "x-oerkracht-bananenbrood",
+  "type": "bron",
+  "t": "Paleo bananenbrood",
+  "cat": "bakken",
+  "glutenvrij": true,
+  "kort": "Graanvrij 'brood' van banaan, kokosmeel en amandelpasta.",
+  "hoofd": [
+   "banaan",
+   "kokosmeel",
+   "amandelpasta",
+   "eieren"
+  ],
+  "bron": "Oerkracht voedingsadvies (Astrid Jongbloed)",
+  "link": "http://www.oerkrachtvoedingsadvies.nl/bananenbrood/"
+ },
+ {
+  "id": "x-kkpae-lunchtrommels",
+  "type": "bron",
+  "t": "Kinderen kunnen prima anders lunchen – 21 lunchtrommels",
+  "cat": "lunch",
+  "glutenvrij": true,
+  "kort": "E-book met ideeën voor gezonde lunchtrommels voor school en werk, met recepten die glutenvrij, suikervrij en koemelkvrij zijn.",
+  "hoofd": [
+   "groente",
+   "fruit",
+   "noten",
+   "glutenvrij brood",
+   "soep"
+  ],
+  "bron": "Ester Wiemer – Kinderen kunnen prima anders eten",
+  "link": "http://www.kinderenkunnenprimaanderseten.nl"
+ },
+ {
+  "id": "x-kkpae-tussendoortjes",
+  "type": "bron",
+  "t": "Kinderen kunnen prima andere tussendoortjes eten",
+  "cat": "snack",
+  "glutenvrij": true,
+  "kort": "E-book met suiker-, gluten- en koemelkvrije tussendoortjes, zoals kokoshartjes, notenmuffins, groentechips en pizzamuffins.",
+  "hoofd": [
+   "noten",
+   "kokos",
+   "banaan",
+   "cacao",
+   "groente"
+  ],
+  "bron": "Ester Wiemer – Kinderen kunnen prima anders eten",
+  "link": "http://www.kinderenkunnenprimaanderseten.nl"
+ },
+ {
+  "id": "x-hf-griekse-salade-parelcouscous",
+  "type": "bron",
+  "t": "Griekse salade met kippendij en parelcouscous",
+  "cat": "salade",
+  "glutenvrij": false,
+  "kort": "Snelle maaltijdsalade met kebabgekruide kippendij, parelcouscous, groente en witte kaas.",
+  "hoofd": [
+   "parelcouscous",
+   "kippendij",
+   "komkommer",
+   "tomaat",
+   "witte kaas"
+  ],
+  "bron": "HelloFresh",
+  "link": ""
+ },
+ {
+  "id": "x-shs-salade-gerookte-kip-mango",
+  "type": "bron",
+  "t": "Salade met gerookte kip, avocado en mango",
+  "cat": "salade",
+  "glutenvrij": true,
+  "kort": "Fruitige maaltijdsalade met gerookte kip, avocado, mango, ei en geroosterde pijnboompitten met honing-mosterddressing.",
+  "hoofd": [
+   "gerookte kip",
+   "avocado",
+   "mango",
+   "ei",
+   "pijnboompitten"
+  ],
+  "bron": "Blog 'Super Healthy Sunday'",
+  "link": ""
+ },
+ {
+  "id": "x-info-calcium",
+  "type": "info",
+  "t": "Natuurlijke bronnen van calcium",
+  "cat": "info",
+  "glutenvrij": true,
+  "kort": "Geen zuivel? Kies dan sojadrink of sojayoghurt mét toegevoegd calcium. Deze producten helpen daarnaast mee.",
+  "hoofd": [
+   "Sesam (tahin), amandelen en andere noten en zaden.",
+   "Groene bladgroenten zoals boerenkool, kool, waterkers en broccoli.",
+   "Peulvruchten: witte bonen, kikkererwten en linzen.",
+   "Sardines of zalm uit blik, mét de zachte graatjes.",
+   "Tofu die met calcium is gemaakt."
+  ],
+  "bron": "Wendy/vrienden",
+  "link": ""
+ }
+]

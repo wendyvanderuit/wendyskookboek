@@ -1,0 +1,1987 @@
+// Wendy's Kookboek — alle recepten, smoothies en gezondheidsinfo.
+// Ingrediënt-notatie: "hoeveelheid|eenheid|naam". Hoeveelheid schaalt mee met het aantal personen.
+// Lege hoeveelheid = naar smaak / schaalt niet.
+
+window.LANDEN = [
+  {id:"tn", intro:"Authentieke Tunesische recepten van mama, doorgegeven aan Wendy en opgeschreven vanaf haar twaalfde. Alles op gevoel en smaak: saffraan, verse koriander (kosbar) en platte peterselie (maadnus), harissa erbij en brood om de saus mee op te deppen.", naam:"Tunesië", sub:"Mama's authentieke recepten", kleur:"#2B4C7E"},
+  {id:"ma", intro:"Marokkaanse klassiekers: couscous, harira, tajines en msemmen. Geurig van kaneel, gember, saffraan en verse munt.", naam:"Marokko", sub:"Tajines, harira en msemmen", kleur:"#1f6b4f"},
+  {id:"sr", intro:"Roti, rijst en sambal: Hindostaanse, Javaanse en Creoolse smaken samen op één bord. Wendy maakt het in de camper op twee pitten, dus het lukt jou ook.", naam:"Suriname", sub:"Roti, rijst en sambal", kleur:"#E8A33D", tekst:"#2a1a0c"},
+  {id:"mx", intro:"Draadjeskip, romige frijoles, guacamole en feta in een warme tortilla. Feestelijk en makkelijk om met vrienden te maken.", naam:"Mexico", sub:"Fajitas, frijoles en guacamole", kleur:"#24704a"},
+  {id:"id", intro:"Recepten van Bonny, geboren in Bandung en de moeder van Humphrey. Met de oelekan (vijzel) maak je het verschil: verse kruiden fijnwrijven en fruiten.", naam:"Bonny's Indonesië", sub:"De hoek van Bonny", kleur:"#8e44ad"},
+  {id:"wereld", intro:"Snelle wokgerechten en curry's voor een doordeweekse avond.", naam:"Wereldkeuken", sub:"Curry's en snelle wok", kleur:"#a84300"},
+  {id:"soep", intro:"Soepen en salades van vrienden: Yuna, Kaatje, Loïs en Oma Laïla. Een maaltijd in één pan.", naam:"Soepen & salades", sub:"Van vrienden, met liefde", kleur:"#0f7564"},
+  {id:"pasta", intro:"Snel, makkelijk en altijd goed. Wendy's tonijnpasta is berucht: je blijft ervan eten.", naam:"Pasta", sub:"Snel en altijd goed", kleur:"#8f5a08"},
+  {id:"bak", intro:"Ontbijt, brood en bakken: veel glutenvrij, uit Wendy's balansweken en van vrienden.", naam:"Ontbijt & bakken", sub:"Veel glutenvrij", kleur:"#a0522d"},
+  {id:"nl", intro:"Hollandse pot met een twist: zuurkool met balsamico, en aardappeltjes uit eigen tuin.", naam:"Hollands", sub:"Stamppot en meer", kleur:"#2c3e50"}
+];
+
+// Waar koop je het? Per keuken.
+window.WINKELS = {
+  tn: {
+    tip: "Platte peterselie en verse koriander in grote bossen, saffraan, harissa, couscous (Dari), brikbladen en Marokkaanse paprikapoeder koop je het best (en het goedkoopst) bij een Turkse of Marokkaanse supermarkt.",
+    eindhoven: ["Kruisstraat (Woensel): veel buitenlandse winkels, Marokkaanse groenteboeren en Turkse bakkers", "Woenselse Markt op zaterdag, aan het eind van de Kruisstraat", "Rojava Market, Nederlandplein 105-A: Syrische, Arabische en Turkse producten"],
+    amsterdam: ["Elke Turkse of Marokkaanse supermarkt in de buurt: vraag naar 'kosbar' (koriander) en 'maadnus' (peterselie)"]
+  },
+  sr: {
+    tip: "Madame Jeanette-pepers, kousenband, masala, Surinaamse maggiblokken en rotivellen haal je bij een Surinaamse toko. De supermarkt heeft Faja Lobi roti masala en kant-en-klare rotivellen.",
+    eindhoven: ["A Kang Troesoe: tropische winkel met Surinaamse groenten, kruiden en sambals", "Kruisstraat (Woensel): tropische en Afrikaanse winkels"],
+    amsterdam: ["Zuidoost: Badri's Tropical (Surinaamse groenten, vis, kruiden)", "Zuidoost: Toko Omoe (Surinaamse, Javaanse en Chinese ingrediënten)"]
+  },
+  id: {
+    tip: "Trassi, salamblad, laos, kemirinoten, sereh en santen vind je bij een Indonesische of Chinese toko.",
+    eindhoven: ["Kruisstraat (Woensel): Aziatische en tropische winkels"],
+    amsterdam: ["Elke Chinese of Indonesische toko"]
+  },
+  mx: {
+    tip: "Tortilla's, kidneybonen, avocado's en limoen liggen gewoon in de supermarkt. Jalapeño's en verse koriander zijn vaak goedkoper bij de Turkse super.",
+    eindhoven: ["Woenselse Markt (zaterdag) voor avocado's en koriander"],
+    amsterdam: []
+  }
+};
+
+window.RECEPTEN = [
+/* ============ SURINAME ============ */
+{
+  id:"roti", t:"Wendy's camper-roti", land:"sr", van:"Wendy", p:4, tijd:"1 u 15", prijs:2, video:true, top:true,
+  intro:"Roti met kip, aardappel en boontjes, gemaakt op twee pitten in de camper. Elke stap heeft een filmpje en Wendy vertelt zelf wat ze doet.",
+  tags:["kip","aardappel","sperziebonen","ui","knoflook","ei","peper","rotivel"],
+  ing:["600|g|kippendrumsticks","1000|g|vastkokende aardappels","300|g|sperziebonen of kousenband","2||rode ui(en)","6||teentje(s) knoflook","1||rode Spaanse peper of Madame Jeanette","1,5|el|Faja Lobi Roti Kip Masala","1||kippenbouillonblokje(s)","3|el|Maggi (gewoon of hot)","||zwarte peper","1|tl|trassi (Surinaamse garnalenpasta, toko) of Faja Lobi Nasi Trafasie","3|el|zonnebloemolie (marinade)","3|el|zonnebloemolie (bakken en fruiten)","200|ml|water","4||ei(eren), hardgekookt (optioneel)","4||rotivel(len) (Faja Lobi), of tortilla's","||extra: Wendy's rijst (zie recept, optioneel)","||hete saus naar smaak"],
+  gear:["kom om te marineren","wok of grote koekenpan met deksel","kookpan met deksel","spatel of schuimspaan","twee vorken om te plukken","pannetje voor de eieren"],
+  steps:[
+    ["Optioneel: kook de eieren in ± 10 min hard, spoel ze koud en pel ze. In Wendy's filmpjes zitten ze er niet bij, maar ze passen er heerlijk bij.",""],
+    ["Snipper de uien en hak de knoflook fijn. Snijd de peper in ringetjes (handschoenen aan!).",""],
+    ["Marinade: meng in de kom de zonnebloemolie voor de marinade, de Maggi, de masala, het verkruimelde bouillonblokje, zwarte peper en de peper. Was de kip en leg hem in de marinade.",""],
+    ["Schil de aardappels en snijd ze in grote stukken. Haal de puntjes van de boontjes en breek ze doormidden.",""],
+    ["Verhit 1 el olie in de wok op middelhoog vuur. Bak eerst de trassi (of de trafasie) even. Haal de kip uit de marinade (bewaar de marinade!) en bak hem rondom bruin. Scheutje water erbij, deksel erop en ± 30 min zacht laten sudderen. Schep af en toe om. Gaar = het vocht bij het bot is helder en het vlees is niet meer roze.","camper1"],
+    ["Verhit de rest van de olie in de kookpan op middelhoog vuur. Fruit ui en knoflook ± 3 min. Schep de aardappels erdoor met de rest van de marinade.","camper2"],
+    ["Leg de gare kip even op een bord. Doe het water bij de aardappels. Deksel erop en laat ± 10 min zacht garen, tot ze bijna gaar zijn.","camper3"],
+    ["Doe de boontjes bij de aardappels. Deksel erop en nog ± 10 min garen, tot de boontjes beetgaar zijn. De aardappels mogen niet te zacht worden.",""],
+    ["Pluk het vlees met twee vorken van de botjes, in draadjes. Gooi botjes en vel weg. Schep de kip en de jus uit de wok door de aardappels en boontjes.","camper4"],
+    ["Laat alles nog 5 min zacht pruttelen. Eieren erbij? Rol ze door de saus tot ze warm en geel zijn.",""],
+    ["Warm het rotivel op in een pan met een klein laagje olie. Schep de kip met aardappel, boontjes en een ei erop. Hete saus erbij en rol hem op tot een rotirol, of eet hem met je vingers.","camper5"]
+  ],
+  tip:"Lekker extra: Wendy's rijst ernaast (kijk het filmpje bij het rijst-recept). Wendy zegt: 'heel veel Maggi'. Maar Maggi en bouillon zijn erg zout: proef eerst en gebruik gerust minder. Op het etiket van de masala staat 1 volle eetlepel per 3 bouten. Wendy's extraatje: een snufje karwijzaad door de saus (mag, hoeft niet). Liever zonder botjes? Maak Wendy's kipfilet-roti.",
+  check:["Eieren stonden niet bij de ingrediënten, wel in het recept: toegevoegd (1 per persoon).","Hoeveelheid masala: van het etiket (1 volle el per 3 bouten), aangepast naar 600 g. In video 2 zegt Wendy '2 eetlepels van deze': is dat de masala of de olie?","Water bij de aardappels (200 ml): hoeveelheid geschat.","Hoe lang marineren? Dat zegt Wendy niet in de video."]
+},
+{
+  id:"roti-kipfilet", t:"Wendy's kipfilet-roti (de lekkerste ever)", land:"sr", van:"Wendy", p:4, tijd:"1 u (+ nacht marineren)", prijs:2, top:true,
+  intro:"Roti zonder botjes en zonder gedoe. De kipfilet blijft mals omdat hij er pas op het laatst weer bij gaat. Er hoeft nergens nog zout bij: de marinade en de trafasie geven al genoeg smaak.",
+  tags:["kip","kipfilet","aardappel","sperziebonen","ui","knoflook","rotivel"],
+  ing:["600|g|kipfilet","2|el|zonnebloemolie (marinade)","2|el|Maggi (hot of gewoon)","1|el|Faja Lobi Roti Kip Masala (marinade)","||zwarte peper","1|el|cayennepeper (marinade)","6||grote aardappel(s)","450|g|sperziebonen","2||sjalotje(s)","4||teentje(s) knoflook","3|el|zonnebloemolie (bakken en fruiten)","1|tl|Faja Lobi Nasi Trafasie","1|el|Faja Lobi Roti Kip Masala (kruidenmengsel)","150|ml|water","4||rotivel(len) (Faja Lobi), of tortilla's","||extra: Wendy's rijst (zie recept, optioneel)"],
+  gear:["wok of grote pan met deksel","koekenpan","kookpan voor de aardappels","klein pannetje","bord met deksel of folie"],
+  steps:[
+    ["De avond ervoor: meng in een kom de olie voor de marinade, de Maggi, zwarte peper, de cayennepeper en de masala voor de marinade.",""],
+    ["Schep de kipfilet erdoor. Dek af en zet hem een nacht in de koelkast.",""],
+    ["Schil de aardappels en snijd ze in grote stukken.",""],
+    ["Kook ze in water zonder zout tot ze bijna gaar zijn (± 12 min). Giet af. Was de pan niet af: daar zit nog smaak in.",""],
+    ["Haal de puntjes van de sperziebonen.",""],
+    ["Verhit 1 el olie in de koekenpan op middelhoog vuur. Bak de kipfilet ± 5 min per kant, tot hij vanbinnen niet meer roze is en het vocht helder is.",""],
+    ["Leg de kip op een bord, met een deksel of folie erover.",""],
+    ["Giet de jus uit de koekenpan in de wok. Doe er ongeveer 100 ml water bij.",""],
+    ["Doe de sperziebonen in de wok. Deksel erop, middelzacht vuur. Laat ze ± 8 min garen: ze moeten nog stevig zijn.",""],
+    ["Doe de aardappels bij de sperziebonen. Laat samen ± 10 min garen, tot ze allebei gaar zijn en de saus mooi dik is. Zo nemen de aardappels de smaak op.",""],
+    ["Kruidenmengsel: snipper de sjalotjes en hak de knoflook fijn.",""],
+    ["Verhit 2 el olie in het kleine pannetje op middelhoog vuur. Fruit sjalot en knoflook ± 3 min, tot ze zacht en goudgeel zijn.",""],
+    ["Roer de trafasie erdoor, dan de masala voor het kruidenmengsel. 30 seconden meebakken en van het vuur.",""],
+    ["Restjes jus: giet een klein scheutje water in de aardappelpan en in de koekenpan. Schraap de aanbaksels los en giet alles in de wok. Zo gaat er niks verloren.",""],
+    ["Schep het kruidenmengsel door de aardappels en boontjes.",""],
+    ["Trek de kip in stukjes en leg hem bovenop. Deksel erop en 2–3 min opwarmen. Dan het vuur uit: zo blijft hij mals.",""],
+    ["Leg een warm rotivel op je bord, met de kip, aardappel en boontjes erop.",""]
+  ],
+  tip:"Lekker erbij: Madame Jeanette-sambal of een andere Surinaamse sambal uit de winkel, apart op tafel. Lekker extra: Wendy's rijst ernaast (kijk het filmpje bij het rijst-recept). Doe nergens extra zout bij: Maggi en trafasie zijn al zout. Gebruik in de marinade iets minder Maggi dan je gewend bent. Proef pas aan het eind. Zin in ei? Rol 4 gepelde hardgekookte eieren de laatste 5 minuten door de saus.",
+  check:["Nieuw recept van 18 december 2026, opgeschreven uit Wendy's eigen verhaal. Hoeveelheden voor 4: zo kookte ze het voor 2 personen + 2 porties over.","Sperziebonen: 1 zak, ± 450 g, hoeveelheid geschat.","Water (150 ml in totaal): hoeveelheid geschat."]
+},
+{
+  id:"roti-hofstraat", t:"Roti uit de Hofstraat", land:"sr", van:"Wendy", p:4, tijd:"1 u", prijs:2, video:true,
+  intro:"Zoals Wendy hem thuis maakte: stukjes kip met rode ui in een gele masala-saus, aardappel en boontjes apart gebakken.",
+  tags:["kipfilet","kip","aardappel","sperziebonen","ui","knoflook","rotivel"],
+  ing:["600|g|kipfilet of kipdijfilet","2||rode ui(en)","3||teentje(s) knoflook","1||Madame Jeanette","||karwijzaad","||zwarte peperkorrels","2|el|roti masala","1||Surinaams maggiblok","200|ml|water","800|g|aardappels","300|g|sperziebonen","4|el|olie","4||ei(eren), hardgekookt en gepeld","4||rotivel(len) (Faja Lobi), of tortilla's","||extra: Wendy's rijst (zie recept, optioneel)"],
+  gear:["grote koekenpan","tweede pan of schaal voor aardappel en boontjes","tang"],
+  steps:[
+    ["Schil de aardappels en snijd ze in blokjes van ± 2 cm.",""],
+    ["Kook de aardappels ± 12 min in water met een snufje zout, tot ze net zacht zijn. Giet af.",""],
+    ["Haal de puntjes van de sperziebonen. Kook ze ± 7 min beetgaar in een tweede pan. Giet af.",""],
+    ["Snijd de kip in stukjes. Snipper de uien, hak de knoflook en snijd de peper fijn.",""],
+    ["Verhit 2 el olie in de koekenpan op middelhoog vuur. Bak de rode ui en knoflook met de helft van het karwijzaad en de zwarte peperkorrels. Bak de kip met de peper ± 5 min mee. Roer de masala erdoor en blus af met het water. Verkruimel het maggiblok erin.","hofstraat"],
+    ["Laat de kip ± 10 min zacht pruttelen, tot hij vanbinnen niet meer roze is en het vocht helder is. Niet langer, anders wordt hij droog.",""],
+    ["Doe de eieren de laatste 5 min erbij.",""],
+    ["Verhit ondertussen de rest van de olie in de tweede pan. Bak aardappels en boontjes ± 5 min, tot de aardappels een goudbruin randje hebben. Schep ze in een schaal.",""],
+    ["Schep alles op een rotivel, of zet de schaal en de pan op tafel.",""]
+  ],
+  tip:"Lekker extra: Wendy's rijst ernaast (kijk het filmpje bij het rijst-recept). Karwijzaad is Wendy's eigen extraatje: in het filmpje bakt ze de helft mee met de ui.",
+  check:["Water (1 glas = ± 200 ml): hoeveelheid geschat.","Karwijzaad en zwarte peperkorrels: hoeveelheid niet genoemd. Wat doet Wendy met de andere helft van het karwijzaad?","Eieren: Whisper hoorde 'vier eiken door, de laatste vijf minuten'. Opgevat als 4 hardgekookte eieren.","In het filmpje zat de kip in een marinade ('wat water in de kom waar de marinade in zat'). Wat zit er in die marinade?"]
+},
+{
+  id:"rijst", t:"Wendy's rijst (Surinaamse manier)", land:"sr", van:"Wendy", p:2, tijd:"25 min", prijs:1,
+  intro:"Droog gekookte rijst met ui, knoflook en bouillon. Nooit afgieten! Lekker bij roti, kip en alles met saus.",
+  tags:["rijst","ui","knoflook"],
+  ing:["250|ml|basmatirijst (1 vol glas)","300|ml|water (iets meer dan 1 glas)","0,5||ui (of 1 sjalotje)","1||teentje(s) knoflook","1||kippenbouillonblokje(s)","1|el|slaolie"],
+  gear:["pan met dikke bodem en deksel","vergiet","vork","glas om af te meten"],
+  steps:[
+    ["Spoel de rijst in een vergiet tot het water er helder uit komt.",""],
+    ["Snipper de halve ui heel fijn en pers of plet de knoflook.",""],
+    ["Verhit de slaolie in de pan op laag vuur. Fruit de ui ± 3 min.",""],
+    ["Doe de knoflook erbij en fruit 30 seconden mee. Niet bruin laten worden.",""],
+    ["Verkruimel het bouillonblokje in de olie en laat het goed oplossen. Roer goed, zodat er niks aanbrandt.",""],
+    ["Doe de rijst erbij (1 vol glas voor 2 personen) en roer hem even door de olie.",""],
+    ["Giet het water erbij: iets meer dan het glas waarmee je de rijst hebt afgemeten (± 1⅕ glas).",""],
+    ["Wendy's pinktruc: zet je pink rechtop op de rijst. Het water moet tot je eerste vingerkootje komen. Breng dan aan de kook op middelhoog vuur.",""],
+    ["Deksel erop en het vuur laag. Laat ± 12 min zacht garen. Schep halverwege één keer om met een vork.","rijst"],
+    ["Proef. Korrel nog hard maar water op? Klein scheutje water erbij en deksel erop. Te nat? Deksel eraf en nog 2 min.",""],
+    ["Vuur uit. Laat de rijst 5 min rusten met de deksel erop. Maak los met een vork.",""]
+  ],
+  tip:"Geen maatbeker? Meet af met een glas: 1 vol glas rijst voor 2 personen, en water iets meer dan dat glas (± 1⅕ glas). Of gebruik de pinktruc: water tot je eerste vingerkootje boven de rijst.",
+  check:["Verhouding 250 ml rijst op 300 ml water aangehouden. Wendy: 'één vol glas rijst... één een vijfde water ongeveer'.","Video eindigt met 'Stoot er zelf graag over de roer' (onverstaanbaar): halverwege omscheppen met een vork laten staan."]
+},
+{
+  id:"sambal-wendy", t:"Wendy's geroosterde Madame Jeanette-sambal", land:"sr", van:"Wendy", p:1, tijd:"40 min", prijs:1, video:true, eenheid:"potje",
+  intro:"Pittige saus van geroosterde tomaatjes en gele pepertjes. 'Zo lekker!'",
+  tags:["tomaat","peper","knoflook","citroen"],
+  ing:["250|g|zachte cherrytomaatjes (rood en geel)","3||Madame Jeanette of gele peper(s)","1||groene peper(s)","3||teentje(s) knoflook","0,25||ui(en)","3|el|zonnebloemolie (of de olie van gemarineerde kip)","||suiker (snufje)","||balsamico (scheutje)","||gewone azijn (scheutje)","||kip- en runderbouillon (beetje)","||Maggi (beetje)","||ketchup (een druppeltje)","||vissaus (een paar druppels)","2|cm|verse gember (optioneel)","0,5|bos|verse koriander (optioneel)","||zout naar smaak"],
+  gear:["airfryer (of oven met ovenschaal en bakpapier)","vijzel of staafmixer"],
+  steps:[
+    ["Verwarm de oven voor op 200 °C, of gebruik de airfryer zoals Wendy.",""],
+    ["Pel de knoflook. Snijd de ui in parten. Haal de steeltjes van de pepers (handschoenen aan!).",""],
+    ["Pof tomaatjes, pepers, knoflook en ui met de olie, allemaal samen in de airfryer, op 180 °C ± 15–20 min (richtlijn: Wendy doet het op gevoel). Halverwege even schudden. In de oven: ± 25 min. Klaar als de tomaatjes openbarsten en bruine plekjes krijgen.","sambal"],
+    ["Laat 5 min afkoelen. Schil en rasp ondertussen eventueel de gember.",""],
+    ["Prak of mix alles tot een grove sambal.",""],
+    ["Roer er een beetje suiker, balsamico, azijn, bouillon en Maggi door. Doe er een druppeltje ketchup en een paar druppels vissaus bij. De ketchup mag niet overheersen.",""],
+    ["Gember en koriander erdoor als je wilt. Proef en maak op smaak met zout. Schep in een schoon potje.",""]
+  ],
+  tip:"Draag handschoenen bij Madame Jeanette: het sap brandt lang na op je vingers. Wendy gebruikt 'hele pittige pepertjes, alles wat ik had'. Bewaar de sambal in de koelkast en eet hem binnen een week op.",
+  check:["Hoeveelheden zijn geschat uit de video. Wendy, klopt dit? Hoeveelheid geschat.","Gember en koriander noemt Wendy niet in de video: optioneel gemaakt.","'Geen korendertje suiker' (onverstaanbaar): een korreltje suiker?"]
+},
+{
+  id:"kousenband", t:"Kousenband", land:"sr", van:"Wendy", p:4, tijd:"20 min", prijs:1,
+  intro:"Het vaste bijgerecht bij roti.",
+  tags:["sperziebonen","ui","knoflook","tomatenpuree"],
+  ing:["200|g|kousenband","1||ui(en)","3||teentje(s) knoflook","1|el|olie","1|el|tomatenpuree","1|tl|suiker","1|tl|Indiase kerriepoeder","1|tl|komijnzaad","1||Surinaams maggiblok","100|ml|water"],
+  gear:["kookpan met deksel"],
+  steps:[
+    ["Snijd de kousenband in stukjes van ± 4 cm.",""],
+    ["Snipper de ui en hak de knoflook fijn.",""],
+    ["Verhit de olie in de kookpan op middelhoog vuur. Fruit ui en knoflook ± 3 min.",""],
+    ["Roer tomatenpuree, kerrie en komijnzaad erdoor. 1 min meebakken.",""],
+    ["Doe de kousenband, het verkruimelde maggiblok, de suiker en het water erbij. Deksel erop.",""],
+    ["Laat ± 8–10 min zacht koken tot de kousenband net gaar is. Een beetje bite is goed. Lekker bij de roti.",""]
+  ],
+  check:["Olie, water (100 ml) en kooktijd toegevoegd: hoeveelheid geschat."]
+},
+{
+  id:"pasteitjes", t:"Surinaamse pasteitjes", land:"sr", van:"vriendin", p:20, tijd:"1 u 30", prijs:2, eenheid:"stuks",
+  intro:"Bladerdeegdriehoekjes met een zoet-hartige kipvulling.",
+  tags:["kip","ui","tomatenpuree"],
+  ing:["300|g|kipfilet","1|blik|doperwten met wortelen","1|blik|mais","1||grote ui(en)","1|potje|kappertjes","1|blikje|tomatenpuree","2|el|bruine suiker","1||kippenbouillonblokje(s)","||zwarte peper","2|el|selderij, fijngehakt","150|g|boter","20||plakje(s) diepvries-bladerdeeg","1||ei(eren)"],
+  gear:["2 bakplaten met bakpapier","wok met deksel","pan om de kip te koken","kwastje","vork","oven"],
+  steps:[
+    ["Leg de kipfilet in een pan en zet hem net onder water. Breng aan de kook.",""],
+    ["Laat ± 15 min zacht koken, tot de kip vanbinnen niet meer roze is en het vocht helder is. Laat iets afkoelen.",""],
+    ["Pluis de kip met twee vorken uit.",""],
+    ["Snipper de ui. Laat doperwten, wortel en mais uitlekken.",""],
+    ["Smelt de boter in de wok op middelhoog vuur. Fruit de ui ± 3 min.",""],
+    ["Doe kip, tomatenpuree, mais, doperwten met wortel en kappertjes erbij. Deksel erop en 10 min zacht laten stoven.",""],
+    ["Verkruimel het bouillonblokje erover. Roer suiker, peper en selderij erdoor. De vulling is klaar.",""],
+    ["Laat de vulling helemaal afkoelen (± 30 min). Warme vulling maakt het bladerdeeg slap.",""],
+    ["Leg ondertussen de plakjes bladerdeeg los van elkaar en laat ze 10 min ontdooien.",""],
+    ["Verwarm de oven voor op 200 °C.",""],
+    ["Schep een flinke eetlepel vulling op elk plakje bladerdeeg.",""],
+    ["Vouw dicht tot een driehoekje. Druk de randjes aan met een vork.",""],
+    ["Leg ze op de bakplaten. Klop het ei los en smeer de bovenkant in met het kwastje.",""],
+    ["Bak ± 20 min, tot ze goudbruin en opgebold zijn.",""]
+  ],
+  tip:"Neem de vierkante diepvriesplakjes van ± 10×10 cm: 1 plakje = 1 pasteitje. Een pak heeft meestal 10 plakjes. Vulling over? Die kun je invriezen.",
+  check:["Oventemperatuur en baktijd stonden er niet bij: 200 °C, ± 20 min toegevoegd.","Kip: 300 g kipfilet in plaats van '1 kippenborst', hoeveelheid geschat.","Aantal: ± 20 stuks, 1 plakje per pasteitje, hoeveelheid geschat.","Selderij: 2 el, hoeveelheid geschat."]
+},
+/* ============ MEXICO ============ */
+{
+  id:"fajitas", t:"Fajitas master: draadjeskip, frijoles en feta", land:"mx", van:"Wendy", p:4, tijd:"2 u (kip kan de dag ervoor)", prijs:2, video:true, top:true,
+  intro:"Wendy's meesterwerk: kip voorgaren in bouillon, plukken, romige frijoles van kidneybonen, guacamole en feta in een warme tortilla.",
+  tags:["kip","bonen","avocado","tortilla","feta","ui","peper","koriander","limoen"],
+  ing:["4||kippenpoten","1||ui(en) (bouillon)","1||laurierblaadje(s)","1,25||kippenbouillonblokje(s)","1,25||runderbouillonblokje(s)","1500|ml|water","||knoflook (bouillon: best veel)","||gerookte paprikapoeder","2|blik|kidneybonen of zwarte bonen","1||rode ui(en)","1||rode ui(en) (frijoles)","1||teentje(s) knoflook (frijoles)","1||groene peper of jalapeño","0,25||groene peper (frijoles)","0,25||rode peper (frijoles)","||kaneel (klein snufje)","||komijn (klein snufje)","2||lente-uitje(s)","0,5|bos|verse koriander","1|zakje|fajita- of tacokruiden","2|el|olie","||olijfolie","2||aubergine(s) (baba ganoush)","1|el|tahini","||pindakaas (een beetje)","1|kom|guacamole (zie het recept Guacamole)","||crème fraîche (optioneel)","100|g|feta of witte kaas","8||tortilla('s)","4||limoen(en)"],
+  gear:["grote soeppan","koekenpan","gietijzeren pan of grillpan","blender of staafmixer","twee vorken"],
+  steps:[
+    ["Leg de kip in de grote soeppan met de ui. Vul aan met water en verkruimel de kip- en runderbouillonblokjes erin.",""],
+    ["Doe gerookte paprikapoeder, een beetje van de kruiden, een handje koriander, het sap van ½ limoen en de knoflook erbij.",""],
+    ["Breng aan de kook en laat ± 40 min zacht pruttelen, tot het vlees makkelijk van het bot valt en vanbinnen niet meer roze is. Pas in de tweede helft het laurierblaadje erbij. Bewaar de bouillon!","kipgaar"],
+    ["Haal de kip eruit en laat hem iets afkoelen. Snipper ondertussen de rode ui, snijd peper en lente-ui fijn en hak de koriander.",""],
+    ["Pluk de kip van het bot en wrijf hem tussen twee handen uit elkaar, in draadjes. Schep er een beetje olijfolie en een scheut bouillon door: zo blijft hij mals. Schep rode ui, peper, lente-ui en koriander erdoor. Strooi de kruiden erover.","faj1"],
+    ["Frijoles: spoel de bonen af. Laat ze even staan in water met een snufje zout en een kneepje limoen. Giet af en gril ze kort in een droge pan.",""],
+    ["Doe de bonen in een pan met een paar lepels bouillon, paprikapoeder, een klein snufje kaneel, een klein snufje komijn en wat fajitakruiden. Laat even staan.",""],
+    ["Fruit de rode ui voor de frijoles met de knoflook zacht in een beetje olie, met een beetje jalapeño. Doe de bonen erbij.",""],
+    ["Gril de stukjes groene en rode peper. Pureer een deel van de bonen met de pepers en doe het terug in de pan. Bak ± 5 min op middelhoog vuur, tot het vocht helemaal is ingetrokken.","faj2"],
+    ["Verhit de olie in de gietijzeren pan op hoog vuur. Bak kip en frijoles samen ± 5 min, tot alles heet is.","faj4"],
+    ["Maak de guacamole met 2 avocado's: zie het recept Guacamole.",""],
+    ["Baba ganoush: gril de aubergines, haal het vel eraf en prak ze met tahini, een beetje pindakaas, een scheutje olijfolie, limoensap en een klein beetje water.",""],
+    ["Bak de tortilla's even in de gietijzeren pan, ± 20 seconden per kant.",""],
+    ["Vullen: smeer de tortilla in met baba ganoush of crème fraîche. Dan een laagje frijoles, de kip, guacamole, een beetje jalapeño en brokjes feta. Knijp er een partje limoen over en rol op.","faj3"]
+  ],
+  tip:"Liever kipfilet? Neem 600 g en kook hem ± 15 min, tot hij vanbinnen niet meer roze is. Wendy had te weinig kip en legde er een bevroren kipfilet bij: pan van het vuur, ± 20 min laten ontdooien in de hete bouillon, dan weer aan de kook tot hij helemaal gaar is. De bouillon die over is: perfecte basis voor soep of je rijst. Kip de dag ervoor gekookt? Snel laten afkoelen, in de koelkast bewaren en de volgende dag door en door verhitten. Wendy's tip: koop genoeg limoenen (4), en de volgende keer neemt ze alleen zwarte bonen. Mexicaanse kaas niet te krijgen? Neem feta of witte kaas.",
+  check:["Hoeveelheden zijn geschat uit de video's. Wendy, wat zit er in jouw kruidenzakjes? Hoeveelheid geschat (water, olie).","Bouillon: Wendy noemt geen ui in het kookwater. Ui laten staan, klopt dat?","Na het plukken: 'een klontje blubenten erin' (onverstaanbaar, boter?). Alleen olijfolie en bouillon overgenomen.","Frijoles: 'een kwart groen en een kwart rode' peper. Zijn dat pepers of paprika's?","Baba ganoush: in video 1 met knoflook en koriander, in video 2 zonder knoflook ('een beetje bitter'). De versie van video 2 aangehouden. 'Een lepel van dit': tahini?"]
+},
+{
+  id:"tacotubs", t:"Wendy's camper-tacotubs", land:"mx", van:"Wendy", p:4, tijd:"45 min", prijs:2, top:true,
+  intro:"Krokante mini taco-bakjes met kruidig kipgehakt, een warme salsa van paprika en tomaatjes, kaas, jalapeño en verse guacamole. Gemaakt op twee pitten in de camper. Smullen!",
+  tags:["kip","kipgehakt","avocado","paprika","tomaat","ui","knoflook","koriander","limoen","kaas","sla"],
+  ing:["20||mini taco tubs","600|g|kipgehakt","1|zakje|kruidenmix voor burrito's of taco's","2||verse jalapeño-pepers, in ringetjes","4|el|olijfolie","2||rode uien, in blokjes","3||teentjes knoflook, fijngehakt","3||paprika's (groen, geel en oranje), in blokjes","250|g|snoeptomaatjes, in vieren","1|bos|verse koriander","0,5||ijsbergsla, losse blaadjes","150|g|jong belegen kaas, in stukjes","100|g|ingemaakte jalapeño-ringen (uit een pot)","3||rijpe avocado's","1||limoen","1|zakje|guacamole-dipmix (mild)","||zwarte peper"],
+  gear:["grote koekenpan of wok","snijplank en mes","2 kommen","vork om te prakken"],
+  steps:[
+    ["Guacamole: prak de avocado's met een vork. Roer er 2 el rode ui, 1 teentje knoflook, een handje gehakte koriander, wat jalapeño, het sap van de limoen en de dipmix door. Peper erover, afdekken en apart zetten.",""],
+    ["Meng het kipgehakt met de kruidenmix en de rest van de verse jalapeño. Laat 10 minuten staan.",""],
+    ["Salsa: verhit 2 el olijfolie op middelhoog vuur. Bak de rest van de ui, de knoflook en de paprika 5 minuten. Tomaatjes erbij, nog 2 minuten. Koriander erdoor en over in een kom.",""],
+    ["Bak het kipgehakt in dezelfde pan met 1 el olie op hoog vuur, 8–10 minuten. Roer het los tot het bruin en krokant is en vanbinnen niet meer roze. Over in een kom.",""],
+    ["Veeg de pan schoon, 1 el olie erin. Leg de taco tubs erin en verwarm ze 1–2 minuten op middelhoog vuur tot ze warm en krokant zijn.",""],
+    ["Leg in elk bakje een paar stukjes kaas en een ingemaakte jalapeño-ring. Laat de kaas 1 minuut smelten.",""],
+    ["Leg er een blaadje ijsbergsla in.",""],
+    ["Schep het kipgehakt erop en daarna de warme salsa.",""],
+    ["Een flinke lepel guacamole erop en meteen opeten, dan blijven ze krokant.",""]
+  ],
+  tip:"Grote eters: reken op 5 bakjes per persoon. Geen camper? Warm de taco tubs dan 3–4 minuten op in de oven op 180 °C. Kruidenmix en dipmix zijn al zout: zout er niets meer bij.",
+  check:["Nieuw recept, opgeschreven uit Wendy's foto's van 19 december 2026. Hoeveelheden voor 4 grote eters zijn ingeschat door de chef."]
+},
+{
+  id:"huevos-rancheros", t:"Huevos rancheros", land:"mx", p:1, tijd:"25 min", prijs:1,
+  intro:"Het boerenontbijt van Mexico: gebakken eieren op een krokant gebakken maïstortilla, met een warme pittige tomatensaus (salsa ranchera). Dit recept is voor 1 persoon met 2 eieren. Voor meer mensen: alles keer het aantal personen.",
+  tags:["ei","tomaat","ui","knoflook","peper","tortilla","bonen","avocado","koriander"],
+  ing:["2||eieren","2||maïstortilla's (klein, 15 cm)","2||rijpe tomaten (of 200 g tomatenblokjes uit blik)","0,25||witte ui","1||teentje knoflook","0,5||jalapeño of andere groene peper","2|el|zonnebloemolie","||zout","3|el|refried beans of geprakte bruine bonen","20|g|queso fresco (of milde feta)","0,25||avocado, in plakjes","1|hand|verse koriander"],
+  gear:["koekenpan","steelpannetje","staafmixer of blender","vork"],
+  steps:[
+    ["Salsa ranchera: rooster de tomaten, ui, knoflook en peper 8–10 minuten in een droge pan tot ze zwarte plekjes hebben. Draai ze af en toe om.",""],
+    ["Mix alles fijn met de staafmixer. Laat er een paar stukjes in, dat hoort zo.",""],
+    ["Verhit 1 tl olie in het steelpannetje. Giet de salsa erin (pas op, het spat) en laat 5 minuten zacht pruttelen. Zout naar smaak.",""],
+    ["Warm de bonen op in een pannetje met een scheutje water, roer tot ze smeuïg zijn.",""],
+    ["Bak de maïstortilla's in 1 el olie op middelhoog vuur, ± 10 seconden per kant: warm en net stevig, niet hard. Op je bord.",""],
+    ["Bak de eieren in de rest van de olie, 3–4 minuten, tot het wit helemaal gestold is en de dooier nog zacht.",""],
+    ["Leg op elke tortilla een ei. Schep er flink salsa ranchera overheen, laat de dooier vrij.",""],
+    ["Bonen ernaast, verkruimelde kaas, avocado en koriander erover. Meteen eten.",""]
+  ],
+  tip:"Origineel versus Nederland: queso fresco vind je hier bijna niet, milde feta of jonge geitenkaas komt dichtbij. Een serrano-peper vervang je door jalapeño (zit in de pepermix van de supermarkt). Echte maïstortilla's (100% maïs) koop je bij de toko of in de wereldkeuken-schappen; tarwetortilla's kan ook, maar zijn minder authentiek. Wendy eet hem ook op geroosterd brood: ook heerlijk.",
+  check:["Recept opgezocht volgens de traditionele Mexicaanse manier (gebakken maïstortilla, gebakken eieren, salsa ranchera, bonen erbij). Vervangers voor Nederlandse winkels in de tip."]
+},
+{
+  id:"fajita-pastaschotel", t:"Fajita-pastaschotel met kip uit de oven", land:"pasta", p:4, tijd:"65 min", prijs:2, tiktok:true,
+  bron:"Fitness-kok (korte kookvideo)",
+  intro:"Alles ongekookt in één ovenschaal: pasta, kip, paprika en een romige tomaten-fajitasaus. De pasta gaart in de saus, dus je hebt maar één schaal af te wassen. Eiwitrijk en vullend, ± 550 kcal per portie. Je hebt hiervoor een oven nodig. Gevonden op TikTok bij een fitness-kok.",
+  tags:["kip","pasta","paprika","ui","tomaat","roomkaas","mozzarella","oven"],
+  ing:["200|g|droge pasta (fusilli of penne)","650|g|kipfilet","1||ui","2||paprika's (rood en groen)","200|g|light roomkaas","4|tl|knoflookpasta (of 4 teentjes knoflook, geperst)","1|zakje|fajita-kruidenmix (± 30 g)","1|blik|tomatenblokjes (400 g)","100|ml|water","||zout","||zwarte peper","80|g|geraspte mozzarella"],
+  gear:["oven","grote ovenschaal","aluminiumfolie","snijplank en mes"],
+  steps:[
+    ["Verwarm de oven voor op 190 °C (hetelucht 170 °C).",""],
+    ["Snijd de kipfilet in blokjes van ± 2 cm.",""],
+    ["Snipper de ui.",""],
+    ["Snijd de paprika's in kleine blokjes.",""],
+    ["Doe de droge pasta in de ovenschaal.",""],
+    ["Leg de kip, ui en paprika erop.",""],
+    ["Schep de roomkaas, knoflook, fajitakruiden en tomatenblokjes erbij. Strooi er wat zout en peper over.",""],
+    ["Spoel het lege tomatenblik om met de 100 ml water en giet dat ook in de schaal.",""],
+    ["Roer alles heel goed door, zodat alle pasta onder de saus zit.",""],
+    ["Strooi de mozzarella er gelijkmatig over.",""],
+    ["Dek de schaal goed af met aluminiumfolie.",""],
+    ["Bak 45 minuten in de oven.",""],
+    ["Haal de folie eraf en bak nog 5 minuten, tot de kaas gesmolten en goudbruin is.",""],
+    ["Check de kip: snijd een groot stuk open. Het moet van binnen wit zijn en niet meer roze. Nog roze? Nog 5 minuten terug in de oven.",""],
+    ["Laat de schaal 5–10 minuten rusten. De saus wordt dan dikker en de pasta trekt alles op.",""]
+  ],
+  tip:"Grote eters: neem 300 g pasta en giet er 150 ml extra water bij, anders blijft de pasta hard. Light roomkaas = bijvoorbeeld Philadelphia Light of huismerk 'light roomkaas naturel'. Geen fajitamix? Meng 2 tl paprikapoeder, 1 tl komijn, 1 tl knoflookpoeder, ½ tl chilipoeder en ½ tl zout. De kruidenmix is al zout: wees zuinig met extra zout.",
+  check:["Opgeschreven uit Wendy's screenshots van een korte kookvideo (fitness-kok, 4 porties, 551 kcal). Eigen woorden, °C en NL-producten.","Hoeveelheid geschat voor de 'grote eters'-variant in de tip."]
+},
+{
+  id:"carbonara-romeins", t:"Echte Romeinse carbonara", land:"pasta", p:4, tijd:"25 min", prijs:2, tiktok:true,
+  bron:"Chef Mauro Bortignon (Borti Pasta Bar)",
+  intro:"Carbonara zoals ze hem in Rome maken: zonder room. De romige saus komt alleen van eidooier, pecorino, een beetje Parmezaanse kaas en pastawater, met knapperig gebakken guanciale en flink zwarte peper. Gevonden op TikTok bij chef Mauro Bortignon van Borti Pasta Bar in Miami (bortipasta.com).",
+  tags:["pasta","spaghetti","ei","kaas","pecorino","spek","guanciale","peper"],
+  ing:["500|g|spaghetti (of rigatoni)","200|g|guanciale (of pancetta), in reepjes","6||eidooiers","2||hele eieren","80|g|Pecorino Romano, fijn geraspt","30|g|Parmigiano Reggiano, fijn geraspt","2|tl|zwarte peper, grof gemalen","||zout (voor het kookwater)"],
+  gear:["grote pastapan","grote koekenpan","kom","garde of vork","rasp","kopje (voor pastawater)"],
+  steps:[
+    ["Zet een grote pan water op. Als het kookt: doe er een flinke schep zout in (minder dan normaal, de kaas en het spek zijn al zout).",""],
+    ["Doe de eidooiers en hele eieren in een kom.",""],
+    ["Klop de Pecorino en Parmigiano erdoor tot een dikke pasta.",""],
+    ["Rooster de zwarte peper 30 seconden in de droge koekenpan, tot hij gaat geuren. Schep de helft door het eimengsel.",""],
+    ["Leg de guanciale in de koude koekenpan. Zet het vuur middelhoog.",""],
+    ["Bak de guanciale 8–10 minuten, tot het vet eruit loopt en de reepjes goudbruin en knapperig zijn.",""],
+    ["Zet het vuur onder de koekenpan uit. Laat het vet in de pan zitten.",""],
+    ["Kook de pasta 1 minuut korter dan op het pak staat.",""],
+    ["Schep een kopje kookwater uit de pan voordat je afgiet.",""],
+    ["Doe de pasta met een tang direct in de koekenpan met guanciale en vet. Hussel goed.",""],
+    ["Laat de pan 1 minuut afkoelen, van het vuur af. Dit is belangrijk: anders wordt het ei roerei.",""],
+    ["Roer 2–3 eetlepels kookwater door het eimengsel.",""],
+    ["Giet het eimengsel over de pasta en roer en schud snel door elkaar.",""],
+    ["Voeg scheutjes kookwater toe tot de saus glanzend en romig is. Het ei bindt door de warmte van de pasta, van het vuur af.",""],
+    ["Verdeel over borden, strooi de rest van de peper en wat extra Pecorino erover. Eet direct op.",""]
+  ],
+  tip:"Guanciale (gedroogde varkenswang) vind je bij Italiaanse delicatessenzaken of online. Niet te vinden? Neem pancetta in blokjes of reepjes, of als het moet ontbijtspek in reepjes. Pecorino Romano heeft de AH en Jumbo vaak bij de kaas; anders alleen Parmigiano gebruiken. Wordt de saus te dik: scheutje kookwater erbij. Te dun: even blijven roeren, hij dikt vanzelf in. Nooit room, nooit knoflook: dat is de Romeinse regel.",
+  check:["Het bijschrift noemt alleen de ingrediënten (eieren, Pecorino, Parmigiano, guanciale, peper, pastawater). Werkwijze volgens de klassieke Romeinse methode.","Hoeveelheid geschat voor 4 grote eters."]
+},
+{
+  id:"hoisin-knoflooknoedels", t:"Knapperige hoisin-knoflooknoedels", land:"wereld", p:4, tijd:"20 min", prijs:1, tiktok:true,
+  bron:"Hetty McKinnon / NYT Cooking",
+  intro:"Snelle noedels met een zoet-zoute hoisin-sojasaus, veel knoflook en lente-ui. Je laat ze even met rust in de pan, zodat de onderkant knapperig wordt. Dit recept stond in de top 50 recepten van 2025 van NYT Cooking. Gevonden in een korte kookvideo: een recept van Hetty McKinnon voor NYT Cooking.",
+  tags:["noedels","hoisin","soja","knoflook","lente-ui","sesam","vegetarisch"],
+  ing:["400|g|gedroogde tarwe- of eiernoedels","4|el|hoisinsaus (± 60 ml)","2|el|sojasaus","1|el|sesamolie","2|tl|honing of ahornsiroop","2|el|zonnebloemolie","6||teentjes knoflook, fijngehakt","6||lente-uitjes","4|el|geroosterd sesamzaad","||zout","||peper"],
+  gear:["grote pan","vergiet","grote koekenpan of wok","klein kommetje"],
+  steps:[
+    ["Snijd de lente-uitjes in ringetjes. Houd het witte en het groene deel apart.",""],
+    ["Kook de noedels in water met zout tot ze net gaar zijn (beetgaar).",""],
+    ["Giet af en spoel ze koud onder de kraan. Laat goed uitlekken.",""],
+    ["Roer in het kommetje de hoisin, sojasaus, sesamolie en honing door elkaar.",""],
+    ["Verhit de olie in de grote koekenpan op middelhoog vuur.",""],
+    ["Bak de knoflook en het wit van de lente-ui ± 1 minuut, tot het lekker ruikt. Niet bruin laten worden.",""],
+    ["Giet direct de saus erbij.",""],
+    ["Doe de noedels erbij en schep om tot alles bedekt is.",""],
+    ["Druk de noedels plat en laat ze 2–3 minuten met rust, tot de onderkant knapperig is.",""],
+    ["Proef en breng op smaak met zout en peper.",""],
+    ["Strooi het sesamzaad en het groen van de lente-ui erover. Meteen eten.",""]
+  ],
+  tip:"Hoisinsaus vind je bij elke supermarkt in het Aziatische schap of bij de toko. Mie-noedels uit de supermarkt werken prima. Grote eters: neem 500 g noedels en maak 1,5 keer de saus. Lekker met een gebakken ei of wokgroente erbij. Sesamzaad zelf roosteren: 2 minuten in een droge pan.",
+  check:["Opgeschreven uit Wendy's screenshots (Hetty McKinnon / NYT Cooking). Oz en cups omgerekend naar gram en lepels, in eigen woorden."]
+},
+{
+  id:"toum", t:"Toum: Libanese knoflooksaus", land:"wereld", p:8, tijd:"20 min", prijs:1, tiktok:true,
+  bron:"Chef Mike (YouTube)",
+  intro:"Spierwitte, luchtige knoflooksaus uit Libanon, stevig als mayonaise maar zonder ei. Het geheim is een lepel gekookte aardappel, daardoor schift de saus niet zo snel. Lekker bij kip, shoarma, gegrilde groente en brood. Dit recept maakt ± 1 pot (350 ml). Gevonden op TikTok bij Chef Mike.",
+  tags:["knoflook","saus","aardappel","olie","vegetarisch","vegan","glutenvrij"],
+  ing:["150|g|gepelde knoflook (± 4 bollen, 1 beker vol)","1|el|gekookte aardappel zonder schil (flinke schep)","240|ml|milde olijfolie (of zonnebloemolie)","1|snuf|zout"],
+  gear:["keukenmachine (foodprocessor)","maatbeker met tuit","spatel","schone pot met deksel"],
+  steps:[
+    ["Kook een klein stukje aardappel gaar en laat het afkoelen. Pel het.",""],
+    ["Doe de knoflook en het zout in de keukenmachine.",""],
+    ["Pulseer tot de knoflook heel fijn gehakt is. Schraap de wand af met de spatel.",""],
+    ["Zet de machine uit en doe de gekookte aardappel erbij.",""],
+    ["Draai tot het een romige pasta is.",""],
+    ["Laat de machine draaien en giet de olie er heel langzaam bij, in een dun straaltje. Dit duurt een paar minuten: niet haasten, anders schift de saus.",""],
+    ["Laat daarna nog ± 5 minuten doordraaien, tot de saus wit, glad en luchtig is.",""],
+    ["Schep in een schone pot en zet in de koelkast, of serveer direct.",""]
+  ],
+  tip:"Gebruik milde (lichte) olijfolie of zonnebloemolie, geen extra vierge: die wordt bitter in de machine. Kant-en-klaar gepelde knoflook (zakje bij de AH, Lidl of Turkse winkel) scheelt heel veel pelwerk. Haal groene kiemen uit de teentjes, die maken de saus scherp. Schift de saus toch? Doe 1 el ijswater of een extra lepel aardappel in een schone machine en giet de geschifte saus er langzaam bij. In een afgesloten pot tot 1 maand houdbaar in de koelkast.",
+  check:["Opgeschreven uit Wendy's screenshots (Chef Mike). Cups omgerekend: 1 cup knoflook ≈ 150 g, 1 cup olie = 240 ml."]
+},
+{
+  id:"linguine-pomodoro", t:"Linguine pomodoro (de favoriet van Frank Sinatra)", land:"pasta", p:4, tijd:"25 min", prijs:1, tiktok:true,
+  bron:"Detroit-kok (YouTube Shorts)",
+  intro:"Simpele, frisse pasta met kerstomaatjes die je in olie en boter laat openploffen, met knoflook, basilicum en een vleugje chili. Het zou de lievelingspasta van Frank Sinatra zijn geweest. Gevonden op TikTok bij een kok uit Detroit.",
+  tags:["pasta","linguine","tomaat","ui","knoflook","basilicum","peterselie","kaas","vegetarisch"],
+  ing:["500|g|linguine","500|g|kerstomaatjes","1||ui","3||teentjes knoflook","3|el|olijfolie (+ extra om te besprenkelen)","20|g|roomboter","0,5|tl|chilivlokken","1|hand|verse basilicum","1|hand|verse platte peterselie, gehakt","50|g|Parmigiano Reggiano, vers geraspt","||zout","||zwarte peper"],
+  gear:["grote pastapan","grote hapjespan of koekenpan","kopje (voor pastawater)","rasp"],
+  steps:[
+    ["Zet een grote pan water met flink zout op het vuur.",""],
+    ["Was de tomaatjes en snijd ze doormidden.",""],
+    ["Snipper de ui heel fijn.",""],
+    ["Hak de knoflook fijn.",""],
+    ["Kook de linguine tot hij net beetgaar is.",""],
+    ["Schep voor het afgieten 120 ml kookwater uit de pan.",""],
+    ["Verhit intussen de olijfolie en boter in de hapjespan op middelhoog vuur.",""],
+    ["Doe de ui, knoflook en tomaatjes erin en zet het vuur iets hoger.",""],
+    ["Strooi er zout, peper en chilivlokken over.",""],
+    ["Leg de basilicumblaadjes erop.",""],
+    ["Schud en bak ± 2 minuten.",""],
+    ["Druk een deel van de tomaatjes plat met de achterkant van een lepel.",""],
+    ["Giet het kookwater erbij en laat 3–5 minuten zacht pruttelen.",""],
+    ["Doe de linguine en peterselie in de pan en hussel tot alles bedekt is.",""],
+    ["Rasp de Parmigiano erover, sprenkel er nog wat olijfolie over en eet meteen.",""]
+  ],
+  tip:"Parmigiano Reggiano kan ook vervangen worden door Grana Padano (goedkoper). Geen kerstomaatjes in de winter? Snoeptomaatjes of een blik cherrytomaten uit blik werken ook. Spaghetti in plaats van linguine is prima.",
+  check:["Opgeschreven uit Wendy's screenshots. Het bijschrift geeft geen hoeveelheden: hoeveelheid geschat voor 4 grote eters. ½ cup pastawater = 120 ml."]
+},
+{
+  id:"stoofvlees-friet", t:"Vlaams stoofvlees met friet", land:"nl", p:4, tijd:"3,5 uur", prijs:2, tiktok:true,
+  bron:"Nederlandse kok (social media)",
+  intro:"Mals rundvlees dat uren zachtjes stooft in donker Belgisch bier, met ontbijtkoek en mosterd die de saus dik en zoet-zuur maken. Met friet, mayonaise en bieslook: echt Vlaams comfortfood. Gevonden op TikTok bij een Nederlandse kok; de ingrediënten zijn van hem, de werkwijze is de klassieke Vlaamse manier.",
+  tags:["rundvlees","stoofvlees","bier","ui","knoflook","ontbijtkoek","mosterd","friet","aardappel"],
+  ing:["1|kg|runderriblappen","2|el|bloem","3||grote uien","4||teentjes knoflook","500|ml|Belgisch donker bier (bijv. Westmalle Dubbel, Leffe Bruin of Grimbergen Dubbel)","500|ml|runderbouillon","3||laurierblaadjes","2||kruidnagels","4||takjes tijm","1|el|Dijonmosterd","2|plakken|ontbijtkoek","3|el|appelstroop","2|el|roomboter","||zout en peper","1|scheutje|azijn (optioneel)","1|kg|frietaardappelen of ovenfriet","||mayonaise","1|bosje|verse bieslook"],
+  gear:["grote braadpan (gietijzer) met deksel","snijplank en mes","keukenpapier","oven of friteuse (voor de friet)"],
+  steps:[
+    ["Dep het vlees droog met keukenpapier.",""],
+    ["Snijd het in grote blokken van ± 4 cm.",""],
+    ["Bestrooi met zout en peper.",""],
+    ["Bestuif het vlees met de bloem en schud het overtollige eraf.",""],
+    ["Snijd de uien in halve ringen en hak de knoflook fijn.",""],
+    ["Smelt 1 el boter in de braadpan op hoog vuur.",""],
+    ["Bak het vlees in 2 of 3 porties rondom bruin. Niet te veel tegelijk, anders gaat het koken in plaats van bakken. Schep op een bord.",""],
+    ["Doe de rest van de boter in de pan en zet het vuur middelhoog.",""],
+    ["Bak de uien 10 minuten, tot ze zacht en lichtbruin zijn.",""],
+    ["Bak de knoflook 1 minuut mee.",""],
+    ["Doe het vlees terug in de pan.",""],
+    ["Giet het bier erbij en schraap met een houten lepel de aanbaksels los.",""],
+    ["Giet de bouillon erbij.",""],
+    ["Leg de laurier, kruidnagels en tijm erin.",""],
+    ["Besmeer de plakken ontbijtkoek met mosterd en leg ze bovenop. Niet doorroeren.",""],
+    ["Breng aan de kook, doe het deksel erop en zet het vuur zo laag mogelijk.",""],
+    ["Laat 2,5–3 uur zachtjes stoven. Roer af en toe. Het vlees is klaar als het uit elkaar valt met een vork.",""],
+    ["Vis de laurier, tijmsteeltjes en kruidnagels eruit.",""],
+    ["Roer de appelstroop erdoor. De ontbijtkoek valt nu uit elkaar en maakt de saus dik.",""],
+    ["Proef. Op smaak brengen met zout, peper en eventueel een piepklein scheutje azijn.",""],
+    ["Maak intussen de friet: ovenfriet volgens de verpakking, of verse friet 2 keer frituren (eerst 5 min op 160 °C, laten afkoelen, dan 2–3 min op 180 °C tot goudbruin).",""],
+    ["Bestrooi de friet met zout. Serveer met het stoofvlees, mayonaise en fijngeknipte bieslook.",""]
+  ],
+  tip:"Runderriblappen of sukadelappen zijn het lekkerst, want ze worden heel mals. Geen Belgisch bier? Elk donker bokbier werkt ook. Kan ook in de oven: met deksel 3 uur op 150 °C. Stoofvlees is de volgende dag nog lekkerder: maak het een dag van tevoren. Grote eters: neem 1,5 kg friet.",
+  check:["Ingrediënten voor 4 personen van Wendy's screenshot. De werkwijze is de klassieke Vlaamse stoofvlees-methode, in eigen woorden opgeschreven."]
+},
+{
+  id:"tabouleh", t:"Tabouleh van mama", land:"wereld", p:4, tijd:"30 min (+ drogen)", prijs:1, tiktok:true,
+  bron:"Detroit-kok (YouTube Shorts)",
+  intro:"Echte Libanese tabouleh is vooral een peterseliesalade, met maar een klein beetje bulgur. Fris door citroen, zoetzuur door granaatappelmelasse en met een vleugje gedroogde munt. Dit is het recept van de oma van de kok. Gevonden op TikTok bij een kok uit Detroit.",
+  tags:["peterselie","bulgur","tomaat","ui","lente-ui","citroen","munt","salade","vegetarisch","vegan"],
+  ing:["4|bossen|platte peterselie (± 200 g)","1||gele ui","4||tomaten","4||lente-uitjes","50|g|fijne bulgur","2||citroenen (sap)","6|el|olijfolie","1|el|granaatappelmelasse","1|tl|gedroogde munt","1|tl|zout"],
+  gear:["grote kom","vergiet of fijne zeef","scherp groot mes","snijplank","schone theedoek of slacentrifuge"],
+  steps:[
+    ["Was de peterselie heel goed in koud water.",""],
+    ["Laat de peterselie helemaal droog worden: een paar uur of een nacht op een theedoek. Natte peterselie maakt een waterige salade.",""],
+    ["Snijd de ui in heel kleine blokjes.",""],
+    ["Snijd de tomaten in heel kleine blokjes.",""],
+    ["Snijd de lente-uitjes in dunne ringetjes.",""],
+    ["Pluk de blaadjes van de peterselie. Gooi de dikke stelen weg.",""],
+    ["Rol de blaadjes tot een stevig bundeltje en snijd ze superfijn. Dit duurt even, neem de tijd.",""],
+    ["Doe de bulgur in een zeef en spoel 1–2 minuten onder de koude kraan. Laat goed uitlekken.",""],
+    ["Doe peterselie, ui, tomaat en lente-ui in de grote kom.",""],
+    ["Strooi er zout en gedroogde munt over en pers de citroenen erboven uit.",""],
+    ["Voeg de bulgur toe, zoveel als je lekker vindt.",""],
+    ["Giet de olijfolie en granaatappelmelasse erover.",""],
+    ["Schep alles voorzichtig om met schone handen (of handschoenen), tot het goed gemengd is. Meteen serveren.",""]
+  ],
+  tip:"Granaatappelmelasse (nar ekşisi) koop je bij de Turkse of Marokkaanse winkel. Geen melasse? Neem 1 el balsamico met ½ tl honing. Fijne bulgur heet bij de Turkse winkel 'köftelik bulgur'; grove bulgur kan ook, laat die dan 10 minuten wellen in heet water. De bulgur hoeft niet gekookt: hij wordt zacht van het citroen- en tomatensap. Lekker bij toum, kip of falafel.",
+  check:["Opgeschreven uit Wendy's screenshots. Het bijschrift geeft geen hoeveelheden: hoeveelheid geschat voor 4 grote eters."]
+},
+{
+  id:"linzensalade-rodekool", t:"Franse linzensalade met rode kool", land:"soep", p:4, tijd:"35 min", prijs:1, tiktok:true,
+  bron:"Detroit-kok (YouTube Shorts)",
+  intro:"Een stevige, kleurrijke salade van groene linzen met knapperige rode kool, wortel en rode ui in een frisse mosterd-honingdressing. De warme linzen zuigen de dressing op. Lekker als lunch of als bijgerecht. Gevonden op TikTok bij een kok uit Detroit.",
+  tags:["linzen","rode kool","wortel","rode ui","mosterd","honing","koriander","salade","vegetarisch"],
+  ing:["300|g|groene linzen (Puy-linzen)","2||laurierblaadjes","3||teentjes knoflook, gekneusd","1|hand|verse koriander","300|g|rode kool (± ¼ kool)","2||wortels","1||rode ui","3|el|rodewijnazijn","6|el|olijfolie","1|el|Dijonmosterd","1|el|honing","||zout","||zwarte peper"],
+  gear:["grote pan","vergiet","grote kom","garde of vork","rasp of scherp mes"],
+  steps:[
+    ["Spoel de linzen goed af in een vergiet.",""],
+    ["Doe ze in de pan met ruim koud water.",""],
+    ["Voeg de laurier, knoflook en een paar takjes koriander toe.",""],
+    ["Breng aan de kook en laat 20–25 minuten zacht koken, tot de linzen zacht zijn maar niet uit elkaar vallen.",""],
+    ["Klop intussen in de grote kom de mosterd, honing, azijn, zout en peper door elkaar.",""],
+    ["Klop de olijfolie erdoor tot een gebonden dressing.",""],
+    ["Snijd de rode ui in dunne ringen.",""],
+    ["Snijd de wortels in dunne reepjes of rasp ze grof.",""],
+    ["Snijd de rode kool in heel dunne reepjes.",""],
+    ["Doe de groente in de kom en schep goed om met de dressing.",""],
+    ["Giet de linzen af. Vis de laurier, knoflook en koriander eruit.",""],
+    ["Doe de warme linzen bij de groente en schep voorzichtig om.",""],
+    ["Proef en breng op smaak met zout en peper. Strooi er wat verse koriander over.",""]
+  ],
+  tip:"Puy-linzen (Franse groene linzen) houden hun vorm het best; je vindt ze bij AH, Jumbo of de natuurwinkel. Gewone groene of bruine linzen kunnen ook, kook ze dan korter en blijf proeven. Snel? Neem 2 potten gekookte linzen (uitgelekt). Geen koriander? Neem peterselie. Zout de linzen pas na het koken, anders blijven ze hard. Blijft 2–3 dagen goed in de koelkast.",
+  check:["Opgeschreven uit Wendy's screenshots. Het bijschrift geeft geen hoeveelheden: hoeveelheid geschat voor 4 grote eters."]
+},
+{
+  id:"cowboy-candy", t:"Cowboy candy: gekonfijte jalapeño's met perzik", land:"wereld", p:8, tijd:"20 min", prijs:1, tiktok:true,
+  bron:"Chef Mike (YouTube)",
+  intro:"Zoet, zuur en pittig tegelijk: jalapeño-ringetjes en perzik gekonfijt in een siroop van bruine suiker en appelazijn. Heerlijk op een burger, op toast met roomkaas, bij kaas of bij gegrild vlees. Dit recept maakt ± 1 grote pot. Gevonden op TikTok bij Chef Mike.",
+  tags:["jalapeño","peper","perzik","suiker","azijn","inmaak","vegetarisch","vegan","glutenvrij"],
+  ing:["250|g|jalapeño's (± 12 stuks)","2||rijpe perziken (of 1 blikje perziken op sap, uitgelekt)","400|g|lichtbruine basterdsuiker","240|ml|appelazijn","1|tl|inmaakkruiden (zie tip)","1|snuf|zout"],
+  gear:["steelpan","snijplank en mes","huishoudhandschoenen","schone hittebestendige pot met deksel (± 750 ml)"],
+  steps:[
+    ["Trek handschoenen aan: jalapeño's prikken in je huid en ogen.",""],
+    ["Was de jalapeño's en de perziken.",""],
+    ["Snijd de jalapeño's in dunne ringetjes. Steeltjes weg.",""],
+    ["Snijd de perziken in kleine stukjes. Pit weg.",""],
+    ["Doe de suiker, appelazijn, inmaakkruiden en het zout in de steelpan.",""],
+    ["Breng op middelhoog vuur aan de kook en roer tot de suiker is opgelost, ± 3 minuten.",""],
+    ["Doe de jalapeño's en perzik erbij en roer.",""],
+    ["Laat 4–5 minuten zachtjes pruttelen.",""],
+    ["Haal de pan van het vuur en schep alles met de siroop in de schone pot.",""],
+    ["Laat afkoelen tot kamertemperatuur.",""],
+    ["Doe het deksel erop en zet de pot in de koelkast.",""]
+  ],
+  tip:"Inmaakkruiden (pickling spice) zijn hier lastig te vinden. Maak het zelf: ½ tl mosterdzaad, 5 zwarte peperkorrels, 1 laurierblaadje (verkruimeld), eventueel 1 kruidnagel. Jalapeño's vind je in de pepermix van de supermarkt, bij de Turkse winkel of de toko. Minder pittig? Haal de zaadjes eruit. Dit is géén houdbare inmaak voor in de kast: altijd in de koelkast bewaren en binnen ± 3 weken opeten, met een schone lepel.",
+  check:["Opgeschreven uit Wendy's screenshots (Chef Mike). Cups omgerekend: 2 cups bruine suiker ≈ 400 g, 1 cup azijn = 240 ml. Hoeveelheid geschat voor jalapeño's en perziken (staat niet in het bijschrift)."]
+},
+{
+  id:"gr-butter-chicken", t:"Butter chicken van Gordon Ramsay", land:"wereld", p:4, tijd:"1 uur (+ 3–4 uur marineren)", prijs:2,
+  bron:"Gordon Ramsay (Gordon's Great Escape)",
+  intro:"Gordon Ramsay maakte deze versie van de Indiase klassieker in zijn tv-serie Gordon's Great Escape. De kip marineert eerst in citroen en yoghurt met specerijen, gaat dan even de oven in en komt daarna in een romige tomaat-botersaus.",
+  tags:["kip","kippendijen","yoghurt","garam masala","tomaat","room","boter","indiaas","glutenvrij"],
+  ing:["800|g|kippendijfilets zonder vel","2||teentjes knoflook, geperst (marinade)","2|cm|verse gember, fijn geraspt (marinade)","0,5|tl|fijn zeezout","0,5|tl|chilipoeder (heet)","1,5|el|citroensap (marinade)","75|ml|volle yoghurt","0,5|tl|garam masala (marinade)","0,5|tl|kurkuma (marinade)","1|tl|gemalen komijn","2|el|zonnebloemolie (om te bestrijken)","1,5|el|ghee of gesmolten ongezouten roomboter","2||teentjes knoflook, fijngehakt (saus)","2|cm|verse gember, fijngehakt (saus)","1||kardemompeul","2||kruidnagels","1|tl|gemalen koriander","1|tl|garam masala (saus)","1|tl|kurkuma (saus)","1|tl|chilipoeder (heet), of naar smaak (saus)","275|ml|passata (gezeefde tomaten)","1|el|citroensap (saus)","40|g|ongezouten roomboter","100|ml|slagroom","1|el|verse koriander, gehakt"],
+  gear:["2 kommen","vershoudfolie","bakplaat met ovenrooster","oven","kwastje","hapjespan of wok","vijzel of mes (voor de kardemom)","vleesthermometer (handig)"],
+  steps:[
+    ["Snijd de kip in stukken van 3–4 cm.",""],
+    ["Doe de kip in een kom met de knoflook, gember, zout, chilipoeder en citroensap van de marinade.",""],
+    ["Meng goed. Dek af met folie en zet 30 minuten in de koelkast.",""],
+    ["Roer in een andere kom de yoghurt met de garam masala, kurkuma en komijn van de marinade.",""],
+    ["Schep de yoghurt door de kip, tot elk stuk bedekt is.",""],
+    ["Dek weer af. Zet 3–4 uur in de koelkast.",""],
+    ["Verwarm de oven voor op 180 °C (hetelucht 160 °C).",""],
+    ["Leg de kipstukken op het rooster boven de bakplaat. Bak 8–10 minuten.",""],
+    ["Bestrijk de kip met een beetje olie en draai de stukken om.",""],
+    ["Bak nog 10–12 minuten, tot de kip net gaar is: binnenin niet meer roze, het vocht helder (74 °C).",""],
+    ["Kneus de kardemompeul, zodat de zaadjes eruit kunnen.",""],
+    ["Verhit de ghee of boter in de hapjespan op middelhoog vuur.",""],
+    ["Bak de knoflook en gember van de saus ± 1 minuut.",""],
+    ["Voeg kardemom, kruidnagels, koriander, garam masala, kurkuma en chilipoeder toe.",""],
+    ["Roerbak 1–2 minuten, tot het lekker gaat geuren. Laat niet aanbranden.",""],
+    ["Roer de passata en het citroensap erdoor. Laat 2 minuten pruttelen.",""],
+    ["Schep de kip door de saus.",""],
+    ["Voeg de boter en slagroom toe. Blijf roeren tot de boter gesmolten is en de saus glad.",""],
+    ["Proef. Voeg zo nodig zout of chili toe.",""],
+    ["Schep in een warme schaal en strooi de koriander erover.",""]
+  ],
+  tip:"Lekker met basmatirijst of naan. Vis de kruidnagels eruit voor je opdient. Minder pittig? Gebruik zoete paprikapoeder in plaats van de helft van het chilipoeder.",
+  check:["Eigen Nederlandse versie (grammen, °C, NL-supermarkt) van het recept van Gordon Ramsay.","'Tomato purée' (275 ml) is hier passata: zoveel tomatenpuree uit een blikje zou te sterk zijn."]
+},
+{
+  id:"gr-lamskofta", t:"Lamskofta's met munt-yoghurtdip", land:"wereld", p:4, tijd:"35 min", prijs:2,
+  bron:"Gordon Ramsay (LifeStyle FOOD)",
+  intro:"Dit recept komt van Gordon Ramsay: platte koftaburgertjes van lamsgehakt met komijn, munt en peterselie, met een frisse yoghurtdip erbij.",
+  tags:["lam","lamsgehakt","munt","peterselie","komijn","yoghurt","citroen","glutenvrij"],
+  ing:["500|g|lamsgehakt","1||ui, fijn gesnipperd","2||teentjes knoflook, geperst","2|tl|komijnzaad (geroosterd en gemalen)","||chilivlokken, naar smaak","2|el|verse peterselie, gehakt","2|el|verse munt, gehakt","||olijfolie","||zout en zwarte peper","1|bosje|verse munt, alleen de blaadjes (dip)","0,5|tl|geroosterd komijnzaad (dip)","3|el|volle yoghurt (dip)","1|el|citroensap (dip)"],
+  gear:["kleine koekenpan","grillpan (of gewone koekenpan)","mengkom","bord","vijzel (of mes)","serveerkommetje","vleesthermometer (handig)"],
+  steps:[
+    ["Rooster het komijnzaad (voor de koftas én de dip) 1 minuut in de droge kleine pan, tot het geurt.",""],
+    ["Maal 2 tl ervan fijn in de vijzel. Houd ½ tl heel voor de dip.",""],
+    ["Verhit een scheutje olie in de kleine pan op middelhoog vuur.",""],
+    ["Bak de ui en knoflook zacht, ± 5 minuten.",""],
+    ["Voeg de gemalen komijn en chilivlokken toe. Bak 2 minuten mee en blijf roeren.",""],
+    ["Zet de pan opzij en laat het uimengsel iets afkoelen.",""],
+    ["Doe het lamsgehakt in de mengkom.",""],
+    ["Voeg het uimengsel, de peterselie en munt, een scheutje olie en wat zout en peper toe.",""],
+    ["Kneed alles met je handen goed door elkaar.",""],
+    ["Rol er balletjes van zo groot als een golfbal.",""],
+    ["Druk ze plat tot burgertjes van ± 1 cm dik.",""],
+    ["Leg ze op een bord met een beetje olie. Druppel ook olie over de bovenkant.",""],
+    ["Dek af en zet 10 minuten in de koelkast, dan worden ze steviger.",""],
+    ["Dip: kneus de muntblaadjes in de vijzel.",""],
+    ["Roer de munt met de hele komijn, yoghurt, citroensap en wat peper.",""],
+    ["Proef, maak op smaak met zout en schep in een kommetje.",""],
+    ["Verhit de grillpan op middelhoog tot hoog vuur.",""],
+    ["Gril de koftas 5–6 minuten. Draai ze halverwege om, zodat beide kanten bruin zijn.",""],
+    ["Gehakt moet helemaal gaar: snijd er één open. Binnenin niet meer rood, vocht helder (71 °C).",""],
+    ["Dien warm op met de dip ernaast.",""]
+  ],
+  tip:"Lekker in een pitabroodje met sla en tomaat, of met bulgur of couscous. Geen lamsgehakt? Half lams- en half rundergehakt werkt ook.",
+  check:["Eigen Nederlandse versie van het recept van Gordon Ramsay (LifeStyle FOOD).","Hoeveelheid olie, zout en peper: naar smaak, niet in het origineel aangegeven."]
+},
+{
+  id:"gr-tabouleh-geitenkaas", t:"Tabouleh met geitenkaas en walnoten", land:"soep", p:4, tijd:"30 min", prijs:2,
+  bron:"Gordon Ramsay (Gezond met Ramsay)",
+  intro:"Gebaseerd op een recept uit Gordon Ramsay's boek Gezond met Ramsay. Een frisse bulgursalade met tomaat, rode ui en peterselie, met romige geitenkaas, geroosterde walnoten en een zoetje van honing.",
+  tags:["bulgur","geitenkaas","walnoten","tomaat","rode ui","peterselie","citroen","honing","salade","vegetarisch"],
+  ing:["150|g|bulgur (of quinoa voor glutenvrij)","1||rode ui","3||tomaten","1|handvol|verse platte peterselie","1||citroen (rasp en sap)","125|g|zachte geitenkaas","50|g|walnoten","1|el|olijfolie","1|el|honing"],
+  gear:["kookpan","zeef","grote kom","koekenpan","rasp","citruspers","snijplank en mes"],
+  steps:[
+    ["Doe de bulgur in de kookpan. Giet er water op tot het 3–4 cm boven de bulgur staat.",""],
+    ["Breng aan de kook. Zet het vuur laag en laat 10 minuten zachtjes koken.",""],
+    ["Giet af in de zeef en laat een paar minuten uitlekken en drogen.",""],
+    ["Pel de ui en snijd hem in dunne ringen.",""],
+    ["Snijd de tomaten open en schep de zaadjes eruit.",""],
+    ["Snijd de tomaten in kleine blokjes.",""],
+    ["Hak de peterselie fijn.",""],
+    ["Doe ui, tomaat en peterselie in de grote kom.",""],
+    ["Rasp de citroenschil erboven. Pers de citroen uit en doe 2 el sap erbij.",""],
+    ["Rooster de walnoten in de droge koekenpan tot ze licht bruin kleuren. Blijf erbij, ze verbranden snel.",""],
+    ["Schep de bulgur door het groentemengsel.",""],
+    ["Verkruimel de geitenkaas erover.",""],
+    ["Strooi de walnoten erover.",""],
+    ["Druppel de olijfolie en honing eroverheen.",""]
+  ],
+  tip:"Glutenvrij? Kook quinoa in plaats van bulgur (± 15 min). Bulgur vind je bij de Turkse supermarkt of in de wereldschap; couscous kan ook. Lekker als lunch of als bijgerecht bij de lamskofta's.",
+  check:["Eigen woorden; gebaseerd op een recept uit Gezond met Ramsay (Gordon Ramsay)."]
+},
+{
+  id:"jo-risotto-basis", t:"Risotto: het basisrecept van Jamie", land:"pasta", p:4, tijd:"35 min", prijs:2,
+  bron:"Jamie Oliver",
+  intro:"Dit basisrecept is van Jamie Oliver. Volg de drie fases rustig en blijf ± 17 minuten bij de pan, dan krijg je een romige risotto met nog net een beetje bite.",
+  tags:["risotto","rijst","Parmezaanse kaas","boter","witte wijn","bleekselderij","sjalot","glutenvrij","vegetarisch"],
+  ing:["1,2|l|bouillon (kippen- of groentebouillon)","1|el|olijfolie","3||sjalotten, fijngehakt","0,5||struik bleekselderij, fijngehakt (zonder de taaie buitenste stengels)","2||teentjes knoflook, fijngehakt","400|g|risottorijst (arborio)","100|ml|droge witte wijn","70|g|roomboter","100|g|Parmezaanse kaas, vers geraspt (85–100 g)","||zeezout en zwarte peper"],
+  gear:["2 pannen (één voor de bouillon)","soeplepel","houten lepel","rasp"],
+  steps:[
+    ["Fase 1. Verwarm de bouillon in een pan en houd hem heet op laag vuur.",""],
+    ["Verhit de olijfolie in de andere pan op middelhoog vuur.",""],
+    ["Bak sjalot, selderij en een snufje zout ± 3 minuten zacht. Niet laten kleuren.",""],
+    ["Voeg de knoflook toe en bak 2 minuten mee.",""],
+    ["Doe de rijst erbij en zet het vuur hoger. Vanaf nu blijf je bij de pan.",""],
+    ["Roer 2–3 minuten, tot de korrels glazig zijn. De rijst mag niet bruin worden: te heet? Vuur lager.",""],
+    ["Giet de wijn erbij en blijf roeren tot hij is opgenomen.",""],
+    ["Fase 2. Doe een soeplepel hete bouillon en een snufje zout erbij.",""],
+    ["Zet het vuur zo dat de rijst zachtjes pruttelt, niet hard kookt.",""],
+    ["Roer tot de bouillon is opgenomen. Pas dan de volgende lepel erbij.",""],
+    ["Herhaal ± 15 minuten.",""],
+    ["Proef een korrel: zacht met nog een klein beetje bite? Dan is hij klaar. Nog te hard? Nog een lepel bouillon.",""],
+    ["Maak op smaak met zout en peper.",""],
+    ["Fase 3. Haal de pan van het vuur.",""],
+    ["Roer voorzichtig de boter en het grootste deel van de kaas erdoor.",""],
+    ["Dien meteen op en strooi de rest van de kaas erover.",""]
+  ],
+  tip:"Maak meer bouillon dan nodig (± 1,2 liter): halverwege bijmaken lukt niet als je moet blijven roeren. Proef de bouillon vooraf; hij mag lekker op smaak zijn. Vegetarisch? Neem groentebouillon en vegetarische Parmezaanse kaas. Variatie: risotto met paddenstoelen.",
+  check:["Eigen woorden van het basisrecept van Jamie Oliver. Bouillon iets ruimer genomen (1,2 l) zoals de tip uit het kookboek."]
+},
+{
+  id:"jo-risotto-paddenstoelen", t:"Jamie's risotto met paddenstoelen", land:"pasta", p:4, tijd:"45 min", prijs:2,
+  bron:"Jamie Oliver",
+  intro:"Een variatie op het risotto-basisrecept van Jamie Oliver: met gebakken paddenstoelen, tijm, peterselie en een vleugje citroen.",
+  tags:["risotto","rijst","paddenstoelen","champignons","tijm","peterselie","Parmezaanse kaas","glutenvrij","vegetarisch"],
+  ing:["1,2|l|bouillon (kippen- of groentebouillon)","1|el|olijfolie (risotto)","3||sjalotten, fijngehakt","0,5||struik bleekselderij, fijngehakt","2||teentjes knoflook, fijngehakt (risotto)","400|g|risottorijst (arborio)","100|ml|droge witte wijn","70|g|roomboter","100|g|Parmezaanse kaas, vers geraspt (85–100 g)","250|g|paddenstoelen (bijv. kastanjechampignons, oesterzwammen, cantharellen)","3|el|olijfolie (paddenstoelen)","1|handvol|verse tijm, alleen de blaadjes","1||teentje knoflook, fijngehakt (paddenstoelen)","1|handvol|verse peterselie, grof gehakt","1|snufje|chilipoeder","1|scheutje|citroensap","||zeezout en zwarte peper"],
+  gear:["2 pannen (één voor de bouillon)","grote koekenpan","soeplepel","houten lepel","kwastje of keukenpapier","rasp"],
+  steps:[
+    ["Veeg de paddenstoelen schoon met een kwastje of keukenpapier.",""],
+    ["Snijd ze in plakjes. Cantharellen scheur je in stukjes.",""],
+    ["Verhit 1 el olie in de koekenpan op hoog vuur. Bak de paddenstoelen in 2–3 porties, niet alles tegelijk.",""],
+    ["Doe per portie wat tijm erbij en bak ± 1 minuut. Schep om.",""],
+    ["Voeg wat knoflook en een snufje zout toe. Bak nog een paar minuten tot ze mooi bruin zijn.",""],
+    ["Doe alle paddenstoelen terug in de pan. Schep er peterselie, chilipoeder en citroensap door. Proef.",""],
+    ["Hak de helft van de paddenstoelen fijn. Houd de rest apart.",""],
+    ["Maak de risotto volgens het basisrecept van Jamie (fase 1): bouillon heet, sjalot, selderij en knoflook zacht, rijst glazig, wijn erbij.",""],
+    ["Fase 2: roer na de eerste lepel bouillon de fijngehakte paddenstoelen erdoor.",""],
+    ["Ga verder met lepel voor lepel bouillon, ± 15 minuten, tot de rijst zacht is met nog een beetje bite.",""],
+    ["Fase 3: haal de pan van het vuur. Roer boter, kaas en de rest van de paddenstoelen erdoor.",""],
+    ["Dien meteen op met nog wat kaas erover.",""]
+  ],
+  tip:"Een mix van paddenstoelen geeft de meeste smaak; cantharellen zijn extra lekker. De gebakken paddenstoelen (stap 1–6) zijn ook heerlijk los, bij vlees of op toast.",
+  check:["Eigen woorden van de paddenstoelenvariant van Jamie Oliver. In het origineel staat 3 el olie bij de ingrediënten en 1 el in de bereiding: hier 1 el per portie bakken."]
+},
+{
+  id:"jo-caesarsalade", t:"Jamie's caesarsalade met kip en bacon", land:"soep", p:4, tijd:"1 uur 15 min", prijs:2,
+  bron:"Jamie Oliver",
+  intro:"Een caesarsalade op de manier van Jamie Oliver: kippenpootjes en ciabatta roosteren samen in de oven met rozemarijn en bacon, met een frisse dressing van citroen, Parmezaan en crème fraîche.",
+  tags:["kip","drumsticks","bacon","ciabatta","Parmezaanse kaas","sla","citroen","salade"],
+  ing:["4||kippendrumsticks","1||ciabatta (afbakbrood)","3||takjes verse rozemarijn","12||dunne plakjes bacon (ontbijtspek)","75|g|Parmezaanse kaas","1|el|crème fraîche","75|g|krulsla","75|g|veldsla","1||citroen (sap)","0,5||teentje knoflook","2|el|olijfolie","||zout en peper"],
+  gear:["oven","braadslede of ovenschaal","knoflookpers","citruspers","kom","rasp","vleesthermometer (handig)"],
+  steps:[
+    ["Verwarm de oven voor op 200 °C (hetelucht 180 °C).",""],
+    ["Snijd de korst van de ciabatta en snijd het brood in repen.",""],
+    ["Leg de broodrepen in de braadslede.",""],
+    ["Leg de drumsticks erop.",""],
+    ["Druppel de olijfolie erover.",""],
+    ["Hak de rozemarijn fijn en strooi over kip en brood.",""],
+    ["Hussel alles om. Leg de drumsticks weer bovenop.",""],
+    ["Zet 45 minuten in de oven.",""],
+    ["Haal de braadslede eruit. Leg de bacon over de kip en het brood.",""],
+    ["Zet nog 15 minuten terug in de oven.",""],
+    ["Controleer de kip: steek in het dikste deel, bij het bot. Vocht helder en niet roze (74 °C)? Dan is hij gaar.",""],
+    ["Dressing: pers de knoflook en de citroen uit in een kom.",""],
+    ["Rasp het grootste deel van de Parmezaan erbij.",""],
+    ["Roer de crème fraîche erdoor. Maak op smaak met zout en peper.",""],
+    ["Pluk het kippenvlees van de botten.",""],
+    ["Scheur de bacon en de broodrepen in stukken.",""],
+    ["Verdeel de sla over de borden.",""],
+    ["Leg kip, croutons en bacon erop.",""],
+    ["Schep de dressing erover en rasp de rest van de Parmezaan erover.",""]
+  ],
+  tip:"Laat de kip even afkoelen voor je het vlees van de botten plukt. Geen drumsticks? Kippendijen kunnen ook; controleer dan na 35 minuten.",
+  check:["Eigen woorden van Jamie's caesarsalade."]
+},
+{
+  id:"gr-briochebrood", t:"Briochebrood van Gordon Ramsay", land:"bak", p:12, tijd:"1 uur + 2–4 uur rijzen", prijs:2,
+  bron:"Gordon Ramsay (Desserts van een meesterchef)",
+  intro:"Dit recept komt uit het boek Desserts van een meesterchef van Gordon Ramsay. Een zacht, boterig brood met veel eieren, gebakken in twee cakevormen.",
+  tags:["brood","brioche","ei","boter","bakken","gist"],
+  ing:["250|g|tarwebloem","1|zakje|gedroogde gist (7 g)","1|tl|fijn zeezout","2|el|fijne kristalsuiker","6||middelgrote scharreleieren, losgeklopt","240|g|roomboter, zacht","||extra boter en bloem (voor de vormen)","1||eidooier (glazuur)","2|tl|water (glazuur)"],
+  gear:["keukenmachine of mixer met deeghaken","2 cakevormen (± 25 cm)","vershoudfolie","kwastje","oven","taartrooster"],
+  steps:[
+    ["Spoel de mengkom om met warm water en droog hem af. Zo is de kom lekker lauw.",""],
+    ["Doe bloem, gist, zout en suiker in de kom en schep om.",""],
+    ["Zet de mixer op lage stand. Voeg de eieren beetje bij beetje toe, tot het deeg glad is.",""],
+    ["Houd de mixer op lage stand. Voeg de zachte boter lepel voor lepel toe.",""],
+    ["Wacht steeds tot de boter is opgenomen voor de volgende lepel.",""],
+    ["Laat de mixer daarna nog 10 minuten draaien.",""],
+    ["Dek de kom af. Laat het deeg op een warme plek rijzen tot het twee keer zo groot is.",""],
+    ["Vet intussen de cakevormen in en bestuif ze met bloem.",""],
+    ["Druk de lucht uit het deeg en verdeel het in 2 gelijke delen.",""],
+    ["Verdeel elk deel in 3 stukken en rol er bollen van.",""],
+    ["Leg 3 bollen naast elkaar in elke vorm en druk ze licht aan.",""],
+    ["Dek af met folie. Laat 1–3 uur rijzen op een warme plek, tot de vormen bijna voor driekwart vol zijn. Sla dit niet over: zo wordt het brood luchtig.",""],
+    ["Verwarm de oven voor op 190 °C (hetelucht 170 °C).",""],
+    ["Klop de eidooier los met het water. Haal de folie eraf en bestrijk de brioches.",""],
+    ["Bak 30–35 minuten, tot ze goudbruin en goed gerezen zijn.",""],
+    ["Gaar? Klop op de onderkant: het klinkt hol. Of prik er een satéprikker in: die komt droog eruit.",""],
+    ["Laat 5 minuten in de vormen rusten.",""],
+    ["Haal ze eruit en laat helemaal afkoelen op het rooster.",""]
+  ],
+  tip:"Eet het brood binnen 2 dagen op. Of pak het goed in folie en vries het in: tot 6 weken houdbaar. Lekker voor wentelteefjes!",
+  check:["Eigen woorden van het recept uit Desserts van een meesterchef (Gordon Ramsay).","Let op: 250 g bloem staat zo in het kookboek, maar met 6 eieren en 240 g boter lijkt dat weinig voor 2 grote broden. Mogelijk is het 500 g; controleer het boek."]
+},
+{
+  id:"guacamole", t:"Guacamole", land:"mx", van:"Wendy", p:4, tijd:"10 min", prijs:2,
+  intro:"Romig, fris en altijd op.",
+  tags:["avocado","tomaat","ui","knoflook","limoen","koriander","peper"],
+  ing:["2||rijpe avocado('s)","1||teentje(s) knoflook","1||tomaat(en)","1||ui(en)","1|el|limoensap","0,5||Spaanse peper","0,25|bos|verse koriander","||zout en peper"],
+  gear:["kom","vork"],
+  steps:[
+    ["Prak de avocado fijn. Tomaat zonder zaadjes in blokjes, ui heel klein, knoflook geperst.",""],
+    ["Alles met limoensap door de avocado. Op smaak met zout, peper, koriander en Spaanse peper.",""]
+  ],
+  tip:"Avocado nog hard? Leg hem in een zakje bij een banaan.",
+  check:["Spaanse peper en koriander stonden bij de ingrediënten maar niet in de bereiding: toegevoegd.","Hoeveelheden die er niet bij stonden (olie, boter, water, kruiden): hoeveelheid geschat."]
+},
+{
+  id:"tortillas-sander", t:"Vegetarische tortilla's à la Sander", land:"mx", van:"Sander", p:4, tijd:"25 min", prijs:1,
+  intro:"Zoet, pittig en vol: bonen, ananas, rozijnen en olijven.",
+  tags:["bonen","tomaat","paprika","ui","tortilla"],
+  ing:["1||ui(en)","1||groene paprika('s)","1|el|olie","1|blik|tomatenblokjes","2|tl|oregano","1|mespunt|kaneel","1|blik|kidneybonen","3|el|ananasblokjes","2|el|rozijnen","15||groene olijf/olijven","100|g|geraspte kaas","8||tortilla('s)"],
+  gear:["koekenpan met deksel","vergiet"],
+  steps:[
+    ["Snipper de ui. Snijd de paprika in reepjes. Spoel de bonen af. Halveer de olijven.",""],
+    ["Verhit de olie in de koekenpan op middelhoog vuur. Smoor ui en paprika ± 5 min.",""],
+    ["Doe tomatenblokjes, oregano en kaneel erbij. Laat 5 min pruttelen.",""],
+    ["Roer ananas, rozijnen en bonen erdoor. 3 min warm laten worden.",""],
+    ["Roer op het laatst de olijven erdoor. Schep de vulling in een kom.",""],
+    ["Leg een tortilla in de droge koekenpan op middelhoog vuur.",""],
+    ["Schep er vulling op en strooi er kaas over.",""],
+    ["Deksel erop. Laat 1–2 min staan, tot de kaas gesmolten is.",""],
+    ["Rol de tortilla op. Doe hetzelfde met de rest.",""]
+  ],
+  check:["Olie stond niet bij de ingrediënten: toegevoegd.","Kaas: 100 g, hoeveelheid geschat."]
+},
+/* ============ TUNESIË & MAROKKO ============ */
+{
+  id:"couscous-mama", t:"Marokkaanse couscous met vlees en groenten", land:"ma", van:"Wendy", p:6, tijd:"3 u", prijs:3, top:true,
+  intro:"Een Marokkaans feestmaal (de kaneel verraadt het: die gebruik je in Tunesië niet): gestoomde couscous als een vulkaan, met lam, groenten en kikkererwten.",
+  tags:["lam","couscous","wortel","aardappel","courgette","kikkererwten","ui","tomaat","koriander"],
+  ing:["1250|g|middelfijne couscous (Dari)","1000|g|lamsvlees zonder bot (of rund), in grote stukken","2||grote ui(en)","2||grote tomaat(en)","1|bos|verse koriander (klein)","1|bos|platte peterselie (klein)","5||grote wortel(s)","3||aardappel(s)","4||kleine meiraap/-rapen","1||courgette(s)","500|g|pompoen","2|pot|kikkererwten","50|g|roomboter of smen","1|el|zout (vlees)","1|el|zwarte peper","1|dsl|gemalen komijn","1|dsl|kaneel","1|dsl|gemberpoeder","1|zakje|saffraanpoeder","2||runderbouillonblokje(s)","6|el|olijfolie","2500|ml|heet water (pan)","375|ml|lauw water (couscous, 1e keer)","250|ml|lauw water (couscous, 2e keer)","1|dsl|zout (couscous)","1|hand|tuinbonen (optioneel)"],
+  gear:["couscouspan met keskes (stoommandje bovenop)","grote platte schaal","theedoek","draadje of keukentouw","tweede pan voor de zachte groenten"],
+  steps:[
+    ["Bind koriander en peterselie met een draadje samen tot een bosje. Dit heet een builtje: zo vis je de kruiden er straks makkelijk weer uit.",""],
+    ["Halveer de uien en de tomaten.",""],
+    ["Verhit 4 el olijfolie in het onderste deel van de couscouspan op middelhoog vuur. Bak het vlees rondom bruin (± 8 min).",""],
+    ["Doe uien, tomaten en alle specerijen erbij: zout voor het vlees, zwarte peper, komijn, kaneel, gember en saffraan. Deksel erop en 20–30 min zacht sudderen.",""],
+    ["Giet het hete water erbij, tot de pan half tot driekwart vol is. Doe de bouillonblokjes en het builtje erin en breng aan de kook.",""],
+    ["Doe de couscous in de platte schaal. Besprenkel met het lauwe water voor de 1e keer en strooi het zout voor de couscous erover.",""],
+    ["Laat de couscous door je vingers glijden tot alles los is. Niet te nat: er mogen geen klontjes in zitten.",""],
+    ["Doe de couscous in de keskes (het stoommandje). Zet hem op de pan en stoom 15 min. Wikkel een theedoek om de naad, dan ontsnapt er geen stoom.",""],
+    ["Snijd ondertussen de groenten. Wortels: schrappen, in de lengte doormidden en in grove stukken. Aardappels en meirapen: schillen en in vieren. Courgette en pompoen: schillen waar nodig en in grove stukken.",""],
+    ["Stort de couscous terug in de schaal. Sprenkel 2 el olijfolie en het lauwe water voor de 2e keer erover. Maak los met een vork en je vingers.",""],
+    ["Doe de harde groenten (wortel, aardappel, meirapen) bij het vlees. Breng weer aan de kook.",""],
+    ["Zet de keskes met couscous terug op de pan en stoom nog 20 min.",""],
+    ["Stort de couscous weer in de schaal en maak opnieuw los. Zet hem nog niet terug.",""],
+    ["Laat vlees en groenten zacht doorkoken tot het vlees heel zacht is (± 45 min).",""],
+    ["Spoel de kikkererwten af en doe ze het laatste kwartier bij het vlees.",""],
+    ["Doe courgette, pompoen en tuinbonen in de tweede pan met een paar soeplepels saus uit de grote pan. Laat ± 15 min zacht garen.",""],
+    ["Zet de couscous een laatste keer op de pan. Hij is klaar als de stoom er dwars doorheen komt (± 10 min).",""],
+    ["Roer de boter door de couscous. Vis het builtje uit de pan.",""],
+    ["Schep de couscous als een vulkaan op de schaal. Vlees in het midden, groenten eroverheen. Saus apart erbij.",""]
+  ],
+  tip:"Pittiger? Neem 2 verse rode pepers in plaats van de zwarte peper. In plaats van meirapen kan ook 500 g knolletjes. Toetje van de witte couscous: een bord met flink poedersuiker en kaneel, of met poedersuiker en granaatappel. Met verse muntthee.",
+  check:["Kool en tuinbonen werden in de bereiding genoemd, maar stonden niet bij de ingrediënten: tuinbonen toegevoegd als optie.","Zout: 1 el gaat bij het vlees, 1 dsl over de couscous (zo staat het in het kookboek).","Pompoen: 500 g, hoeveelheid geschat.","Water: 1 glas = ± 250 ml; hete water voor de pan ± 2,5 liter, hoeveelheid geschat."]
+},
+{
+  id:"kiptagine", t:"Kiptajine met abrikozen", land:"ma", van:"Wendy", p:4, tijd:"1 u", prijs:2,
+  intro:"Zoet en geurig, met kaneel, gember en citroenrasp.",
+  tags:["kip","ui","citroen","koriander"],
+  ing:["1||grote boerenkip, in stukken","150|g|gedroogde abrikozen","0,5||citroen(en) (de rasp)","2||ui(en), geraspt","4|el|zonnebloemolie","0,5|dsl|gemberpoeder","0,5|dsl|kaneelpoeder","4||takje(s) koriander","200|ml|kippenbouillon","||zout en zwarte peper","||Marokkaans brood"],
+  gear:["tajine (op een vlamverdeler!) of braadpan"],
+  steps:[
+    ["Wel de abrikozen in lauw water. Wrijf de kip in met geraspte ui, zout en peper.",""],
+    ["Bak de kip bruin in de olie, roer gember en kaneel erdoor.",""],
+    ["Abrikozen, citroenrasp, koriander (als bosje) en bouillon erbij. ± 35–40 min zacht met deksel tot de kip bij het bot gaar is, dan 5 min zonder tot de saus dik is.",""]
+  ],
+  tip:"Nieuwe kleitajine? Eerst 2,5 uur met water en een kopje olie op een vlamverdeler zetten, dan sluit de klei. Geen hele kip? Neem 1 kg kippenpoten.",
+  check:[]
+},
+{
+  id:"rode-batata", t:"Mama's rode batata", land:"tn", van:"Mama", p:4, tijd:"2 u 45", prijs:2,
+  intro:"Tunesische stoofpot met lam, aardappel en paprika in een rode saus. De volgende dag lekker met macaroni.",
+  tags:["lam","aardappel","paprika","ui","tomatenpuree","peper"],
+  ing:["600|g|lamsvlees zonder vet of bot","2||grote ui(en)","1||blik tomatenpuree","1|el|paprikapoeder","8||grote aardappel(s)","4||Spaanse peper(s)","3||rode en gele paprika('s)","4|el|olijfolie","||zout en peper","||Arabisch brood"],
+  gear:["grote pan met deksel"],
+  steps:[
+    ["Vlees in 4 stukken rondom aanbraden in flink olijfolie. Zout, peper en paprikapoeder erbij.",""],
+    ["Uien en tomatenpuree erbij, 20 min al roerend sudderen. Pan half tot driekwart vullen met water, ± 2 uur sudderen.",""],
+    ["Aardappels in de lengte in vieren erbij, plus de hele Spaanse pepers. Als de aardappels bijna gaar zijn: paprika in grote stukken erbij.",""]
+  ],
+  tip:"Ook lekker met doperwten en artisjokken in plaats van paprika.",
+  check:["Hoeveelheden die er niet bij stonden (olie, boter, water, kruiden): hoeveelheid geschat."]
+},
+{
+  id:"gele-batata", t:"Mama's gele batata", land:"tn", van:"Mama", p:4, tijd:"1 u 15", prijs:1, top:true,
+  intro:"Kip met aardappel, knoflook en verse koriander en peterselie. Simpel en heerlijk.",
+  tags:["kip","aardappel","ui","knoflook","tomaat","koriander"],
+  ing:["8||kippendrumstick(s)","2||grote ui(en)","3||grote teentje(s) knoflook","2||tomaat(en)","1|tl|gemberpoeder","||zout en peper","3|el|olijfolie","0,5|bos|verse koriander (kosbar)","0,5|bos|platte peterselie (maadnus)","250|ml|water","7||grote aardappel(s)","||Arabisch brood (erbij)"],
+  gear:["grote pan met deksel","staafmixer of scherp mes"],
+  steps:[
+    ["Pluk de blaadjes van koriander en peterselie en maal ze fijn. Wat over is kun je invriezen.",""],
+    ["Snipper de uien, hak de knoflook fijn en snijd de tomaten in stukjes.",""],
+    ["Verhit de olie in de grote pan op middelhoog vuur. Bak de drumsticks rondom bruin (± 8 min).",""],
+    ["Doe uien, knoflook, de fijne kruiden, gember, zout, peper en tomaten erbij. Deksel erop en 10 min sudderen op laag vuur.",""],
+    ["Giet het water erbij. Deksel erop en ± 30 min zacht laten sudderen.",""],
+    ["Schil ondertussen de aardappels en snijd ze in de lengte in vieren.",""],
+    ["Doe de aardappels erbij. Deksel erop en ± 25 min zacht koken, tot ze zacht zijn.",""],
+    ["Check de kip: bij het bot niet meer roze en het vocht is helder. Serveer met Arabisch brood.",""]
+  ],
+  check:["Tomaten worden in de bereiding genoemd maar stonden niet bij de ingrediënten: 2 tomaten toegevoegd.","Water (1 grote kop = ± 250 ml) en olie (3 el): hoeveelheid geschat."]
+},
+{
+  id:"jelbene", t:"Mama's jelbene", land:"tn", van:"Mama", p:4, tijd:"2 u 30", prijs:2,
+  intro:"Lam met sperziebonen of doperwten in een saffraan-tomatensaus.",
+  tags:["lam","sperziebonen","ui","tomatenpuree","koriander"],
+  ing:["400|g|schaap- of lamsvlees","500|g|sperziebonen, snijbonen of doperwten","1||grote ui(en)","1|bos|platte peterselie","0,5|pakje|saffraan","2|tl|gemberpoeder","2|el|kosbar maadnus (koriander + peterselie, fijngehakt)","2|tl|zout","2|tl|peper","1|tl|suiker","0,5|blik|tomatenpuree","3|el|olie","1500|ml|water"],
+  gear:["grote pan met deksel"],
+  steps:[
+    ["Snijd het vlees in blokjes en snipper de ui.",""],
+    ["Pluk de peterselie zonder steeltjes en hak hem fijn. Haal de puntjes van de bonen en snijd ze in stukken.",""],
+    ["Doe in de pan: olie, vlees, ui, saffraan, gember, kosbar maadnus, zout, peper, suiker en tomatenpuree. De peterselie en de bonen nog niet.",""],
+    ["Deksel erop. 10 min op laag vuur, regelmatig roeren.",""],
+    ["Giet water erbij tot de pan halfvol is. Leg de deksel er voor driekwart op.",""],
+    ["Laat ± 2 uur zacht sudderen, tot het vlees bijna zacht is.",""],
+    ["Doe de bonen en de peterselie erbij. Laat ± 20 min garen, tot de bonen zacht zijn en het vlees met een vork uit elkaar valt.",""]
+  ],
+  check:["De bereiding stopte na het toevoegen van de bonen: laatste stap (± 20 min garen) aangevuld. Wendy, klopt dat?","Olie en water: hoeveelheid geschat."]
+},
+{
+  id:"ezja", t:"Mama's ezja (chakchouka)", land:"tn", van:"Mama", p:4, tijd:"30 min", prijs:1,
+  intro:"Eieren gegaard in een pittige saus van tomaat en knoflook. In andere landen heet dit chakchouka.",
+  tags:["ei","tomaat","knoflook","tomatenpuree","peper","paprika"],
+  ing:["4||tomaat(en)","4||ei(eren)","1||klein blikje tomatenpuree","4||teentje(s) knoflook","4||Spaanse peper(s), met zaadjes","4|el|olijfolie","||zout en peper","1||groene paprika('s) (optioneel)","2||merguezworstje(s) (optioneel)"],
+  gear:["koekenpan met deksel","vork"],
+  steps:[
+    ["Snijd de tomaten in blokjes en hak de knoflook fijn. Snijd de Spaanse pepers in ringetjes, met zaadjes.",""],
+    ["Doe je paprika of merguez erbij? Snijd de paprika in reepjes of de merguez in plakjes.",""],
+    ["Verhit de olijfolie in de koekenpan op middelhoog vuur. Optioneel: bak de paprika of merguez ± 5 min.",""],
+    ["Doe tomaten, knoflook, tomatenpuree en Spaanse peper erbij. Zout en peper.",""],
+    ["Laat ± 15 min sudderen op middelzacht vuur, af en toe roeren, tot de saus dik is en de puree niet meer zuur smaakt.",""],
+    ["Breek de eieren in de saus. Roer ze met een vork voorzichtig een beetje door de tomaat.",""],
+    ["Deksel erop en ± 5 min sudderen op laag vuur, tot het ei gestold is.",""]
+  ],
+  check:["Zout en peper toegevoegd aan de lijst.","Olijfolie: 4 el, hoeveelheid geschat."]
+},
+{
+  id:"brik", t:"Lina's brik", land:"tn", van:"Lina", p:20, tijd:"1 u", prijs:2, eenheid:"stuks",
+  intro:"Knapperige Tunesische pakketjes met tonijn, aardappel, kappertjes en ei.",
+  tags:["tonijn","aardappel","ei","citroen","kaas"],
+  ing:["75|g|geraspte mozzarella","2||gekookte aardappel(s)","1|bos|peterselie","1|blikje|tonijn","2|el|kappertjes","4||ei(eren)","||zwarte peper","2||citroen(en)","500|ml|zonnebloemolie (om te bakken)","20||brik- of loempiablad(en)"],
+  gear:["koekenpan","natte en droge theedoek","keukenpapier","schuimspaan","keukenthermometer (handig)"],
+  steps:[
+    ["Ontdooi de bladen in een droge theedoek (± 45 min). Houd ze daarna onder een natte theedoek, anders worden ze hard.",""],
+    ["Hak de peterselie heel fijn. Laat de tonijn uitlekken. Prak de aardappels fijn in een kom.",""],
+    ["Meng aardappel, kaas, tonijn, kappertjes, peterselie, peper en eieren tot een smeuïge vulling. Te dik? Doe er nog een ei bij.",""],
+    ["Giet een laag olie van ± 2 cm in de koekenpan. Verhit tot 175 °C. Geen thermometer? Een stukje blad sist meteen en kleurt binnen 30 seconden.",""],
+    ["Leg een eetlepel vulling in het midden van een blad. Vouw schuin dicht tot een driehoek.",""],
+    ["Leg hem in de hete olie. Schep olie over de bovenkant.",""],
+    ["Draai om na ± 1 min, als de onderkant goudbruin is. Bak de andere kant ook ± 1 min.",""],
+    ["Laat uitlekken op keukenpapier. Knijp citroensap erover.",""]
+  ],
+  check:["Mozzarella: 75 g (een half zakje), hoeveelheid geschat.","Olie, temperatuur en baktijd per kant: hoeveelheid geschat."]
+},
+{
+  id:"macaroni-tn", t:"Mama's Tunesische macaroni", land:"tn", van:"Mama", p:4, tijd:"2 u 30", prijs:2,
+  intro:"Macaroni in een rode lamssaus met laurier en kruidnagel.",
+  tags:["lam","pasta","aardappel","paprika","tomatenpuree","knoflook","peper"],
+  ing:["500|g|lamsvlees zonder vet of bot","2||laurierblad(eren)","2||kruidnagel(s)","4||grote teentje(s) knoflook","2|blik|tomatenpuree","1|el|zoete paprikapoeder","4|el|olijfolie","||zout en peper","2000|ml|water","3||aardappel(s)","4||Spaanse peper(s)","2||rode paprika('s)","500|g|macaroni (vlinders of grote pijpjes)"],
+  gear:["grote pan","pastapan"],
+  steps:[
+    ["Snijd het vlees in stukken en pel de knoflook.",""],
+    ["Doe vlees, laurier, kruidnagels, knoflook, tomatenpuree, paprikapoeder, olijfolie, zout en peper in de grote pan. 5 min roeren op middelhoog vuur.",""],
+    ["Giet water erbij tot de pan half tot driekwart vol is. Deksel erop en ± 2 uur zacht sudderen.",""],
+    ["Schil de aardappels en snijd ze in de lengte in vieren.",""],
+    ["Doe aardappels en hele Spaanse pepers erbij. ± 15 min zacht koken.",""],
+    ["Snijd de paprika's in grote stukken en doe ze erbij. Nog ± 10 min, tot aardappel en paprika zacht zijn.",""],
+    ["Kook ondertussen de macaroni volgens de verpakking. Giet af.",""],
+    ["Roer de saus door de macaroni. Leg vlees, aardappel en paprika erop.",""]
+  ],
+  check:["Olijfolie en water: hoeveelheid geschat."]
+},
+{
+  id:"harira",
+  t:"Harira",
+  land:"ma",
+  van:"Mama",
+  p:6,
+  tijd:"1 u 30 (+ nacht weken)",
+  prijs:1,
+  intro:"Een heerlijke, gevulde maaltijdsoep met kikkererwten, linzen, lams- of rundvlees en heel veel verse kruiden.",
+  tags:["lam", "rund", "kikkererwten", "linzen", "tomaat", "tomatenpuree", "ui", "citroen", "koriander", "selderij"],
+  ing:["150|g|gedroogde kikkererwten (of 1 pot kikkererwten)", "1|hand|linzen (gewone of snelkooklinzen)", "300|g|lamsvlees zonder vet en bot, of rundvlees", "2||ui(en) (of 1 grote)", "1||groot blik tomatenpuree", "3||verse tomaat(en)", "7||takje(s) Marokkaanse selderij, alleen de blaadjes", "1||stengel(s) bleekselderij met blad", "2|el|kosbar maadnus (koriander + peterselie, fijngehakt)", "3|el|bloem", "9|el|lauw water", "1|el|citroensap", "1|tl|gemberpoeder (of een klein stukje verse gember)", "1|tl|Marokkaanse paprikapoeder", "0,5|zakje|saffraan (of 1 tl kurkuma)", "1|tl|gemalen komijn (optioneel)", "1||kaneelstokje (optioneel)", "3|el|olijfolie", "||zout en peper", "2750|ml|water", "100|g|rijst (alleen zonder linzen, optioneel)"],
+  gear:["grote soeppan met deksel", "blender", "kommetje", "vork", "zeef"],
+  steps:[["De avond ervoor: doe de gedroogde kikkererwten ongespoeld in een pan met water. Deksel erop en een nacht laten weken, niet op het vuur. Neem je een pot? Spoel ze dan heel goed af.", ""], ["De volgende dag: giet de kikkererwten af in een zeef en haal de losse vliesjes eruit.", ""], ["Bloempapje: klop de bloem, het lauwe water en het citroensap met een vork tot er geen klontjes meer in zitten. Laat 1 uur staan op kamertemperatuur.", ""], ["Snijd het vlees in blokjes van ongeveer 2 bij 2 cm, als de slager dat niet al deed. Snipper de uien en snijd de tomaten in stukjes. Gebruik je verse gember? Schil en rasp hem.", ""], ["Hak de bleekselderij met de blaadjes en de selderijblaadjes fijn in de blender. Hak de koriander en peterselie fijn, zonder de steeltjes.", ""], ["Verhit de olijfolie in de grote soeppan op middelhoog vuur, nooit te heet. Bak het vlees rondom bruin.", ""], ["Doe de ui, de gember, de kosbar maadnus, de selderij, het kaneelstokje, de saffraan, de paprikapoeder, de komijn, de tomaten en de tomatenpuree erbij. Even roeren.", ""], ["Doe de kikkererwten en de gewone linzen erbij. Snelkooklinzen nog niet! Giet er ongeveer 2,75 liter water bij en breng aan de kook. Doe er wat zout en peper bij.", ""], ["Laat de soep 1 uur koken op halfhoog vuur, met de deksel een beetje schuin op de pan. Anders kookt hij over.", ""], ["Snelkooklinzen gaan erbij als het vlees gaar is. Rijst? Alleen als je geen linzen gebruikt: spoel hem af met koud water en laat hem 20 minuten meekoken.", ""], ["Klop het bloempapje nog even door en giet het al roerend in de soep. Laat al roerend 5 minuten doorkoken, tot de soep iets dikker is.", ""], ["Vis het kaneelstokje eruit en breng op smaak met zout en peper. Eet smakelijk!", ""]],
+  tip:"Kies 2 van de 3: kikkererwten, linzen of rijst. Of alleen kikkererwten. Wendy vindt hem zonder rijst het lekkerst. Kikkererwten zijn het goedkoopst bij de Turkse winkel, of in de supermarkt bij de Surinaamse producten. Lamsvlees: vraag de Turkse slager om lamsbout zonder vet en bot, in blokjes. Marokkaanse selderij heeft kleinere blaadjes en meer smaak dan de Nederlandse. Kosbar maadnus over? Vries het in. Lekker met een frisse tomaten- of komkommersalade en Turks brood (dunner en krokanter) of Marokkaans brood (dikker).",
+  check:[]
+},
+{
+  id:"harira-vega", t:"Vegalicious harira à la Wendy", land:"ma", van:"Wendy", p:6, tijd:"1 u 30 (+ nacht weken)", prijs:1,
+  intro:"Mama's harira zonder vlees, met rode linzen.",
+  tags:["kikkererwten","linzen","tomaat","tomatenpuree","ui","citroen","koriander"],
+  ing:["150|g|kikkererwten, een nacht geweekt","100|g|rode linzen","2||ui(en)","1||groot blik tomatenpuree","3||verse tomaat(en)","7||takje(s) Marokkaanse selderij","1||stengel(s) bleekselderij","6||takje(s) koriander","6||takje(s) platte peterselie","2|cm|verse gember","1|tl|Marokkaanse paprikapoeder","1|zakje|saffraan (of kurkuma)","2|tl|gemalen komijn","3||groentebouillonblokje(s)","1750|ml|water","3|el|olijfolie","||zout en peper","1||citroen(en)","||harissa naar smaak"],
+  gear:["soeppan","blender"],
+  steps:[
+    ["Hak bleekselderij, Marokkaanse selderij, koriander en peterselie kort fijn in de blender.",""],
+    ["Snipper de uien, rasp de gember en snijd de tomaten in stukjes.",""],
+    ["Verhit de olie in de soeppan op middelhoog vuur. Fruit de ui ± 3 min.",""],
+    ["Doe gember, de fijne kruiden, saffraan, paprikapoeder, komijn, tomaten en puree erbij. 2 min roeren.",""],
+    ["Giet het water erbij en verkruimel de bouillonblokjes erin. Doe de uitgelekte kikkererwten erbij.",""],
+    ["Deksel erop en ± 1 uur zacht koken, tot de kikkererwten zacht zijn.",""],
+    ["Spoel de rode linzen. Doe ze erbij en kook ± 20 min zacht, tot ze uit elkaar vallen.",""],
+    ["Proef en maak op smaak met zout en peper.",""],
+    ["Serveer met een partje citroen en harissa.",""]
+  ],
+  tip:"Kikkererwten uit een pot? Die gaan samen met de linzen erin, dan is de soep in 45 min klaar. Heerlijk met een toastje pesto.",
+  check:["Olie en bouillonblokjes stonden niet in de bereiding: toegevoegd.","Rode linzen (100 g) en water (1,75 liter): hoeveelheid geschat."]
+},
+{
+  id:"chakchoeka", t:"Chakchoeka zonder vlees", land:"tn", van:"Mama", p:3, tijd:"1 u", prijs:1,
+  intro:"Tunesische groenteschotel met tomaat, paprika en aardappel.",
+  tags:["tomaat","tomatenpuree","paprika","aardappel","ui","knoflook"],
+  ing:["2000|g|vleestomaten","1||klein blikje tomatenpuree","3||ui(en)","5||teentje(s) knoflook","1||grote rode paprika('s)","1||grote gele paprika('s)","4||grote aardappel(s)","1|tl|zoete Marokkaanse paprikapoeder","4|el|olie","||zout en peper"],
+  gear:["grote pan met deksel","pan met kokend water","schaal met koud water"],
+  steps:[
+    ["Snijd een kruisje in de onderkant van elke tomaat.",""],
+    ["Leg ze 30 seconden in kokend water. Daarna meteen in koud water.",""],
+    ["Trek het vel eraf en snijd de tomaten in stukken.",""],
+    ["Snipper de uien en hak de knoflook fijn. Schil de aardappels en snijd ze in blokjes. Snijd de paprika's in stukken.",""],
+    ["Verhit de olie in de grote pan op middelhoog vuur. Fruit de ui ± 5 min tot hij glazig is.",""],
+    ["Doe knoflook, tomatenpuree, tomaten, paprikapoeder, zout en peper erbij.",""],
+    ["Laat ± 20 min zacht koken, af en toe roeren, tot de tomaten uit elkaar vallen.",""],
+    ["Doe aardappel en paprika erbij. Deksel erop en ± 20 min zacht garen, tot de aardappel zacht is.",""]
+  ],
+  check:["Tomaten en tomatenpuree stonden er twee keer in: samengevoegd.","Laatste stap (garen tot de aardappel zacht is) aangevuld.","Olie (4 el) en kooktijd tomaten: hoeveelheid geschat."]
+},
+{
+  id:"chorba", t:"Chorba", land:"ma", van:"Wendy", p:4, tijd:"1 u 15", prijs:2,
+  intro:"Heldere soep met kalfsvlees, groenten en vermicelli.",
+  tags:["wortel","aardappel","tomaat","ui"],
+  ing:["250|g|kalfspoulet","2||wortel(s)","2||meiknolletje(s)","2||aardappel(s)","2||takje(s) selderij","3||trostomaat(en)","1|bos|platte peterselie","1||ui(en)","50|g|vermicelli","1|el|olie","1|dsl|zout","0,5|dsl|zwarte peper","1|mespunt|saffraan","2000|ml|water"],
+  gear:["soeppan met deksel","pannetje met kokend water"],
+  steps:[
+    ["Snijd vlees, wortels, meiknolletjes, aardappels en selderij in kleine blokjes. Hak de peterselie fijn en snipper de ui.",""],
+    ["Doe alles in de soeppan met zout, peper, saffraan en olie. Giet het water erbij en breng aan de kook.",""],
+    ["Ontvel ondertussen de tomaten: snijd een kruisje in de onderkant, leg ze 30 seconden in kokend water en trek het vel eraf.",""],
+    ["Prak de tomaten fijn met een vork en roer ze door de soep.",""],
+    ["Deksel erop en 1 uur zacht laten koken, tot het vlees zacht is.",""],
+    ["Doe de vermicelli erbij. Deksel schuin erop en nog ± 10 min koken, tot de vermicelli zacht is.",""],
+    ["Meteen opdienen met Marokkaans brood.",""]
+  ],
+  tip:"50 g vermicelli is ongeveer een half Marokkaans theeglas.",
+  check:["Olie stond in de lijst maar niet in de bereiding: toegevoegd.","Vermicelli: 50 g, hoeveelheid geschat."]
+},
+{
+  id:"tajine-dadels", t:"Rundertajine met dadels", land:"ma", van:"Wendy", p:4, tijd:"3 u 15", prijs:3,
+  intro:"Langzaam gestoofd rundvlees met het zoete accent van dadels en verse munt.",
+  tags:["rund","aardappel","tomaat","ui","knoflook","citroen"],
+  ing:["500|g|riblappen (rund)","1||ui(en)","2||teentje(s) knoflook","3||tomaat(en)","2|el|olijfolie","1|tl|saffraanpoeder","1|tl|kaneel","1|tl|gemberpoeder","500|ml|runderbouillon","0,5||citroen(en) (sap)","500|g|aardappels","200|g|gedroogde dadels","5||takje(s) verse munt","||zout en peper"],
+  gear:["tajine of braadpan"],
+  steps:[
+    ["Snipper de ui en hak de knoflook fijn.",""],
+    ["Snijd het vlees in 8–10 stukken. Snijd de tomaten in stukjes.",""],
+    ["Verhit de olijfolie in de tajine of braadpan op middelhoog vuur. Bak vlees, ui en knoflook ± 6 min, tot het vlees rondom bruin is.",""],
+    ["Doe zout, peper, tomaten, saffraan, kaneel en gember erbij. 1 min meebakken.",""],
+    ["Giet bouillon en citroensap erbij. Deksel erop en ± 2 uur zacht stoven op laag vuur.",""],
+    ["Schil de aardappels en snijd ze in grote stukken.",""],
+    ["Doe aardappels en dadels erbij. Nog ± 1 uur stoven, tot het vlees zo zacht is dat het met een vork uit elkaar valt.",""],
+    ["Scheur de muntblaadjes en strooi ze erover.",""]
+  ],
+  tip:"Lamsbout zonder bot kan ook in plaats van rundvlees. Dien op met grote stukken Marokkaans brood.",
+  check:["Munt stond in de lijst maar niet in de bereiding: toegevoegd als garnering.","Rund of lam: rundvlees in de lijst, lam als optie in de tip."]
+},
+{
+  id:"mhemmer", t:"Mhemmer (aardappelomelet)", land:"tn", van:"Mama", p:6, tijd:"1 u", prijs:1,
+  intro:"Dikke omelet van aardappelpuree, wortel en doperwtjes. In punten snijden.",
+  tags:["ei","aardappel","wortel"],
+  ing:["7||ei(eren)","6||middelgrote aardappel(s)","3||wortel(s)","100|g|diepvriesdoperwten","4||takje(s) platte peterselie","||zout en zwarte peper","3|el|(olijf)olie"],
+  gear:["koekenpan met anti-aanbaklaag","grote deksel om te keren"],
+  steps:[
+    ["Kook de aardappels in de schil ± 20 min, tot ze zacht zijn. Giet af.",""],
+    ["Schil de wortels en snijd ze in kleine blokjes. Kook ze met de doperwten ± 8 min beetgaar. Giet af.",""],
+    ["Pel de warme aardappels en prak ze fijn. Hak de peterselie fijn.",""],
+    ["Klop de eieren los in een grote kom.",""],
+    ["Meng aardappel, groente, peterselie, zout en peper door de eieren.",""],
+    ["Verhit 2 el olie in de koekenpan op laag vuur. Giet het mengsel erin en strijk het glad.",""],
+    ["Bak ± 15 min op laag vuur, tot de onderkant goudbruin is en de bovenkant bijna gestold.",""],
+    ["Leg de grote deksel op de pan en keer de omelet erop.",""],
+    ["Doe de rest van de olie in de pan. Laat de omelet terug in de pan glijden en bak de andere kant ± 10 min.",""],
+    ["Snijd in punten.",""]
+  ],
+  check:["Olie (3 el), doperwten (100 g) en kooktijden: hoeveelheid geschat."]
+},
+{
+  id:"harissa", t:"Harissa", land:"tn", van:"Mama", p:1, tijd:"45 min", prijs:1, eenheid:"potje",
+  intro:"De Arabische sambal. Lekker bij harira, couscous en eieren.",
+  tags:["peper","knoflook"],
+  ing:["40|g|gedroogde rode pepers","5||teentje(s) knoflook","0,5|dsl|gemalen koriander","1|tl|karwijpoeder","0,5|dsl|zout","50|ml|water","2|el|olijfolie"],
+  gear:["foodprocessor (of een scherp mes)","plastic handschoenen","kom","schoon potje"],
+  steps:[
+    ["Doe handschoenen aan. Haal de steeltjes en pitjes uit de pepers.",""],
+    ["Week de pepers 30 min in lauw water.",""],
+    ["Laat ze goed uitlekken. Pel de knoflook.",""],
+    ["Maal pepers en knoflook heel fijn in de foodprocessor. Geen foodprocessor? Hak ze met een scherp mes zo fijn mogelijk.",""],
+    ["Roer zout, koriander, karwij en het water erdoor.",""],
+    ["Schep de harissa in een schoon potje. Giet er een laagje olijfolie op: zo blijft hij goed.",""],
+    ["Bewaar in de koelkast en gebruik binnen 2 weken.",""]
+  ],
+  check:["De 5 cl water uit de bereiding stond niet in de lijst: toegevoegd.","Olijfolie voor het laagje bovenop: 2 el, hoeveelheid geschat."]
+},
+{
+  id:"salade-ma", t:"Marokkaanse tomaten-paprikasalade", land:"ma", van:"Wendy", p:4, tijd:"40 min", prijs:1,
+  intro:"Frisse salade met ontvelde tomaat en paprika, komijn en ingelegde citroen.",
+  tags:["tomaat","paprika","knoflook","koriander","ei","citroen"],
+  ing:["1||grote rode paprika('s)","1||grote groene paprika('s)","6||trostomaat(en)","0,5|bos|verse koriander","4||takje(s) platte peterselie","2||teentje(s) knoflook","1|mespunt|gemalen komijn","50|ml|olijfolie","1|el|olie (paprika bakken)","25|g|ingelegde citroen","||zout en zwarte peper","50|g|zwarte olijven","2||ei(eren)"],
+  gear:["koekenpan","pan met kokend water","kom met ijswater (koud water met ijsblokjes)","schaal"],
+  steps:[
+    ["Zet een kom met koud water en ijsblokjes klaar.",""],
+    ["Kook de eieren in 10 min hard. Leg ze in het ijswater en pel ze.",""],
+    ["Snijd een kruisje in de onderkant van de tomaten. Leg ze 30 seconden in kokend water en dan in het ijswater.",""],
+    ["Trek het vel eraf. Haal de zaadjes eruit en snijd de tomaten in blokjes.",""],
+    ["Verhit de olie in de koekenpan op middelhoog vuur. Bak de hele paprika's ± 15 min, steeds draaien, tot het vel zwart wordt en loslaat.",""],
+    ["Laat de paprika's iets afkoelen. Trek het vel eraf, haal de zaadjes eruit en snijd ze in blokjes.",""],
+    ["Hak koriander en peterselie fijn. Pers de knoflook. Snijd de ingelegde citroen in kleine stukjes.",""],
+    ["Meng tomaat, paprika, kruiden, knoflook, citroen, komijn, olijfolie, zout en peper.",""],
+    ["Garneer met olijven, partjes ei en een beetje koriander.",""]
+  ],
+  check:["Olie om de paprika te bakken (1 el): hoeveelheid geschat."]
+},
+/* ============ INDONESIË ============ */
+{
+  id:"telor", t:"Sambal goreng telor à la Bonny", land:"id", van:"Bonny", p:4, tijd:"35 min", prijs:1,
+  intro:"Van Bonny, de moeder van Humphrey: gebakken eieren in een smeuïge santensaus.",
+  tags:["ei","ui","knoflook","tomatenpuree","kokos","peper"],
+  ing:["6||ei(eren)","1||ui(en)","1||teentje(s) knoflook","4||kemirinoten","1||salamblad(eren)","3|cm|laos","1||klein blikje tomatenpuree","50|g|santen","50|ml|melk","2||takje(s) selderij","1|tl|suiker","1|snufje|zout","1|tl|sambal oelek","3|el|zonnebloemolie of margarine","2|el|gebakken uitjes"],
+  gear:["oelekan (vijzel)","pan voor de eieren","koekenpan"],
+  steps:[
+    ["Kook de eieren in 10 min hard. Spoel ze koud en pel ze.",""],
+    ["Pel ui en knoflook. Oelek ui, knoflook en kemirinoten fijn in de vijzel. Hak de selderij fijn.",""],
+    ["Verhit de olie in de koekenpan op middelhoog vuur. Bak de eieren rondom lichtbruin (± 5 min). Leg ze op een bord.",""],
+    ["Fruit het gevijzelde mengsel met het salamblad en de laos ± 3 min in dezelfde pan.",""],
+    ["Roer tomatenpuree, melk, selderij, zout en suiker erdoor.",""],
+    ["Brokkel de santen erin. Laat op zacht vuur smelten tot de saus smeuïg is (± 5 min).",""],
+    ["Roer de sambal erdoor. Leg de eieren in de saus en laat ze 2 min warm worden.",""],
+    ["Strooi de gebakken uitjes erover.",""]
+  ],
+  tip:"50 g santen is ongeveer ⅛ blok. Pittiger? Meer sambal.",
+  check:["Laos stond in de lijst maar niet in de bereiding: toegevoegd bij het fruiten.","Gebakken uitjes stonden niet in de lijst: toegevoegd.","Melk, selderij, sambal en olie: hoeveelheid geschat."]
+},
+{
+  id:"boontjes", t:"Sambal goreng boontjes à la Bonny", land:"id", van:"Bonny", p:4, tijd:"25 min", prijs:1,
+  intro:"Sperziebonen met witte kool in een pittige santensaus.",
+  tags:["sperziebonen","ui","knoflook","kokos","peper"],
+  ing:["300|g|sperzieboontjes","150|g|witte kool","1||ui(en)","1||teentje(s) knoflook","1|el|sambal trassi","1|el|laospoeder","1|el|Javaanse suiker","1||stengel(s) sereh","1||salamblad(eren)","50|g|santen","2|el|olie","||zout","100|ml|water"],
+  gear:["oelekan (vijzel)","wok met deksel"],
+  steps:[
+    ["Haal de puntjes van de bonen en breek ze in 3–4 stukjes. Snijd de kool in reepjes.",""],
+    ["Pel ui en knoflook. Oelek ui, knoflook, sambal, laos en suiker fijn in de vijzel.",""],
+    ["Verhit de olie in de wok op middelhoog vuur. Fruit het mengsel ± 3 min goudgeel.",""],
+    ["Doe de kool erbij en roerbak 2 min.",""],
+    ["Kneus de sereh. Doe santen, sereh, salamblad en het water erbij. Laat ± 4 min stoven.",""],
+    ["Doe de bonen erbij. Deksel erop en ± 10–12 min zacht koken. Ze mogen nog een beetje bite hebben.",""],
+    ["Vis sereh en salamblad eruit. Proef en doe er zout naar smaak bij.",""]
+  ],
+  tip:"50 g santen is ongeveer ⅛ blok.",
+  check:["De bonen werden in de bereiding niet meer genoemd na het breken: stap toegevoegd.","'3 el uien' vervangen door 1 ui."]
+},
+{
+  id:"ajam-smoor", t:"Ajam smoor à la Bonny", land:"id", van:"Bonny", p:4, tijd:"35 min", prijs:2,
+  intro:"Simpel bijgerecht: kip in ketjap en citroen.",
+  tags:["kip","kipfilet","ui","knoflook","citroen"],
+  ing:["500|g|kipfilet of kip in stukjes","2||ui(en)","2||teentje(s) knoflook","3|el|olie of boter","2||schijfje(s) laos","1|el|citroensap","1|el|ketjap manis","200|ml|water","||zout"],
+  gear:["wok of hapjespan"],
+  steps:[
+    ["Snijd de kip in stukjes. Snipper de uien en hak de knoflook fijn.",""],
+    ["Verhit de helft van de olie in de wok op hoog vuur. Bak de kip ± 4 min rondom bruin. Hij hoeft nog niet gaar te zijn.",""],
+    ["Schep de kip uit de wok op een bord.",""],
+    ["Doe de rest van de olie in de wok. Fruit ui, knoflook en laos ± 3 min op middelhoog vuur.",""],
+    ["Giet water, citroensap en ketjap erbij. Doe de kip terug.",""],
+    ["Laat ± 15 min zacht koken zonder deksel, tot de kip vanbinnen niet meer roze is en de saus iets is ingedikt. Te droog? Scheutje water erbij.",""],
+    ["Proef en doe er zout naar smaak bij.",""]
+  ],
+  check:["Olie: 3 el in totaal, hoeveelheid geschat."]
+},
+/* ============ WERELD ============ */
+{
+  id:"curry-gamba", t:"Gele curry met gamba's en asperges", land:"wereld", van:"Wendy", p:2, tijd:"30 min", prijs:3, video:true,
+  intro:"Snelle gele curry met groene asperges, rode ui, cherrytomaatjes en gemarineerde gamba's. Met rijst.",
+  tags:["garnalen","tomaat","ui","peper","rijst","kokos"],
+  ing:["250|g|gamba's","250|g|groene asperges","0,5||rode ui(en)","2||teentje(s) knoflook","1||rode Spaanse peper","250|g|cherrytomaatjes","1|tl|Thaise gele currypasta (bijv. Fairtrade Original)","||zout","0,25||kippenbouillonblokje(s)","||water (scheutje)","200|ml|kokosmelk","2|el|olie","1|tl|sambal of hete saus (optioneel)","150|g|basmatirijst"],
+  gear:["wok","koekenpan","kom om te marineren","pan voor de rijst"],
+  steps:[
+    ["Zet eerst de rijst op: kook hem volgens de verpakking (± 12 min).",""],
+    ["Bak de Spaanse peper even in de olie. Laat afkoelen.",""],
+    ["Marineer de rauwe gamba's met de afgekoelde peper en olie en een paar schijfjes knoflook. Breek de harde onderkant van de asperges af en snijd ze in stukjes. Bewaar de topjes.","gamba"],
+    ["Snijd de rode ui in partjes. Halveer de tomaatjes. Los het stukje bouillonblokje op in een scheutje water.",""],
+    ["Verhit de olie uit de marinade in de wok op hoog vuur. Bak de rode ui en de knoflookschijfjes heet op met een snufje zout. Goed roeren, zodat het niet verbrandt.",""],
+    ["Roer de gele currypasta erdoor en bak even mee.",""],
+    ["Haal de wok van het vuur. Doe de asperges en tomaatjes erbij.",""],
+    ["Giet de bouillon erbij en laat even indikken.",""],
+    ["Bak de gamba's apart in de koekenpan ± 2–3 min, tot ze helemaal roze en niet meer glazig zijn.",""],
+    ["Giet de kokosmelk bij de curry en laat indikken. Schep de gamba's erdoor.",""],
+    ["Roer sambal naar smaak erdoor. Serveer met de rijst.",""]
+  ],
+  check:["Hoeveelheden geschat uit de video. Deel 2 van de video komt nog. Hoeveelheid geschat (rijst, asperges, tomaatjes, sambal).","'Een theelepel kawaii zout' (onverstaanbaar): Hawaïaans zout? Nu: een snufje zout.","'Iets van vier tenen knoflook... klaar voor de balsamate gereisd': 4 grote tenen knoflook voor de basmatirijst? Niet overgenomen.","Cherrytomaatjes noemt Wendy niet in de video: laten staan."]
+},
+/* ============ SOEPEN & SALADES ============ */
+{
+  id:"minestrone", t:"De lekkerste Yuna-minestrone", land:"soep", van:"Yuna", p:6, tijd:"45 min", prijs:1,
+  intro:"Volle groentesoep met witte bonen. Tip van Yuna: schort aan als de tomaten erin gaan!",
+  tags:["ui","knoflook","wortel","tomaat","bonen","aardappel","pasta"],
+  ing:["1||hele grote ui(en)","4||teentje(s) knoflook","6||waspeen/-penen","150|g|gesneden prei","4,5||runderbouillonblokje(s)","1|hand|verse kruiden: tijm, oregano, selderij, peterselie","2||stengel(s) bleekselderij","1|potje|witte bonen (klein)","2|blik|tomatenblokjes","1500|ml|water","2||aardappel(s)","50|g|(rijst)pasta (optioneel)","||zwarte peper en tabasco","2|el|olie"],
+  gear:["grote soeppan"],
+  steps:[
+    ["Snipper de ui en hak de knoflook. Snijd de waspeentjes en de bleekselderij in blokjes. Hak de kruiden fijn.",""],
+    ["Schil de aardappels en snijd ze in blokjes.",""],
+    ["Verhit de olie in de soeppan op middelhoog vuur. Fruit de ui ± 3 min glazig.",""],
+    ["Doe knoflook en wortel erbij, dan de prei. 5 min sudderen en roeren.",""],
+    ["Verkruimel de bouillonblokjes erover. Doe kruiden, bleekselderij en bonen erbij en roer 2 min.",""],
+    ["Schort aan! Doe tomaat, water en aardappel erbij. Breng aan de kook.",""],
+    ["Laat ± 20 min zacht koken, tot de aardappel zacht is.",""],
+    ["Pasta erbij? Kook hem de laatste 10 min mee.",""],
+    ["Maak op smaak met zwarte peper en tabasco.",""]
+  ],
+  check:["Olie om te fruiten toegevoegd.","Prei (150 g) en pasta (50 g): hoeveelheid geschat."]
+},
+{
+  id:"linzensoep-laila", t:"Oma Laïla's linzensoep", land:"soep", van:"Oma Laïla", p:6, tijd:"35 min", prijs:1,
+  intro:"Romige rode-linzensoep met komijn en gedroogde munt. Lekker met harissa en citroen.",
+  tags:["linzen","ui","tomatenpuree","citroen"],
+  ing:["40|g|roomboter","2||grote ui(en)","1||groot blik tomatenpuree","1||grote mok rode linzen","1|tl|komijnpoeder","4||runderbouillonblokken","2000|ml|warm water","2|el|gedroogde munt"],
+  gear:["soeppan","staafmixer"],
+  steps:[
+    ["Uien fruiten in boter. Tomatenpuree en komijn erbij en blijven roeren.",""],
+    ["Linzen, bouillon en water erbij, zacht koken tot de linzen gaar zijn (10–20 min).",""],
+    ["Pureren, munt erdoor en nog even mixen.",""]
+  ],
+  check:["Zout: neem gerust de helft van de bouillonblokjes en geef smaak met munt, komijn en citroen.","Hoeveelheden die er niet bij stonden (olie, boter, water, kruiden): hoeveelheid geschat."]
+},
+{
+  id:"courgettesoep", t:"Kaatje's courgettesoep", land:"soep", van:"Kaatje", p:4, tijd:"30 min", prijs:1,
+  intro:"Snelle groene soep met mosterd en kerrie. Met zalm erbij is het een maaltijdsoep.",
+  tags:["courgette","ui","knoflook"],
+  ing:["2||courgette(s)","2||ui(en)","2||teentje(s) knoflook","0,5|el|mosterd","1|el|olie","1|tl|kerriepoeder","1|tl|paprikapoeder","1500|ml|kippen- of groentebouillon","||room, gruyère of croutons (optioneel)"],
+  gear:["soeppan","staafmixer"],
+  steps:[
+    ["Stoof courgette, ui en knoflook in de olie. Mosterd, kerrie en paprika even meebakken.",""],
+    ["Bouillon erbij, ± 20 min koken en pureren.",""]
+  ],
+  tip:"Maaltijdsoep: snijd rauwe zalm in stukjes en laat die na het pureren 2–3 minuten zacht meegaren tot de zalm niet meer glazig is.",
+  check:[]
+},
+{
+  id:"pastasalade-kaatje", t:"Kaatje's pastasalade (gevaarlijk lekker)", land:"soep", van:"Kaatje", p:6, tijd:"20 min", prijs:2,
+  intro:"Vlinderpasta met cherrytomaatjes, zongedroogde tomaat, rucola en basilicumdressing.",
+  tags:["pasta","tomaat","knoflook","kaas","noten"],
+  ing:["500|g|vlinderpasta","500|g|cherrytomaatjes","2|potje|zongedroogde tomaatjes","150|g|rucola","50|g|Grana Padano","50|g|pijnboompitten","2||teentje(s) knoflook","8|el|olijfolie","30|g|basilicum (of pesto)"],
+  gear:["pastapan","droge koekenpan","grote schaal","kaasschaaf"],
+  steps:[
+    ["Kook de pasta volgens de verpakking. Spoel koud af en laat uitlekken.",""],
+    ["Rooster de pijnboompitten ± 3 min in de droge koekenpan op middelhoog vuur, tot ze goudbruin zijn. Blijf erbij: ze verbranden snel.",""],
+    ["Halveer de cherrytomaatjes. Laat de zongedroogde tomaatjes uitlekken en snijd ze in reepjes.",""],
+    ["Dressing: pers de knoflook, hak de basilicum fijn en meng met de olijfolie.",""],
+    ["Meng pasta, tomaatjes, rucola en dressing in de grote schaal.",""],
+    ["Schaaf de Grana Padano erover en strooi de pijnboompitten erop.",""]
+  ],
+  check:["Bereiding ontbrak: stappen toegevoegd.","Grana Padano en pijnboompitten (elk 50 g), cherrytomaatjes en rucola: hoeveelheid geschat."]
+},
+{
+  id:"mosterdsoep", t:"Mosterdsoep", land:"soep", van:"vriendin", p:4, tijd:"1 u 15", prijs:1,
+  intro:"Romige soep met grove mosterd, prei en aardappel.",
+  tags:["aardappel","ui"],
+  ing:["100|g|roomboter","2||prei(en)","3||aardappel(s)","1000|ml|water","2||kippenbouillontablet(ten)","100|g|grove mosterd","||zout en peper"],
+  gear:["soeppan","staafmixer"],
+  steps:[
+    ["Snijd de preien in ringen en spoel ze goed in een vergiet. Schil de aardappels en snijd ze in blokjes.",""],
+    ["Smelt de boter in de soeppan op middelzacht vuur. Smoor de prei ± 5 min tot hij zacht is.",""],
+    ["Roer de helft van de mosterd erdoor.",""],
+    ["Giet het water erbij en verkruimel de bouillontabletten erin.",""],
+    ["Doe de aardappel en de rest van de mosterd erbij. Breng aan de kook.",""],
+    ["Deksel erop en ± 1 uur zacht laten trekken.",""],
+    ["Pureer de soep glad.",""],
+    ["Proef. Maak op smaak met zout, peper en eventueel nog wat mosterd.",""]
+  ],
+  check:[]
+},
+{
+  id:"linzensoep-lois", t:"Linzensoep à la Loïs", land:"soep", van:"Loïs", p:6, tijd:"40 min (+ nacht weken)", prijs:1,
+  intro:"Linzensoep met bospeen, pompoen en verse spinazie in de kom.",
+  tags:["linzen","wortel","ui","knoflook","spinazie","peper"],
+  ing:["300|g|rode linzen","2||groentebouillonblok(ken)","2||knoflook-kruidenbouillonblok(ken)","1800|ml|water","5||bospeen/-penen","0,5||flespompoen","3||stengel(s) bleekselderij","2||grote ui(en)","1||rode peper(s)","3||teentje(s) knoflook","||zeezout en zwarte peper","200|g|spinazie"],
+  gear:["kom om te weken","zeef","soeppan","staafmixer","soepkommen"],
+  steps:[
+    ["De avond ervoor: spoel de linzen en zet ze een nacht in ruim koud water.",""],
+    ["Schil de pompoen met een dunschiller. Haal de pitten eruit en snijd hem in blokjes.",""],
+    ["Snijd bospeen, bleekselderij en uien in stukken. Snijd de peper fijn en hak de knoflook.",""],
+    ["Breng het water met de bouillonblokken aan de kook.",""],
+    ["Doe peen, pompoen, ui en bleekselderij erin. 10 min koken.",""],
+    ["Giet de linzen af. Doe ze met peper en knoflook in de soep. Nog 10 min koken, tot de linzen zacht zijn.",""],
+    ["Pureer de soep. Maak op smaak met zout en peper.",""],
+    ["Leg een handje rauwe spinazie in elke kom en schep de hete soep erop.",""]
+  ],
+  check:["Week- en kookstap voor de linzen toegevoegd."]
+},
+/* ============ PASTA ============ */
+{
+  id:"orzo-oven", t:"Romige citroen-orzo met kip", land:"pasta", tiktok:true, bron:"alisonhavens_ (Instagram)", p:4, tijd:"55 min", prijs:2,
+  intro:"Alles op één bakplaat: de orzo garen in bouillon met kruidenkaas, tomaatjes en asperges, en de kip ligt erboven op een rooster. Al het lekkere vocht druppelt zo in de orzo. Idee gezien bij alisonhavens_ op Instagram; dit is onze eigen Nederlandse versie.",
+  tags:["kip","orzo","pasta","asperges","tomaat","citroen","kaas"],
+  ing:["300|g|orzo (risoni)","750|ml|kippenbouillon","2||kruidenkazen (Boursin knoflook & fijne kruiden, 150 g per stuk)","0,5||citroen (sap)","200|g|cherrytomaatjes","1|bos|groene asperges (± 250 g), in stukken","1|tl|Italiaanse kruiden","0,5|tl|uienpoeder","||zwarte peper","6||kippendijfilets (± 700 g)","2|el|olijfolie","1|tl|knoflookpoeder","1|tl|paprikapoeder","1|tl|citroenpeper of Italiaanse kruiden","30|g|roomboter"],
+  gear:["oven","diepe bakplaat (ovenschaal met rand)","ovenrooster dat over de bakplaat past","grote kom","vleesthermometer (handig)"],
+  steps:[
+    ["Verwarm de oven voor op 200 °C (hetelucht 180 °C).",""],
+    ["Strooi de orzo over de bakplaat. Leg de twee kruidenkazen er heel op.",""],
+    ["Giet de bouillon en het citroensap erover. Verdeel de tomaatjes en asperges erover en bestrooi met de Italiaanse kruiden, uienpoeder en peper.",""],
+    ["Meng in een kom de kip met olijfolie, knoflookpoeder, paprikapoeder, citroenpeper en wat peper.",""],
+    ["Leg het rooster over de bakplaat en de kip erop. Op elk stuk kip een klontje boter.",""],
+    ["35–45 minuten in de oven, tot de kip goudbruin is, het vocht helder en de binnenkant niet meer roze (74 °C), en de orzo zacht.",""],
+    ["Haal het rooster eraf. Roer de gesmolten kaas door de orzo tot het romig is. Kip erbovenop en opdienen.",""]
+  ],
+  tip:"Geen rooster dat past? Leg de kip dan direct op de orzo, de orzo wordt dan nog smaakvoller. Bouillon en kruidenkaas zijn al zout: zout er niets meer bij. Grote eters: neem 400 g orzo en 1 liter bouillon.",
+  check:["Eigen Nederlandse versie (grammen, °C, NL-supermarkt) van een idee van alisonhavens_ (Instagram)."]
+},
+{
+  id:"pasta-tonijn", t:"Wendy's pasta tonijn", land:"pasta", van:"Wendy", p:2, tijd:"20 min", prijs:1, top:true, video:true,
+  intro:"Pas op, je blijft hiervan eten!",
+  tags:["pasta","tonijn","tomaat","ui","knoflook","courgette"],
+  ing:["150|g|penne of macaroni","1|blik|gepelde tomaten","125|ml|crème fraîche","1||ui(en)","1||teentje(s) knoflook","1|blikje|tonijn op olie","1|tl|Italiaanse kruiden","1||runderbouillonblokje(s)","1|el|olijfolie","||peper","100|g|courgette of champignons (optioneel)","20|g|Parmezaanse kaas"],
+  gear:["pastapan","koekenpan"],
+  steps:[
+    ["Zet water op en kook de pasta volgens de verpakking.",""],
+    ["Snipper de ui en hak de knoflook. Snijd eventueel courgette of champignons in stukjes.",""],
+    ["Verhit de olijfolie in de koekenpan op middelhoog vuur. Fruit ui, knoflook (en courgette of champignons) ± 4 min.",""],
+    ["Doe tomaten, kruiden en het verkruimelde bouillonblokje erbij. Prak de tomaten fijn en laat ± 8 min sudderen.",""],
+    ["Doe de tonijn met een beetje olie uit het blikje erbij. Roer crème fraîche en peper erdoor.",""],
+    ["Giet de pasta af en schep hem door de saus. Laat alles nog 1 min samen warm worden: zo wordt hij extra romig. Kijk in het filmpje hoe Wendy het doet.","tonijn"],
+    ["Rasp Parmezaan erover.",""]
+  ],
+  tip:"Restje opwarmen? Schep met een lepel pasta uit de pan in een koekenpan en warm hem kort op. Niet superheet: de crème fraîche zit erdoor.",
+  check:["Knoflook werd genoemd bij de courgette maar stond niet in de lijst: toegevoegd.","Crème fraîche (125 ml), kruiden en Parmezaan: hoeveelheid geschat.","In het filmpje gebruikt Wendy macaroni: toegevoegd als keuze.","'Ik denk 1 minuut 30': opwarmen in de magnetron? Niet overgenomen."]
+},
+{
+  id:"portobello", t:"Portobello met rucolapasta", land:"pasta", van:"Wendy", p:2, tijd:"40 min", prijs:2, video:true,
+  intro:"Gevulde portobello's uit de oven op spaghetti met rucola. 'Waanzinnig lekker, ook voor niet-vegetariërs!'",
+  tags:["pasta","kaas","knoflook","citroen","noten"],
+  ing:["2||teentje(s) knoflook","2||portobello('s)","4||takje(s) peterselie","4|el|Parmezaanse kaas (of Pecorino)","4|el|olijfolie","0,5|tl|tijm","125|ml|crème fraîche","0,5|el|citroensap","2|el|pijnboompitten","150|g|spaghetti","||zout","30|g|rucola"],
+  gear:["koekenpan","ovenschaal ± 20×30 cm","pastapan","oven"],
+  steps:[
+    ["Verwarm de oven voor op 175 °C. Hak de knoflook fijn. Veeg de portobello's schoon, draai de steeltjes eruit en snijd die klein.","porto"],
+    ["Knip de peterselie fijn en meng met de helft van de kaas.",""],
+    ["Verhit 1 el olie in de koekenpan op middelhoog vuur. Bak de helft van de knoflook met de steeltjes en tijm ± 3 min.",""],
+    ["Roer crème fraîche, 1 el pijnboompitten en het peterseliemengsel erdoor.",""],
+    ["Vet de ovenschaal in met een beetje olie. Leg de portobello's erin en vul ze.",""],
+    ["Sprenkel 2 el olie en het citroensap erover. Strooi de rest van de kaas en de laatste pijnboompitten erop.",""],
+    ["Bak ± 20 min, tot de kaas goudbruin is en de portobello zacht.",""],
+    ["Kook ondertussen de spaghetti volgens de verpakking.",""],
+    ["Giet af. Meng met de gescheurde rucola, de rest van de knoflook, de laatste olie en een snufje zout.",""],
+    ["Leg de portobello's op de spaghetti.",""]
+  ],
+  check:["Pijnboompitten werden in de bereiding gebruikt maar stonden niet bij de ingrediënten: toegevoegd.","Pijnboompitten: 1 el in de vulling, 1 el erover."]
+},
+{
+  id:"kipragout", t:"Kipragout met Wendy's rijst en broccoli", land:"nl", van:"Wendy", p:2, tijd:"35 min", prijs:2,
+  intro:"Comfortfood op twee pitten: Wendy's luchtige rijst, ragout uit een pot opgepept met gefruite rode ui en knoflook, en broccoli. Snel, weinig afwas. Kijk in het filmpje hoe Wendy het doet.",
+  tags:["kip","rijst","broccoli","ui","knoflook"],
+  ing:["250|ml|rijst (1 vol glas), gekookt volgens Wendy's rijst-recept","1||pot kippenragout (Moeke's Kippenragout of een andere goede ragout)","1||rode ui, in blokjes","2||teentjes knoflook, fijngehakt","1|el|roomboter","1||broccoli, in roosjes","1||kippenbouillonblokje (broccoli)","||zwarte peper"],
+  gear:["pan met deksel (rijst)","pan met deksel (broccoli)","wok of hapjespan met deksel"],
+  steps:[
+    ["Kook de rijst zoals in Wendy's rijst-recept: slaolie, knoflook, een half uitje en een kippenbouillonblokje, dan 1 vol glas rijst en iets meer dan 1 glas water. Het eerste deel van het filmpje laat zien hoe.","kipragout"],
+    ["Smelt de boter in de wok op middelhoog vuur. Fruit de rode ui 3 minuten, knoflook erbij, nog 1 minuut.",""],
+    ["Stoom de broccoli in een pan met een bodempje water en het kippenbouillonblokje, 5–6 minuten tot beetgaar. Giet af.",""],
+    ["Schep de ragout uit de pot bij de ui en roer door. Zacht laten warmen tot het borrelt, roer af en toe. Schep de broccoli erdoor.",""],
+    ["Peper erover en opdienen met de rijst.",""]
+  ],
+  tip:"Ragout uit een pot is al zout: doe er geen zout meer bij. Lekker met een kneepje citroen of wat peterselie erover.",
+  check:["Recept opgeschreven uit Wendy's filmpje (19 dec 2026). Hoeveelheden ingeschat: Wendy checkt nog even.","Broccoli: Whisper hoorde 'een kutje broccoli, getroomd met een kitbouillon... in de pan... en afgroten'. Opgevat als: broccoli gestoomd met kippenbouillon en afgegoten. Een heel blokje of minder?","Het tweede deel (ragout met rode ui en boter) is in het filmpje niet te verstaan: laten staan."]
+},
+{
+  id:"aardappeltjes", t:"Aardappeltjes uit eigen tuin", land:"nl", van:"Wendy", p:4, tijd:"35 min", prijs:1, video:true,
+  intro:"Goudbruin gebakken aardappeltjes. Iedereen graait ze zo uit de schaal.",
+  tags:["aardappel","knoflook","ui"],
+  ing:["1000|g|kleine aardappeltjes of krieltjes","3|el|olie of bakboter","2||teentje(s) knoflook","||zout en peper","1|tl|paprikapoeder of verse kruiden"],
+  gear:["grote pan met deksel","schaal"],
+  steps:[
+    ["Was de aardappeltjes. Snijd grote in blokjes of halveer ze.",""],
+    ["Kook ze ± 8 min voor in water met een snufje zout. Giet af en laat 5 min uitdampen: dan worden ze knapperiger.","aard1"],
+    ["Verhit de olie in de grote pan op middelhoog vuur. Bak de aardappels ± 15–20 min goudbruin. Schep elke paar minuten om. Leg de deksel er af en toe even op.","aard2"],
+    ["Pers de knoflook. Doe knoflook en kruiden de laatste 2 min erbij.",""],
+    ["Proef en strooi zout en peper erover.",""]
+  ],
+  check:["Hoeveelheden en kruiden geschat uit de video's. Wendy, wat doe jij er nog op? Hoeveelheid geschat."]
+},
+{
+  id:"tortilla-quiche", t:"Tortilla-quiche", land:"mx", van:"Instagram-inspiratie", p:2, tijd:"35 min", prijs:1,
+  intro:"Een tortilla als bodem, gevuld met ei, hüttenkäse, spinazie en kaas. Snel en eiwitrijk.",
+  tags:["ei","tortilla","spinazie","kaas","paprika","yoghurt"],
+  ing:["1||grote tortilla('s)","4||ei(eren)","100|g|hüttenkäse","1|hand|spinazie","0,5||rode paprika('s)","50|g|geraspte kaas","||zout en peper","1|tl|olie (invetten)"],
+  gear:["ronde ovenschaal","kom","garde of vork","oven"],
+  steps:[
+    ["Verwarm de oven voor op 180 °C.",""],
+    ["Vet de ovenschaal in en leg de tortilla erin.",""],
+    ["Klop eieren en hüttenkäse los in een kom. Zout en peper erbij.",""],
+    ["Snijd de paprika in blokjes.",""],
+    ["Giet het eimengsel op de tortilla. Verdeel paprika en spinazie erover.",""],
+    ["Strooi de kaas erop.",""],
+    ["Bak ± 20–25 min, tot het ei in het midden gestold is.",""],
+    ["Snijd in punten.",""]
+  ],
+  check:["Nagemaakt naar een Instagram-filmpje. Dat filmpje is van iemand anders, dus staat het hier niet bij."]
+},
+{
+  id:"msemmen", t:"Msemmen (Marokkaanse pannenkoekjes)", land:"ma", van:"Wendy's favoriet", p:15, tijd:"2 u", prijs:1, eenheid:"stuks",
+  intro:"Vierkante, gelaagde platbroodjes. Lekker met honing of kaas. Het vouwen zie je het best in een filmpje: kijk hieronder bij een Marokkaanse kok.",
+  tags:["kaas"],
+  ing:["360|g|bloem","150|g|fijne griesmeel","1|tl|zout","300|ml|lauw water","50|g|gesmolten boter","50|ml|zonnebloemolie","50|g|fijne griesmeel (om te strooien)","||honing of kaas om te serveren"],
+  gear:["grote schaal","schone doek","ingeolied werkblad","grote koekenpan"],
+  steps:[
+    ["Meng bloem, griesmeel en zout in de grote schaal.",""],
+    ["Giet het lauwe water er beetje bij beetje bij, tot je een bal hebt die niet plakt.",""],
+    ["Kneed 10 min. Smeer in met wat olie en laat 20 min rusten onder een doek.",""],
+    ["Maak met geoliede handen bolletjes zo groot als een tennisbal. Insmeren, afdekken en 15 min laten rusten.",""],
+    ["Duw een bolletje op het geoliede werkblad zo dun uit dat je er bijna doorheen kijkt.",""],
+    ["Smeer er wat gesmolten boter over en strooi er griesmeel op.",""],
+    ["Vouw boven- en onderkant naar het midden, dan links en rechts: een vierkantje. Doe dit met alle bolletjes en laat ze 15 min rusten.",""],
+    ["Duw een vierkantje 3× zo groot. Smeer er een beetje boter op.",""],
+    ["Verhit wat olie in de koekenpan op middelhoog vuur. Bak het vierkantje ± 2 min per kant. Keer nog een paar keer, tot beide kanten goudbruin zijn (± 5 min in totaal).",""],
+    ["Doe hetzelfde met de rest. Serveer met honing of kaas.",""]
+  ],
+  tip:"Hij mag opbollen tijdens het bakken: even plat drukken. Hij moet taai-zacht zijn, maar niet rauw.",
+  kijk:[["Kuzina With Simo (Marokkaanse kok, YouTube)","https://www.youtube.com/results?search_query=Kuzina+With+Simo+How+To+Make+Msemen"],["Taste of Maroc: msemmen stap voor stap met foto's","https://tasteofmaroc.com/msemen-recipe/"]],
+  check:["Baktijd per stuk (± 5 min): hoeveelheid geschat."]
+},
+{
+  id:"quinoa-ontbijt", t:"Quinoa-ontbijt (hormoonfactor-proof)", land:"bak", van:"vriendin", p:2, tijd:"20 min", prijs:2,
+  intro:"Warm ontbijt van quinoa in amandelmelk met kaneel, noten en bessen. Vult lang en houdt je bloedsuiker rustig.",
+  tags:["noten","bessen","kaneel"],
+  ing:["150|g|quinoa (biologisch)","250|ml|amandelmelk","200|ml|water","1|tl|kaneel","30|g|amandelen of andere noten","100|g|bosbessen of gojibessen"],
+  gear:["fijne zeef","pannetje met deksel","koekenpan voor de noten"],
+  steps:[
+    ["Spoel de quinoa in een fijne zeef onder de kraan. Zo is hij minder bitter.",""],
+    ["Breng amandelmelk, water en quinoa aan de kook in het pannetje.",""],
+    ["Zet het vuur laag. Deksel erop en ± 15 min zachtjes koken, af en toe roeren, tot het vocht op is.",""],
+    ["Rooster ondertussen de noten ± 3 min in een droge koekenpan.",""],
+    ["Schep in kommen. Strooi kaneel, bessen en noten erover.",""]
+  ],
+  check:["Vocht verhoogd naar ± 450 ml (amandelmelk + water): 250 ml was te weinig voor 150 g quinoa. Hoeveelheid geschat.","Kaneel: 1 tl in plaats van 3 tl."]
+},
+{
+  id:"wortelsoep", t:"Wortelsoep met kip en kokos", land:"soep", van:"vriendin", p:6, tijd:"45 min", prijs:1,
+  intro:"Romige wortelsoep met gember en koriander die je makkelijk een maaltijdsoep maakt.",
+  tags:["wortel","kipfilet","kip","ui","knoflook","kokos","gember","koriander"],
+  ing:["1000|g|worteltjes","2000|ml|kippenbouillon","300|g|kipfilet","1||ui(en)","2||teentje(s) knoflook","2|cm|verse gember","1|tl|sambal","400|ml|kokosmelk","0,5|bos|verse koriander"],
+  gear:["soeppan","staafmixer"],
+  steps:[
+    ["Breng de bouillon aan de kook. Leg de kipfilet erin.",""],
+    ["Laat ± 15 min zacht koken, tot de kip vanbinnen niet meer roze is en het vocht helder is. Haal hem eruit.",""],
+    ["Schil de wortels en snijd ze in stukken. Snipper de ui, hak de knoflook en rasp de gember.",""],
+    ["Doe wortel, ui, knoflook, gember en sambal in de bouillon. Laat ± 20 min zacht koken, tot de wortel zacht is.",""],
+    ["Snijd ondertussen de kip in stukjes.",""],
+    ["Pureer de soep glad.",""],
+    ["Doe kip en kokosmelk erbij en warm 3 min door. Strooi gehakte koriander erover.",""]
+  ],
+  tip:"Lekker met taugé, rijstmie of lente-ui erdoor.",
+  check:["Kooktijden stonden er niet bij: aangevuld.","Gember, sambal en koriander: hoeveelheid geschat."]
+},
+/* ============ HOLLANDS ============ */
+{
+  id:"zuurkoolstamp", t:"Super lekkere zuurkoolstamp", land:"nl", van:"Wendy", p:3, tijd:"1 u 20", prijs:2, top:true, video:true,
+  intro:"Zuurkool met speklappen, mosterd, balsamico en appelmoes. Uit Wendy's eigen handschrift.",
+  tags:["zuurkool","aardappel","spek","knoflook"],
+  ing:["1500|g|kruimige aardappels","500|g|zuurkool (1 zak, bijv. biologische of kruidenzuurkool)","3||speklap(pen), ongekruid","50|g|Blue Band of andere bakboter","50|ml|kookroom","3|tl|Zaanse mosterd (grote theelepels)","1||kippenbouillonblokje(s)","||zwarte peper en zout uit de molen","2||teentje(s) knoflook","3|el|balsamicocrème met sinaasappel (bijv. Italiamo, Lidl)","300|g|appelmoes"],
+  gear:["koekenpan met deksel","kookpan","stamper of vork"],
+  steps:[
+    ["Schil de aardappels en snijd ze in blokjes. Snijd 1 teentje knoflook in schijfjes en hak het andere fijn.",""],
+    ["Verhit een flinke scheut bakboter in de koekenpan tot hij heel heet is. Bak de speklappen aan één kant krokant. De andere kant blijft nog rauw. Zet het vuur dan laag.",""],
+    ["Doe in de kookpan de zuurkool met het vocht uit de zak en een heel klein beetje water. Laat ± 15 min voorgaren op laag vuur. Leg op iedere speklap een flinke theelepel Zaanse mosterd, wat zwarte peper en een klein beetje zout. Schep dan alle zuurkool met vocht op de speklappen.","zk1"],
+    ["Leg de knoflookschijfjes erbij en verkruimel ½ bouillonblokje over de zuurkool. Deksel erop en ± 30 min op laag vuur laten sudderen, tot de speklappen gaar zijn: vanbinnen niet meer roze en het vlees is zacht. Zo krijgt de zuurkool de smaak van het spek.","zk2"],
+    ["Kook ondertussen de aardappels met het andere ½ bouillonblokje en de gehakte knoflook ± 20 min, tot ze kruimig zijn. Giet af en vang het kookvocht op.",""],
+    ["Schep een flinke scheut balsamicocrème door de zuurkool. Haal de speklappen eruit en snijd ze in stukjes. Wil je ze krokant? Bak ze straks nog even op in de lege aardappelpan.","zk3"],
+    ["Prak de aardappels in een pan met een beetje kookvocht. Maak de stamp smeuïg met de rest van de boter, de room, een beetje balsamicocrème en zwarte peper. Nog te stijf? Een scheutje kookvocht erbij.","zk4"],
+    ["Schep de stamp op de zuurkool en leg het spek erbij. Zet er appelmoes naast.",""]
+  ],
+  tip:"Werk niet alleen met melk of boter: met het kookvocht van de aardappels wordt de stamp veel lekkerder. Extra zout is niet nodig: de bouillon en het zout op de speklappen zijn genoeg. Geen balsamicocrème? Neem 1 eetlepel balsamico-azijn. Bij 4 personen: 4 speklappen en 4 theelepels mosterd.",
+  check:["Kookroom en balsamicocrème stonden wel bij de ingrediënten maar niet in de bereiding: met de video's aangevuld (balsamico door de zuurkool én door de stamp).","Aardappels: Wendy zegt '1,5 kilo' in video 1 (was 1200 g ongeschild). Geschild of ongeschild gewogen? De oude verhouding 2:1 uit de tip is weggehaald.","Knoflook: in video 2 gaat knoflook in schijfjes bij de zuurkool en 'een beetje knoflook' bij het kookwater (was: hele teen bij de zuurkool).","Speklappen: aan één kant heet aanbakken, andere kant rauw (video 1 en 2). Was: zacht bakken op laag vuur.","Zuurkool voorgaren: Wendy zegt 'een kwartiertje' (was ± 30 min).","Bakboter (50 g) en appelmoes (300 g): hoeveelheid geschat.","Video 1: 'Zo lang het loopt, het is een uur' is onverstaanbaar. Totale tijd 1 u 20 laten staan."]
+},
+/* ============ UIT WENDY'S KOOKBOEK ============ */
+{
+  id:"pompoensoep-bas", t:"Bas' magnifieke pompoensoep", land:"soep", van:"Bas", p:12, tijd:"1 u 15", prijs:2,
+  intro:"Romige pompoensoep met rode peper en kurkuma, met sambalbroodjes erbij. Van Bas, een spontane ontmoeting op het Chili Fest. Goed in te vriezen.",
+  tags:["ui","knoflook","peper","koriander"],
+  ing:["3000|g|pompoen","400|g|slagroom","3||teentje(s) knoflook","2||sjalot(ten)","1||rode peper(s)","3||kippenbouillonblokje(s)","2|el|lichte sojasaus","2|el|Tabasco","1|tl|kurkuma","1|el|zeezout (op smaak)","||versgemalen peper","2|el|arachideolie","3|el|Shaoxing-rijstwijn of droge sherry","2500|ml|koud water","1200|g|crème fraîche (garnering)","300|g|taugé (garnering)","6||bosuitje(s) (garnering)","1|bos|verse koriander","6||rookworst(en) (optioneel)","12||kleine afbakbroodje(s)","50|g|roomboter (broodjes)","3|el|sambal oelek (broodjes)"],
+  gear:["grote braadpan met deksel","staafmixer of blender","grill of oven met grillstand","bakplaat","soepkommen"],
+  steps:[
+    ["Snijd de pompoen in parten. Schep pitten en draden eruit met een lepel.",""],
+    ["Schil de parten en snijd het vruchtvlees in grove stukken.",""],
+    ["Snipper de sjalotten. Snijd de rode peper in dunne ringetjes, met de pitjes erin.",""],
+    ["Pel de knoflook en snijd hem zo fijn mogelijk.",""],
+    ["Maak de pan heel heet op hoog vuur. Doe de arachideolie erin.",""],
+    ["Bak sjalot, peper, knoflook en kurkuma. Blijf goed roeren.",""],
+    ["Wordt de sjalot glazig? Blus af met de rijstwijn of sherry.",""],
+    ["Doe de pompoen erin. Giet koud water erbij tot de pompoen net onder staat. Deksel erop.",""],
+    ["Kookt het? Zet het vuur middel-laag en laat 30–40 min zacht borrelen tot de pompoen zacht is. Roer af en toe, zodat niets aanbakt.",""],
+    ["Rookworst erbij? Leg hem heel in de soep. Haal hem er na 20 min uit, laat iets afkoelen en snijd hem in reepjes.",""],
+    ["Pureer de soep met de staafmixer. Of laat hem langer pruttelen tot hij stevig dik is.",""],
+    ["Roer slagroom, bouillonblokjes, sojasaus, zout en peper erdoor.",""],
+    ["Doe de Tabasco er beetje bij beetje bij en blijf proeven. Hij mag iets pittiger, want de crème fraîche komt er nog bij. Zet de soep op een laag pitje.",""],
+    ["Verwarm de grill (of de oven op grillstand, ± 220 °C).",""],
+    ["Snijd de broodjes doormidden. Smeer ze rood in met sambal en leg er een reepje boter op.",""],
+    ["Leg ze op de grill met de buitenkant naar beneden. ± 3 min, tot de onderkant knapperig is.",""],
+    ["Draai ze om en grill nog ± 2 min, tot de boter gesmolten is. Zet ondertussen de soepkommen even op of naast de grill om warm te worden.",""],
+    ["Doe bosui-ringetjes, taugé en worstreepjes in de warme kommen.",""],
+    ["Schep de soep erop. Klodder crème fraîche erop en blaadjes koriander erover. Warm broodje erbij!",""]
+  ],
+  tip:"3 kg pompoen = 3 pompoenen van ± 1 kg, of 1 grote. Geen sjalotten? Neem 1 middelgrote ui. 400 g slagroom = 2 kleine bekertjes. Tabasco: 2 el staat zo in het kookboek, begin met de helft. Extra lekker: geef de pompoen eerst een rooksmaakje op de barbecue. Koemelkvrij? Sla de crème fraîche over of neem koemelkvrije room. Kon Poei!",
+  check:["Garnering stond per 2 personen: omgerekend naar 12 personen (×6).","Water stond niet in de lijst: toegevoegd (± 2,5 liter, hoeveelheid geschat).","Rookworst is optioneel (voor niet-vegetariërs).","Broodjes pas na de soep gegrild, zodat ze warm op tafel komen. Grilltemperatuur en aantal broodjes (12): hoeveelheid geschat."]
+},
+{
+  id:"broccolisoep-inge", t:"Inge's broccolisoep", land:"soep", van:"Inge", p:4, tijd:"35 min", prijs:1,
+  intro:"Snelle groene soep die je eindeloos kunt variëren: met zalm, garnalen, kruidenkaas of geroosterde noten.",
+  tags:["ui","knoflook","aardappel"],
+  ing:["800|g|broccoli","2||ui(en)","2||teentje(s) knoflook","1|el|olie, ghee of roomboter","1000|ml|water","1|el|biologisch bouillonpoeder","1||aardappel(s) of zoete aardappel(s) (optioneel, voor binding)","100|ml|slagroom, crème fraîche of kokosmelk","||peper en kruiden naar smaak","||topping: zalmsnippers, garnalen, kruidenkaas of geroosterde walnoten"],
+  gear:["soeppan","staafmixer"],
+  steps:[
+    ["Snijd de broccoli in roosjes. Snijd de steeltjes klein.",""],
+    ["Snipper de uien en hak de knoflook fijn.",""],
+    ["Fruit ui, knoflook en broccolisteeltjes ± 5 min in de ghee of boter.",""],
+    ["Giet het water erbij. Voeg de roosjes, het bouillonpoeder en eventueel de aardappel in blokjes toe.",""],
+    ["Laat 15–20 min koken tot alles zacht is.",""],
+    ["Pureer de soep glad.",""],
+    ["Roer de room, crème fraîche of kokosmelk erdoor. Breng op smaak met peper en kruiden.",""],
+    ["Schep in kommen en maak af met je topping.",""]
+  ],
+  tip:"Maaltijdsoep: snijd een rauwe zalmmoot in stukjes en laat die na het pureren 1–2 min meegaren tot hij niet meer glazig is. Werkt ook met bloemkool, courgette, paprika of venkel.",
+  check:["Water stond niet in de lijst: toegevoegd.","Hoeveelheid geschat: aantal personen (4), water, bouillonpoeder en room.","Bouillonpoeder: 1 el voor 1 liter, hoeveelheid geschat."]
+},
+{
+  id:"thaisoep-siem", t:"Siem's pittige Thaise soep", land:"soep", van:"Siem", p:4, tijd:"45 min", prijs:2,
+  intro:"Rode curry met kokosmelk, gerookte tofu en veel groente. Als soep of over rijst. Hoe langer hij staat, hoe lekkerder.",
+  tags:["ui","knoflook","tomaat","paprika","kokos","peper","koriander","yoghurt"],
+  ing:["1||ui(en)","0,75|potje|rode currypasta (Sinwah, van de toko)","2||paksoi","200|g|oesterzwammen","4||tomaat(en)","1||paprika('s)","200|g|gerookte tofu","5||gedroogde rode peper(s)","2|blik|kokosmelk","200|ml|water","1||groentebouillonblokje(s)","8||teentje(s) knoflook","2|el|olie","4|el|magere kwark, Griekse yoghurt of crème fraîche light","1|hand|verse koriander","250|g|zilvervliesrijst of noodles (als maaltijd)"],
+  gear:["grote soeppan"],
+  steps:[
+    ["Snipper de ui en hak de knoflook fijn.",""],
+    ["Snijd paksoi, oesterzwammen, tomaten en paprika in stukken. Snijd de tofu in blokjes.",""],
+    ["Verhit de olie in de soeppan op middelhoog vuur. Fruit ui, knoflook en 2 gedroogde pepertjes ± 3 min.",""],
+    ["Bak de tofu mee tot hij goudbruin is (± 5 min). Vlees? Bak tot het vanbinnen niet meer roze is.",""],
+    ["Roer de currypasta erdoor. Bak 2–3 min mee en schep veel om.",""],
+    ["Bak de paprika en de oesterzwammen ± 3 min mee.",""],
+    ["Doe de rest van de pepers erbij.",""],
+    ["Giet de kokosmelk erbij.",""],
+    ["Voeg het water en het bouillonblokje toe.",""],
+    ["Doe de tomaten en de paksoi erbij.",""],
+    ["Laat minstens 15–20 min zacht borrelen, niet te hard. Hoe langer, hoe lekkerder. Te dik? Scheutje water erbij.",""],
+    ["Kook ondertussen de rijst of noodles volgens de verpakking.",""],
+    ["Serveer als soep, of schep hem over rijst of noodles.",""],
+    ["Klodder kwark of yoghurt in het midden en strooi er een berg verse koriander over.",""]
+  ],
+  tip:"Currypasta: een half tot driekwart potje, naar hoe pittig je hem wilt. In plaats van tofu kan ook vlees of vis. Maak extra veel en laat het een dag of twee staan: curry leeft! (Dan wel zonder vlees.) Groene curry kan ook: kook dan citroengras mee en knijp er op het laatst limoen over. Kin Khao!",
+  check:["Olie om te fruiten toegevoegd.","Hoeveelheid geschat: oesterzwammen, knoflook (8 teentjes), water (± 200 ml), tofu (200 g), kwark (4 el) en rijst.","Kooktijd aangevuld.","Groente uit Siem's recept: paksoi, oesterzwammen, tomaat en paprika."]
+},
+{
+  id:"pastasalade-sander", t:"Sander's pastasalade (Mmmmm…)", land:"soep", van:"Sander", p:4, tijd:"30 min", prijs:2,
+  intro:"Glutenvrije pastasalade met tonijn, sperziebonen, ansjovis, kappertjes en ei, in laagjes op kropsla.",
+  tags:["pasta","tonijn","sperziebonen","ui","paprika","ei","sla","tomaat"],
+  ing:["250|g|glutenvrije pasta (rijst, boekweit of mais)","||zout","2|blik|tonijn op water","300|g|sperziebonen","1|blikje|ansjovis","1||grote ui(en)","1||rode paprika('s)","3|el|kappertjes","4||ei(eren)","1||krop sla","2||tomaat(en) (optioneel)","4|el|olijfolie","1|el|balsamicoazijn"],
+  gear:["pastapan","pan voor bonen en eieren","grote schaal"],
+  steps:[
+    ["Kook de pasta al dente in water met wat zout. Spoel koud af.",""],
+    ["Halveer de sperziebonen. Kook ze al dente (± 6 min) en spoel koud af.",""],
+    ["Kook de eieren hard (10 min). Pel ze en snijd ze in parten.",""],
+    ["Spoel alle groente goed.",""],
+    ["Snijd de ui en de paprika in kleine blokjes. Snijd de ansjovis klein.",""],
+    ["Meng ui, paprika, bonen, kappertjes, ansjovis en uitgelekte tonijn.",""],
+    ["Schenk de olijfolie en een scheutje balsamico erover en meng.",""],
+    ["Bekleed een schaal met kropsla.",""],
+    ["Leg er om en om een handje pasta en een handje vulling op.",""],
+    ["Maak af met de eieren en eventueel tomaten.",""]
+  ],
+  check:["Olijfolie en balsamico stonden alleen in de bereiding: toegevoegd aan de lijst.","De eieren werden in de bereiding niet genoemd: als garnering toegevoegd.","Kooktijden aangevuld.","Tomaten (2) en balsamico (1 el): hoeveelheid geschat."]
+},
+{
+  id:"couscoussalade-daantje", t:"Daantje's overheerlijke couscoussalade", land:"soep", van:"Daantje", p:4, tijd:"25 min", prijs:2,
+  intro:"Frisse vegetarische couscous met paprika, tomaat, verse kruiden, citroen-knoflookdressing en feta.",
+  tags:["couscous","paprika","tomaat","feta","knoflook","citroen","koriander","munt"],
+  ing:["300|g|couscous","300|ml|water","||zout","1|el|olijfolie","1|el|boter","3||lente-uitje(s)","1||grote gele paprika('s)","3||tomaat(en)","1|hand|verse platte peterselie","1|hand|verse koriander","1|hand|verse munt","75|ml|olijfolie (dressing)","1||citroen(en) (sap)","3||teentje(s) knoflook","||zout en peper","1||blok verse feta","||Turks brood en tzatziki (erbij)"],
+  gear:["pan met deksel","grote kom"],
+  steps:[
+    ["Breng het water aan de kook met wat zout en 1 el olijfolie.",""],
+    ["Haal de pan van het vuur. Roer de couscous erdoor en laat 5 min wellen.",""],
+    ["Roer er een flinke lepel boter door, even op een laag pitje.",""],
+    ["Snijd de lente-ui en de paprika in stukjes.",""],
+    ["Haal het vruchtvlees uit de tomaten en snijd ze in stukjes. Zo wordt de salade niet drassig.",""],
+    ["Meng de groente door de couscous.",""],
+    ["Snijd peterselie, koriander en munt fijn en meng ze erdoor.",""],
+    ["Dressing: meng 75 ml olijfolie met het citroensap en de geperste knoflook. Zout en peper erbij.",""],
+    ["Roer de dressing door de couscous.",""],
+    ["Snijd of verkruimel de feta erover.",""]
+  ],
+  tip:"Couscous bevat gluten. Lekker met Turks brood en tzatziki.",
+  check:["Hoeveelheid geschat: aantal personen (4) en de verse kruiden (1 handje per soort)."]
+},
+{
+  id:"nasi-laura", t:"Laura's vegetarische nasi", land:"wereld", van:"Laura", p:4, tijd:"35 min", prijs:1,
+  intro:"Gebakken rijst met kerrie, sambal en veel groente. Met een eitje en kroepoek erbij.",
+  tags:["rijst","ui","knoflook","peper","paprika","wortel","ei","koriander"],
+  ing:["300|g|rijst (ongekookt)","2|el|zonnebloemolie","1||ui(en)","2||teentje(s) knoflook","1||rode peper","1|tl|sambal","1|tl|gele Surinaamse kerriepoeder","2|el|sojasaus","100|g|doperwten","3||lente-uitje(s)","1||paprika('s)","2||wortel(s)","150|g|kool (bijv. witte kool)","100|g|taugé","200|g|tofu of vega-blokjes (optioneel)","1|hand|verse koriander","4||ei(eren)","||kroepoek"],
+  gear:["pan voor de rijst","wok","koekenpan"],
+  steps:[
+    ["Kook de rijst volgens de verpakking en laat hem helemaal afkoelen.",""],
+    ["Snipper de ui, hak de knoflook fijn en snijd de rode peper in ringetjes.",""],
+    ["Snijd de groente in stukjes.",""],
+    ["Bak ui, knoflook, peper, sambal, kerriepoeder en sojasaus 2–3 min in de olie.",""],
+    ["Tofu of vega-blokjes? Bak die nu eerst goudbruin mee.",""],
+    ["Bak de groente mee tot hij beetgaar is (± 5 min).",""],
+    ["Schep de afgekoelde rijst erdoor en bak alles goed warm.",""],
+    ["Bak in een koekenpan per persoon een eitje.",""],
+    ["Serveer met verse koriander, het eitje en kroepoek.",""]
+  ],
+  check:["Hoeveelheid geschat: het recept had geen hoeveelheden, alles is ingeschat voor 4 personen.","Het koken van de rijst is als stap toegevoegd."]
+},
+{
+  id:"aardappels-sander", t:"Sander's roasted potatoes", land:"nl", van:"Sander", p:4, tijd:"55 min", prijs:1,
+  intro:"Krieltjes uit de oven met rozemarijn, grof zeezout, puntpaprika, courgette en knoflook in de schil.",
+  tags:["aardappel","paprika","courgette","knoflook"],
+  ing:["1000|g|kleine aardappeltjes of krieltjes","||grof zeezout","3||takje(s) verse rozemarijn","2||rode puntpaprika's","1||courgette(s)","6||teentje(s) knoflook, in de schil","4|el|mooie olijfolie"],
+  gear:["grote ovenschaal","oven"],
+  steps:[
+    ["Verwarm de oven voor op 220 °C.",""],
+    ["Was de aardappeltjes goed. Snijd ze met schil in de lengte in tweeën of vieren.",""],
+    ["Snijd de puntpaprika en de courgette in grove stukken.",""],
+    ["Leg de aardappels in de ovenschaal, met paprika, courgette en knoflook eromheen.",""],
+    ["Strooi zeezout en rozemarijn erover. Giet er royaal olijfolie over.",""],
+    ["Rooster ± 45 min in de oven. Check en draai ze regelmatig om, tot ze goudbruin en zacht zijn.",""]
+  ],
+  tip:"Heerlijk met een kabeljauwfilet en een frisse salade, of gewoon zo. Zalig met zure mayo.",
+  check:["Hoeveelheid geschat: het recept had geen hoeveelheden, alles is ingeschat voor 4 personen.","Hoeveelheden die er niet bij stonden (olie, boter, water, kruiden): hoeveelheid geschat."]
+},
+{
+  id:"bolognese-wendy", t:"Wendy's verrukkelijke spaghetti bolognese", land:"pasta", van:"Wendy", p:4, tijd:"45 min", prijs:2,
+  intro:"Bolognese met verse tomaten, paprika, champignons en courgette. Met een rucolasalade en Parmezaan.",
+  tags:["rund","pasta","ui","knoflook","tomaat","paprika","courgette","sla","kaas"],
+  ing:["500|g|rundergehakt","1|el|olie","1||grote ui(en)","3||teentje(s) knoflook","6||gewone tomaat(en)","2||runderbouillontablet(ten)","||zwarte peper","1||rode paprika('s)","0,5||gele paprika('s) (saus)","250|g|champignons","1||courgette(s)","2||laurierblad(eren)","1|tl|Italiaanse keukenkruiden of verse basilicum","1|snufje|Aromat","500|g|spaghetti","||zout (kookwater)","||harissa (aan tafel)","50|g|Parmezaanse kaas","75|g|rucola (salade)","2||tomaat(en) (salade)","0,5||gele paprika('s) (salade)","2|el|olijfolie (salade)","1|el|azijn (salade)"],
+  gear:["wok met deksel","pastapan","slakom"],
+  steps:[
+    ["Snipper de ui en hak de knoflook fijn. Snijd de tomaten en de rode paprika in stukken.",""],
+    ["Verhit de olie in de wok op middelhoog vuur. Bak het gehakt rul en bruin (± 5 min).",""],
+    ["Bak ui en knoflook 2 min mee.",""],
+    ["Doe de 6 tomaten in stukken erbij, met de rode paprika, de bouillontabletten, de laurier en de Italiaanse kruiden.",""],
+    ["Deksel erop. Laat ± 25 min sudderen op laag vuur, tot de tomaten een lekker sausje zijn.",""],
+    ["Snijd de champignons in plakjes, de courgette in blokjes en de halve gele paprika voor de saus in stukjes.",""],
+    ["Kook de spaghetti in veel water met zout, volgens de verpakking.",""],
+    ["Doe de champignons in de saus en laat ze 3 min meegaren.",""],
+    ["Voeg de gele paprika en de courgette toe. Laat nog ± 5 min meegaren.",""],
+    ["Breng op smaak met zwarte peper en Aromat. Haal de laurierblaadjes eruit.",""],
+    ["Giet de spaghetti af. Schep er een paar lepels saus door: alleen het rode vocht, zonder gehakt of groente. Dan plakt de spaghetti niet.",""],
+    ["Salade: meng rucola, tomaat en gele paprika met olijfolie, azijn en een snufje zout.",""],
+    ["Zet saus, spaghetti, salade, harissa en Parmezaan op tafel.",""]
+  ],
+  tip:"Harissa pas aan tafel: dan kan iedereen (ook Yuna) zelf kiezen hoe pittig.",
+  check:["Italiaanse kruiden stonden niet in de bereiding: toegevoegd bij de tomaten.","Olie om te bakken toegevoegd aan de lijst.","Kooktijd courgette aangevuld.","Champignons, rucola, Parmezaan en dressing: hoeveelheid geschat."]
+},
+{
+  id:"bolognese-ricardo", t:"Ricardo's nog lekkerdere spaghetti bolognese", land:"pasta", van:"Ricardo", p:4, tijd:"3 u 30", prijs:2,
+  intro:"Langzaam gepruttelde bolognese met rode wijn, bleekselderij en rozemarijn. Twee tot drie uur geduld, dan smult iedereen.",
+  tags:["rund","pasta","ui","knoflook","wortel","selderij","tomaat","kaas"],
+  ing:["1000|g|gehakt half-om-half","2||ui(en)","5||teentje(s) knoflook","3||stengel(s) bleekselderij","1||grote wortel(s)","1||runderbouillontablet(ten)","2||laurierblad(eren)","1||stengel(s) rozemarijn","300|ml|rode wijn","800|g|gepelde tomaten uit blik","3|el|olijfolie","500|g|spaghetti","||zout (kookwater)","100|g|geraspte kaas","50|g|Parmezaanse kaas"],
+  gear:["braadpan","pastapan"],
+  steps:[
+    ["Snipper de uien en hak de knoflook fijn. Snijd bleekselderij en wortel klein.",""],
+    ["Verhit de olijfolie in de braadpan op middelhoog vuur. Fruit de groenten met laurier en rozemarijn ± 5 min.",""],
+    ["Voeg het gehakt toe en bak het rul en bruin (± 8 min).",""],
+    ["Giet de wijn erbij. Laat ± 15 min koken tot de wijnsmaak eraf is.",""],
+    ["Voeg de gepelde tomaten en de verkruimelde bouillontablet toe.",""],
+    ["Laat de saus 2 à 3 uur op laag vuur pruttelen, deksel half erop. Te droog? Scheutje water erbij.",""],
+    ["Kook de spaghetti in veel water met zout, volgens de verpakking.",""],
+    ["Haal laurier en rozemarijn uit de saus.",""],
+    ["Serveer de saus op de spaghetti met geraspte kaas en Parmezaan.",""]
+  ],
+  tip:"Tomaten: 800 g is 2 blikken van 400 g. Wijn: 300 ml is ongeveer 2 volle glazen. Wil je hem voller? Neem 2 bouillontabletten of 3 laurierblaadjes.",
+  check:["Hoeveelheid geschat: bleekselderij (3 stengels, 'een paar').","Stap om laurier en rozemarijn eruit te halen toegevoegd.","Wijn, olie en kaas: hoeveelheid geschat."]
+},
+{
+  id:"lasagna-ricardo", t:"Ricardo's lasagne bolognese", land:"pasta", van:"Ricardo", p:4, tijd:"4 u (incl. saus)", prijs:2,
+  intro:"Ricardo's langzame bolognese in laagjes met zelfgemaakte bechamel, ham en kaas.",
+  tags:["rund","pasta","ui","knoflook","wortel","selderij","tomaat","kaas"],
+  ing:["1000|g|gehakt half-om-half","2||ui(en)","5||teentje(s) knoflook","3||stengel(s) bleekselderij","1||grote wortel(s)","1||runderbouillontablet(ten)","2||laurierblad(eren)","1||stengel(s) rozemarijn","300|ml|rode wijn","800|g|gepelde tomaten uit blik","3|el|olijfolie","85|g|echte roomboter","85|g|bloem","1000|ml|melk","1|snufje|nootmuskaat","||zout en peper","250|g|lasagnebladen (om te koken)","1|el|olie (kookwater)","150|g|plakjes ham","150|g|geraspte kaas","50|g|Parmezaanse kaas"],
+  gear:["braadpan","2 steelpannen","grote pan voor de bladen","emmer of bak koud water","ovenschaal","oven"],
+  steps:[
+    ["Saus: snipper de uien, hak de knoflook en snijd bleekselderij en wortel klein.",""],
+    ["Verhit de olijfolie in de braadpan op middelhoog vuur. Fruit de groenten met laurier en rozemarijn ± 5 min.",""],
+    ["Bak het gehakt erbij rul en bruin (± 8 min).",""],
+    ["Giet de wijn erbij en laat ± 15 min koken tot de wijnsmaak eraf is.",""],
+    ["Doe tomaten en verkruimelde bouillontablet erbij. Laat 2 à 3 uur op laag vuur pruttelen. Te droog? Scheutje water.",""],
+    ["Haal laurier en rozemarijn uit de saus. Verwarm de oven voor op 200 °C.",""],
+    ["Bechamel: smelt de boter in een steelpan op laag vuur. Niet bruin laten worden.",""],
+    ["Roer de bloem er beetje bij beetje door. 1 min roeren: dit heet een roux.",""],
+    ["Verwarm in een andere pan de melk tot hij bijna kookt.",""],
+    ["Roer de melk scheutje voor scheutje door de roux, tot de saus iets dikker is dan slagroom. Te dik? Nog een scheutje melk.",""],
+    ["Breng op smaak met nootmuskaat, zout en peper.",""],
+    ["Breng een grote pan water met zout en de olie aan de kook. Kook de lasagnebladen ± 8–10 min (kijk op de verpakking), tot ze zacht maar nog stevig zijn.",""],
+    ["Laat ze afkoelen in een emmer koud water. Leg ze daarna los op een bord: zo plakken ze niet.",""],
+    ["Vul de ovenschaal: bechamel, bolognese, ham, geraspte kaas, Parmezaan, lasagnebladen.",""],
+    ["Herhaal tot alles op is. Eindig met bechamel, bolognese, ham, geraspte kaas en Parmezaan.",""],
+    ["Bak ± 30 min in de oven op 200 °C, tot hij borrelt en goudbruin is.",""]
+  ],
+  tip:"Tomaten: 800 g is 2 blikken van 400 g. Wijn: 300 ml is ongeveer 2 volle glazen. Wil je hem voller? Neem 2 bouillontabletten of 3 laurierblaadjes. Boter: 85 g is ongeveer ⅓ pakje.",
+  check:["De bolognesesaus is die van Ricardo's spaghetti bolognese: ingrediënten en stappen hier overgenomen.","Hoeveelheid geschat: bloem, lasagnebladen, ham, geraspte kaas, wijn en olie.","Kooktijd lasagnebladen: ± 8–10 min, kijk op de verpakking."]
+},
+{
+  id:"pompoensoep-humphrey", t:"Humphrey's Thaise pompoensoep", land:"soep", van:"Humphrey", p:4, tijd:"40 min", prijs:1,
+  intro:"Pompoensoep met citroengras, peper en kokosmelk. Met rijst en kip erbij is het een volle maaltijd.",
+  tags:["kokos","knoflook","peper","koriander"],
+  ing:["1|el|olie","1|el|boter","2||teentje(s) knoflook","2||sjalotje(s)","2||rode pepertje(s)","2||stengel(s) citroengras","1000|ml|kippenbouillon","1000|g|pompoen in blokjes","400|ml|kokosmelk","1|hand|basilicumblaadjes of koriander","1|hand|taugé"],
+  gear:["soeppan","staafmixer"],
+  steps:[
+    ["Hak knoflook, sjalotjes en pepertjes fijn. Kneus het citroengras.",""],
+    ["Verhit olie en boter in de pan. Fruit knoflook, sjalot, peper en citroengras.",""],
+    ["Giet de bouillon erbij en breng aan de kook.",""],
+    ["Voeg de pompoen toe. Laat ± 20 min garen tot hij zacht is. Roer af en toe.",""],
+    ["Haal het citroengras eruit.",""],
+    ["Pureer de soep.",""],
+    ["Roer pas daarna de kokosmelk erdoor.",""],
+    ["Strooi gescheurde basilicum of koriander met taugé erover.",""]
+  ],
+  tip:"Volwaardige maaltijd: serveer met rijst en stukjes gekookte kip.",
+  check:["Het recept had geen ingrediëntenlijst: hoeveelheden geschat voor 4 personen.","Hoeveelheden die er niet bij stonden (olie, boter, water, kruiden): hoeveelheid geschat."]
+},
+{
+  id:"noedelsoep-aida", t:"Aïda's Thaise noedelsoep", land:"soep", van:"Aïda", p:4, tijd:"40 min", prijs:2,
+  intro:"Maaltijdsoep met groene curry, sereh, gember, kokosmelk en bami. Kan prima zonder vlees.",
+  tags:["sperziebonen","courgette","linzen","rund","gember","koriander","peper","kokos","knoflook","pasta"],
+  ing:["1|hand|sperziebonen","1|hand|broccoli","1|hand|lente-ui","1|hand|courgette","1||stengel(s) sereh (citroengras)","2|cm|verse gember","2||teentje(s) knoflook","||gemalen peper","2||runderbouillonblokje(s)","1000|ml|heet water","6|el|rode linzen","1|el|vissaus","2||kleine rawit-peper(s)","1|tl|groene Thaise currypasta (flinke)","1|hand|taugé","1|hand|verse koriander, gehakt","250|g|rosbief- of biefstukreepjes (optioneel)","2|el|zoete sojasaus (marinade)","1|el|sesamolie (marinade)","400|ml|kokosmelk","1|el|olie (wokken)","250|g|bami (of rijstnoedels)"],
+  gear:["vijzel","soeppan","wok","pan voor de bami","grote soepkommen"],
+  steps:[
+    ["Meng de zoete sojasaus en de sesamolie in een kom. Schep de vleesreepjes erdoor en laat marineren terwijl je verder gaat.",""],
+    ["Kneus de sereh in de vijzel en rasp de gember.",""],
+    ["Breng het water met de bouillonblokjes aan de kook in de soeppan.",""],
+    ["Voeg rode linzen, sereh en gember toe. Houd warm op klein vuur.",""],
+    ["Snijd de groente in stukjes en hak de knoflook fijn.",""],
+    ["Verhit de olie in de wok op hoog vuur. Wok het vlees met lente-ui en knoflook ± 2 min, tot het niet meer rood is.",""],
+    ["Doe de groente erbij, behalve taugé en koriander. Flink omscheppen.",""],
+    ["Roer de pepertjes en de groene curry erdoor.",""],
+    ["Giet de bouillon met sereh en gember erbij.",""],
+    ["Voeg kokosmelk, koriander en vissaus toe. Laat zacht doorkoken tot de linzen gaar zijn (± 10 min).",""],
+    ["Kook in een aparte pan de bami 5 min. Spoel af onder koud water.",""],
+    ["Doe vlak voor het opdienen de taugé in de soep.",""],
+    ["Leg de bami onderin de soepkom en schep de soep erop. Eventueel nog wat zoete sojasaus en peper erover.",""]
+  ],
+  tip:"Glutenvrij? Neem rijstnoedels in plaats van bami.",
+  check:["Kokosmelk stond niet in de lijst: toegevoegd.","Olie om te wokken toegevoegd.","Hoeveelheid geschat: knoflook, kokosmelk, vlees, bami en de marinade (2 el sojasaus, 1 el sesamolie)."]
+},
+{
+  id:"couscous-kip-humphrey", t:"Humphrey's couscous met kip en gekarameliseerde ui", land:"ma", van:"Humphrey", p:4, tijd:"1 u 15", prijs:2,
+  intro:"Kip in saffraanbouillon met kikkererwten, en zoete ui met honing, rozijnen en kaneel.",
+  tags:["kip","couscous","kikkererwten","ui","koriander","gember","kaneel"],
+  ing:["1||hele biologische kip","1|tl|kurkuma","1|tl|gemberpoeder","1|tl|versgemalen peper","||zout","3|el|zonnebloemolie","2|el|olijfolie","1||witte ui(en)","10||saffraandraadje(s)","1500|ml|kippenbouillon","1|hand|gehakte peterselie","1|hand|gehakt korianderblad","100|g|kikkererwten uit blik, afgespoeld","3||witte ui(en) (gekarameliseerd)","100|g|rozijnen","1|el|boter","4|el|honing","1|tl|kaneel","300|g|couscous","300|ml|kokend water (couscous)"],
+  gear:["braadpan","koekenpan","kom voor de couscous"],
+  steps:[
+    ["Snijd de kip in 8 stukken (of vraag het de slager). Wrijf ze in met kurkuma, gember, peper en zout.",""],
+    ["Verhit beide oliën in de braadpan op middelhoog vuur. Bak de kip ± 10 min rondom bruin.",""],
+    ["Snipper de witte ui, bak 3 min mee en voeg de saffraan toe.",""],
+    ["Giet de bouillon erop en voeg de verse kruiden toe.",""],
+    ["Laat op middelhoog vuur ± 35–40 min zacht koken, tot de kip gaar is: bij het bot niet meer roze en het vocht helder.",""],
+    ["Voeg de laatste 5 min de kikkererwten toe. Breng op smaak met zout.",""],
+    ["Was de rozijnen en laat ze 10 min wellen in warm water.",""],
+    ["Snijd de 3 uien in ringen. Smelt de boter in een koekenpan op laag vuur en bak de ringen ± 10 min zacht en glazig.",""],
+    ["Voeg kaneel, uitgelekte rozijnen en honing toe. Laat 10 min zacht sudderen, af en toe roeren.",""],
+    ["Giet het kokende water op de couscous en laat 5 min wellen. Roer los met een vork.",""],
+    ["Serveer de kip op de couscous met kikkererwten en gekarameliseerde ui. De bouillon apart erbij.",""]
+  ],
+  tip:"Een hele kip weegt ± 1,5 kg. Liever zonder bot? Neem 600 g kippendijen: die zijn in ± 20 min gaar.",
+  check:["Couscous en water stonden niet in de lijst: toegevoegd.","Hoeveelheid geschat: aantal personen (4), couscous, water en kaneel (1 tl).","Kooktijd kip met bot verlengd naar ± 35–40 min."]
+},
+{
+  id:"mokli", t:"Mama's mokli", land:"tn", van:"Mama", p:3, tijd:"1 u 15", prijs:2,
+  intro:"Tunesische krokant gebakken makreel met komijn, gebakken groente en een tomatensausje. Met stokbrood.",
+  tags:["aardappel","tomaat","tomatenpuree","courgette","paprika","peper","knoflook"],
+  ing:["3||grote stukken makreel, schoongemaakt (kop eraf)","1|el|komijn","||zout en peper","5||grote verse tomaat(en)","1||courgette(s)","4||grote aardappel(s)","3||paprika('s) (verschillende kleuren)","5||Spaanse peper(s)","5||teentje(s) knoflook","1||klein blikje tomatenpuree","500|ml|zonnebloemolie (bakken)","2|el|olijfolie","2||grote stokbrood/-broden","||ijsbergsla met azijndressing, ui, tomaat en komkommer (optioneel)"],
+  gear:["3 koekenpannen + 1 kleintje","kommetjes","keukenpapier"],
+  steps:[
+    ["Was de makreel en dep hem droog.",""],
+    ["Meng komijn, zout en peper. Wrijf de vis er goed mee in en laat minstens 20 min staan.",""],
+    ["Snijd de tomaten in blokjes en de courgette in schijfjes. Elk in een kommetje met een beetje zout.",""],
+    ["Schil de aardappels en snijd ze in schijfjes. Snijd de paprika in schijfjes. Ook elk in een kommetje met wat zout.",""],
+    ["Snijd de Spaanse pepers in de lengte in. Hak de knoflook fijn.",""],
+    ["Pan 1: verhit zonnebloemolie en bak de aardappelschijfjes. Schep eruit en dep droog.",""],
+    ["Maak de olie weer heet en bak de courgette. Afdeppen.",""],
+    ["Bak de paprika: eerst op hoog vuur, dan lang zacht tot hij zacht is. Afdeppen en het velletje eraf halen.",""],
+    ["Bak de Spaanse pepers kort in hele hete olie in het kleine pannetje. Velletje eraf.",""],
+    ["Pan 2: bak de tomaten in een beetje olijfolie. Dan knoflook, tomatenpuree, zout en peper erbij. Laat sudderen tot je een lekker sausje hebt.",""],
+    ["Pan 3: maak flink zonnebloemolie goed heet. Bak de makreel op hoog vuur krokant.",""],
+    ["Keer de vis en bak de andere kant ook krokant op hoog vuur.",""],
+    ["Zet het vuur lager en laat de vis gaar worden, ± 10 min per kant. Gaar = het vlees is ondoorzichtig en laat makkelijk los van de graat.",""],
+    ["Serveer de vis met de groente, het tomatensausje en stokbrood.",""]
+  ],
+  check:["Hoe je opdient stond er niet bij: laatste stap toegevoegd.","Hoeveelheden die er niet bij stonden (olie, boter, water, kruiden): hoeveelheid geschat."]
+},
+{
+  id:"eiertajine", t:"Mama's eiertajine", land:"tn", van:"Mama", p:6, tijd:"1 u", prijs:2,
+  intro:"Tunesische ovenschotel van ei, lamsvlees, aardappel en gruyère. Mama's recept.",
+  tags:["lam","ei","kaas","aardappel","ui","knoflook"],
+  ing:["300|g|lamsvlees zonder vet of bot","12||ei(eren)","150|g|geraspte gruyère","0,5|pakje|saffraan","1||ui(en)","2||teentje(s) knoflook","||zout en peper","3|el|olijfolie","3||aardappel(s)","1|el|boter of olie (invetten)"],
+  gear:["pan voor de aardappels","koekenpan","grote kom","ronde taartvorm of ovenschaal van ± 26 cm","oven"],
+  steps:[
+    ["Verwarm de oven voor op 200 °C.",""],
+    ["Kook de aardappels in de schil half gaar (± 10 min).",""],
+    ["Pel ze en snijd ze in blokjes.",""],
+    ["Snijd het lamsvlees in kleine blokjes. Snipper de ui en hak de knoflook.",""],
+    ["Verhit de olijfolie in de koekenpan op middelhoog vuur. Bak het vlees met zout, peper, saffraan, ui en knoflook ± 10 min, al roerend, tot het vlees vanbinnen niet meer rood is.",""],
+    ["Laat het vlees afkoelen. Bewaar de jus apart.",""],
+    ["Klop de eieren in een kom. Roer de kaas en een snufje zout erdoor.",""],
+    ["Meng vlees, aardappel en een beetje jus door de eieren.",""],
+    ["Vet de vorm goed in en giet het eimengsel erin.",""],
+    ["Bak ± 25 min. Prik er een vork in: is het vanbinnen droog? Dan is hij klaar.",""]
+  ],
+  tip:"Wil je hem hoger of voor meer mensen? Neem tot 16 eieren. De rest van de jus is lekker erbij.",
+  check:["Hoeveelheid geschat: aantal personen (6).","Boter of olie om de vorm in te vetten toegevoegd aan de lijst.","Vorm (± 26 cm) en olijfolie: hoeveelheid geschat."]
+},
+{
+  id:"lamsbout-oma", t:"Mama's lamsbout uit de oven", land:"tn", van:"Mama", p:6, tijd:"1 u 45", prijs:3,
+  intro:"Lamsbout met saffraan, ingesmeerd met boter en steeds begoten. Aan tafel citroen erover. Zoals Mama hem vroeger maakte.",
+  tags:["lam","citroen"],
+  ing:["2000|g|lamsbout met bot","190|g|Blue Band (bakboter)","2|zakje|saffraan","||zout en peper","2|el|olie","1||citroen(en)","250|ml|kokend water","||frietjes of brood (erbij)"],
+  gear:["ovenschaal","lepel om te begieten","vleesthermometer (handig)","aluminiumfolie","oven"],
+  steps:[
+    ["Haal de bout 30 min van tevoren uit de koelkast.",""],
+    ["Verwarm de oven voor op de hoogste stand (± 230 °C).",""],
+    ["Snijd de lamsbout op 3 plekken in, tot op het bot.",""],
+    ["Wrijf hem goed in met saffraan, zout en peper.",""],
+    ["Vet de ovenschaal in met de olie en leg de bout erin.",""],
+    ["Snijd de Blue Band in blokjes. Stop wat in de sneden en leg de rest om de bout.",""],
+    ["Doe een paar eetlepels water in de schaal.",""],
+    ["Zet de bout 20 min in de oven.",""],
+    ["Draai hem om en begiet met de jus. Nog 20 min in de oven.",""],
+    ["Zet de oven lager, op 180 °C. Bak nog ± 45–60 min. Begiet elke 15 min met de jus en giet wat kokend water ernaast als de schaal droog wordt.",""],
+    ["Is hij klaar? Meet in het dikste deel, niet tegen het bot: rosé bij 60–63 °C, doorbakken bij 70 °C. Geen thermometer? Prik erin: helder vocht = doorbakken.",""],
+    ["Dek af met folie en laat 10 min rusten.",""],
+    ["Snijd in plakken. Giet aan tafel citroensap erover.",""]
+  ],
+  tip:"Blue Band: 190 g is ongeveer ¾ pakje. Op Mama's manier mag er tussendoor nog een klontje extra bij.",
+  check:["Olie gebruikt om de schaal in te vetten.","Garing: in het kookboek staat 2× 20 min op de hoogste stand. Voor een hele bout met bot is dat te kort, daarom daarna nog ± 45–60 min op 180 °C. Een vleesthermometer helpt.","Hoeveelheid geschat: aantal personen (6), gewicht van de bout (± 2 kg) en kokend water."]
+},
+{
+  id:"guinese-kip", t:"Mama's Guinese kip", land:"wereld", van:"Mama", p:6, tijd:"1 u 15", prijs:2,
+  intro:"Alles in één pan: kip, tomaat, paprika, wortel en aardappel. Met een pittig Madame Jeanette-sausje en rijst.",
+  tags:["kip","aardappel","wortel","paprika","tomaat","tomatenpuree","ui","knoflook","peper","rijst"],
+  ing:["3||kippenbout(en), in tweeën","2||paprika('s)","2||tomaat(en)","1||klein blikje tomatenpuree","1||blikje water (met het tomatenpureeblikje)","2||grote ui(en)","5||teentje(s) knoflook","3||Surinaams Maggi-blokje(s)","2||grote wortel(s)","1|tl|suiker","2||laurierblaadje(s)","200|ml|zonnebloemolie","||peper en zout","8||aardappel(s)","250|ml|koud water","5||Madame Jeanette-peper(s)","1|tl|suiker (pepersaus)","0,25||Surinaams Maggi-blokje (pepersaus)","300|g|rijst"],
+  gear:["grote pan met deksel","klein pannetje","boterhamzakje (voor je hand)","pan voor de rijst"],
+  steps:[
+    ["Snijd de paprika's in grove stukken en halveer de tomaten.",""],
+    ["Snijd de uien en de knoflook fijn en de wortels in schijfjes.",""],
+    ["Doe kip, groente, tomatenpuree met 1 blikje water, Maggi, suiker, laurier, olie, peper en zout samen in de grote pan. Goed roeren.",""],
+    ["Deksel erop en laat ± 1 uur zacht garen. Niet meer met een lepel roeren: schud de pan met de deksel erop.",""],
+    ["Na een half uur: giet de olie die bovenop drijft in het kleine pannetje.",""],
+    ["Doe een flinke scheut koud water (niet te veel) en de aardappels in vieren in de grote pan. Deksel weer erop.",""],
+    ["Snijd de Madame Jeanettes klein, met een boterhamzakje om je hand. Doe ze in het pannetje met olie.",""],
+    ["Voeg 1 tl suiker en ¼ Maggi-blokje toe. Laat ± 30 min op zacht vuur staan.",""],
+    ["Kook ondertussen de rijst.",""],
+    ["Klaar als de aardappels zacht zijn en de kip gaar is: bij het bot niet meer roze, het vocht helder.",""],
+    ["Serveer met de rijst en het pepersausje erbij.",""]
+  ],
+  tip:"In plaats van suiker kan ook 3 el ketjap manis. Liever minder zout? Neem 2 à 3 kippenbouillonblokjes in plaats van 3 à 4 Maggi-blokjes. Ook lekker met 6 kippenpoten in plaats van 3 bouten. De olie is ± ⅕ fles.",
+  check:["In de lijst stond ook '2 grote blikken tomatenpuree' naast het kleine blikje: het kleine blikje aangehouden. Wendy, klopt dat?","Wat je met het pepersausje doet stond er niet bij: apart erbij gezet.","Hoeveelheid geschat: aantal personen (6).","Zonnebloemolie (± ⅕ fles = 200 ml): hoeveelheid geschat.","Hoeveelheden die er niet bij stonden (olie, boter, water, kruiden): hoeveelheid geschat."]
+},
+{
+  id:"kip-bardo", t:"Bardo's kip met bladerdeeg en broccoli", land:"wereld", van:"Bardo", p:4, tijd:"1 u", prijs:2,
+  intro:"Gewokte kip met groente en een pittig roomsausje, in bladerdeeg met broccoli uit de oven. Ziet er vet uit!",
+  tags:["kip","kipfilet","ui","knoflook","paprika","courgette","ei"],
+  ing:["500|g|kipfilet","2|tl|kipkruiden","2|el|olie","1||ui(en)","2||teentje(s) knoflook","250|g|champignons","1||paprika('s)","1||courgette(s)","1||broccoli","125|ml|crème fraîche","1|el|azijn","2|el|chilisaus","8||plakje(s) bladerdeeg","1||ei(eren)","1|tl|boter (invetten)"],
+  gear:["wok","pan voor de broccoli","ovenschaal of bakvorm","kwastje","oven"],
+  steps:[
+    ["Haal het bladerdeeg uit de vriezer en laat het ontdooien.",""],
+    ["Snijd de kip in blokjes en bestrooi met de kipkruiden.",""],
+    ["Snijd ui, knoflook, champignons, paprika en courgette in stukjes.",""],
+    ["Verhit de olie in de wok op hoog vuur. Wok de kip ± 3 min.",""],
+    ["Doe de groente erbij en wok nog ± 4 min, tot de kip vanbinnen niet meer roze is.",""],
+    ["Meng azijn, crème fraîche en chilisaus tot een sausje. Giet het over de kip.",""],
+    ["Verwarm de oven voor op 200 °C.",""],
+    ["Snijd de broccoli in roosjes en kook ± 4 min. Giet af.",""],
+    ["Vet de bakvorm in en bekleed hem met bladerdeeg. Houd een paar plakjes over.",""],
+    ["Schep de kip met groente erin. Leg de broccoli erbovenop.",""],
+    ["Snijd het overgebleven bladerdeeg in banen en leg die eroverheen.",""],
+    ["Klop het ei los en bestrijk het bladerdeeg ermee met het kwastje.",""],
+    ["Bak ± 30 min, tot het bladerdeeg goudbruin is.",""]
+  ],
+  tip:"Groente naar keuze: prei of witlof kan ook.",
+  check:["Hoeveelheid geschat: het recept had geen hoeveelheden, alles is ingeschat voor 4 personen.","Oventemperatuur geschat (200 °C)."]
+},
+{
+  id:"kip-wendy-lieke", t:"Kip à la Wendy & Lieke", land:"wereld", van:"Wendy & Lieke", p:4, tijd:"1 u 10", prijs:2,
+  intro:"Aangepaste versie van Bardo's kip: een hartige taart met kip, champignons en broccoli onder een laagje kaas.",
+  tags:["kip","kipfilet","ui","knoflook","ei","kaas"],
+  ing:["1||pak iQuiche-taartdeeg (alleen het bloemzakje)","50|g|boter (deeg)","50|ml|water (deeg)","300|g|kipfilet","1||ui(en)","2||teentje(s) knoflook","250|g|champignons","1||kippenbouillonblokje(s)","||zout en peper","1||broccoli, met stronk","125|ml|crème fraîche","1|el|chilisaus","2||ei(eren)","1|el|azijn","100|g|geraspte kaas","1|el|olie (bakken)","1|tl|boter (invetten)","1|el|bloem (voor je handen)"],
+  gear:["mixer of deeghakker","folie","koekenpan","pan voor de broccoli","vergiet","springvorm","oven"],
+  steps:[
+    ["Deeg: hak het bloemzakje met de boter en het water in de mixer tot een bal. De saus van het pak gebruik je niet.",""],
+    ["Dek af met folie en laat 10 min staan.",""],
+    ["Verwarm de oven voor op 200 °C.",""],
+    ["Snijd de kipfilet in stukjes, de ui in snippers, de knoflook fijn en de champignons in plakjes.",""],
+    ["Verhit de olie in de koekenpan op middelhoog vuur. Bak de kip ± 3 min.",""],
+    ["Bak ui, knoflook en champignons mee. Verkruimel het bouillonblokje erover, met zout en peper. Bak tot de kip vanbinnen niet meer roze is (± 5 min).",""],
+    ["Snijd de broccoli met stronk klein. Blancheer kort (± 2 min) en giet af.",""],
+    ["Meng de broccoli door de kip. Laat alles uitlekken in een vergiet.",""],
+    ["Klop de crème fraîche met de chilisaus, de eieren en de azijn.",""],
+    ["Vet de springvorm in. Druk het deeg op de bodem en tegen de zijkanten. Plakt het? Wat bloem op je handen.",""],
+    ["Doe het kip-broccolimengsel in de vorm. Giet het crème-fraîchemengsel erover.",""],
+    ["Strooi de geraspte kaas erover.",""],
+    ["Bak ± 35 min in de oven, tot de vulling gestold is en de kaas goudbruin.",""]
+  ],
+  tip:"Geen iQuiche? Neem 1 rol kant-en-klaar hartig taartdeeg, of 150 g bloem met een snufje zout en dezelfde boter en water. Lekker met chilisaus ernaast.",
+  check:["Hoeveelheid geschat: broccoli (1 stuk) en aantal personen (4).","Olie om te bakken en boter om in te vetten toegevoegd.","Kaas (100 g = ± ¾ zakje), crème fraîche en vervanging voor het iQuiche-deeg: hoeveelheid geschat."]
+},
+{
+  id:"bladerdeeg-geitenkaas-inge", t:"Inge's bladerdeeg met geitenkaas en dadel", land:"bak", van:"Inge", p:8, eenheid:"stuks", tijd:"30 min", prijs:2,
+  intro:"Hapjes van bladerdeeg met zachte geitenkaas, dadel en knoflook. In 15 minuten uit de oven.",
+  tags:["kaas"],
+  ing:["8||vierkante plakje(s) bladerdeeg","8||dadel(s)","100|g|zachte geitenkaas (met honing is extra lekker)","2||teentje(s) knoflook","1||eigeel"],
+  gear:["bakplaat met bakpapier","kwastje","oven"],
+  steps:[
+    ["Laat het bladerdeeg iets ontdooien. Verwarm de oven voor op 180 °C.",""],
+    ["Ontpit de dadels en snijd ze in stukjes. Hak de knoflook fijn (niet persen).",""],
+    ["Meng dadel, geitenkaas en knoflook en draai er balletjes van.",""],
+    ["Leg op elk plakje een balletje en vouw het mooi dicht.",""],
+    ["Smeer met een kwastje een beetje eigeel erop.",""],
+    ["Bak ± 15 min in de oven tot ze goudbruin zijn.",""]
+  ],
+  check:["Hoeveelheid geschat: aantal plakjes, dadels, geitenkaas en knoflook."]
+},
+{
+  id:"banoffee-lieke", t:"Lieke's banoffeetaart", land:"bak", van:"Lieke", p:8, eenheid:"stukken", tijd:"1 u (+ 2 u koelkast)", prijs:2,
+  intro:"Krokante bodem, zachte karamel van gecondenseerde melk, banaan en chocolade.",
+  tags:["banaan"],
+  ing:["150|g|bloem","150|g|koude boter, in blokjes","100|g|bruine suiker","1||blikje gezoete gecondenseerde melk","2||banaan/bananen","50|g|chocolade, gehakt","1|tl|boter (invetten)"],
+  gear:["kom","deegroller","ronde taartvorm van ± 24 cm","koekenpan","oven"],
+  steps:[
+    ["Verwarm de oven voor op 180 °C.",""],
+    ["Kneed de bloem met 100 g boter en 50 g suiker tot een deeg.",""],
+    ["Rol het deeg uit en bekleed er een ingevette ronde taartvorm mee.",""],
+    ["Bak de bodem een half uur. Laat afkoelen.",""],
+    ["Smelt de rest van de boter (50 g) in een koekenpan.",""],
+    ["Voeg de rest van de suiker (50 g) en de gecondenseerde melk toe. Laat 15 min zachtjes koken en roer goed.",""],
+    ["Giet de karamel in de taart en zet hem 2 uur in de koelkast.",""],
+    ["Snijd de bananen in plakjes en leg ze erop. Strooi de chocolade erover.",""]
+  ],
+  check:["Boter om de vorm in te vetten toegevoegd.","Hoeveelheid geschat: aantal stukken (8) en vorm (± 24 cm).","Hoeveelheden die er niet bij stonden (olie, boter, water, kruiden): hoeveelheid geschat."]
+},
+{
+  id:"appelplaattaart-lena", t:"Lena's appelplaattaart", land:"bak", van:"Lena", p:12, eenheid:"stukken", tijd:"50 min", prijs:1,
+  intro:"Snelle appeltaart van de bakplaat met kaneelsuiker. Geen gedoe met een vorm.",
+  tags:["appel","kaneel"],
+  ing:["300|g|bloem","150|g|suiker","150|ml|melk","50|g|boter","2|tl|bakpoeder","1|zakje|vanillesuiker","4||appel(s)","1|el|kaneel","1|el|suiker (om te strooien)"],
+  gear:["grote kom","mixer of garde","pannetje","bakplaat van de oven (± 30×40 cm)","bakpapier","spatel","oven"],
+  steps:[
+    ["Verwarm de oven voor op 200 °C. Leg bakpapier op de bakplaat.",""],
+    ["Smelt de boter in een pannetje op laag vuur. Laat iets afkoelen.",""],
+    ["Meng bloem, suiker, bakpoeder en vanillesuiker in de kom.",""],
+    ["Giet de melk en de gesmolten boter erbij. Mix tot een glad, dik beslag.",""],
+    ["Smeer het beslag met een natte spatel uit over de bakplaat, ± 1 cm dik. Het hoeft de plaat niet helemaal te vullen.",""],
+    ["Schil de appels, haal het klokhuis eruit en snijd ze in schijfjes.",""],
+    ["Druk de appelschijfjes in het beslag.",""],
+    ["Meng kaneel en suiker en strooi het erover.",""],
+    ["Bak 30–35 min. Prik met een satéprikker: komt hij er droog uit? Dan is hij klaar.",""]
+  ],
+  check:["Hoeveelheid geschat: appels (4) en aantal stukken (12).","Bakpapier staat nu bij de benodigdheden.","Boter wordt gesmolten; het is een dik beslag (geen kneeddeeg)."]
+}
+];
+
+/* ============ SMOOTHIES & DRANKJES ============ */
+// Regel: altijd groen + fruit + iets vets of eiwitrijks (avocado, noten, zaden, kokos, yoghurt).
+window.SMOOTHIES = [
+  {id:"s-wendy", t:"Wendy's groene smoothie", video:"smoothie", seiz:["lente","zomer","herfst","winter"], tags:["spinazie","banaan","appel","peer","kokos","avocado","noten"],
+   ing:["2 handen verse spinazie (diepvriesspinazie eerst even verhitten en laten afkoelen)","1 kleine banaan","1 peer (of groene appel)","handje druiven (of ½ avocado voor minder suiker)","150 ml kokosmelk light","water naar behoefte"],
+   hoe:"Spinazie onderin, dan fruit, kokosmelk en water erbij. Blenden tot het glad is.",
+   waarom:"Een beetje vet zorgt dat de suiker rustiger binnenkomt. Kokosmelk bevat wel veel verzadigd vet: houd het bij een scheutje, of neem avocado of noten. Druiven en banaan zijn wel zoet: vervang de druiven door avocado of een handje noten als je op je bloedsuiker let."},
+  {id:"s-inge", t:"Smoothie van Inge", seiz:["lente","zomer","herfst","winter"], tags:["kokos","ananas","avocado","appel","spinazie","selderij","zaden"],
+   ing:["250 ml kokoswater (zonder suiker)","¼ ananas","1 avocado (of een handje noten)","1 appel","2 stengels bleekselderij","100 g spinazie","1 el hennepzaad"],
+   hoe:"Kokoswater, ananas, avocado en appel eerst blenden. Dan bleekselderij en spinazie. Hennepzaad erover.",
+   waarom:"Avocado en hennepzaad geven vet en eiwit: de suiker uit het fruit komt rustiger in je bloed. Spinazie en selderij geven vezels."},
+  {id:"s-lente", t:"Lente: postelein-peer", seiz:["lente"], tags:["spinazie","peer","citroen","noten","yoghurt"],
+   ing:["1 handje postelein of spinazie","1 peer","sap van ½ citroen","15 g walnoten","100 g Griekse yoghurt","water naar behoefte"],
+   hoe:"Peer, citroen, noten en yoghurt blenden. Groen erbij en nogmaals blenden.",
+   waarom:"Winterpostelein is een frisse bladgroente van het voorjaar. Walnoten geven plantaardige omega-3. Yoghurt en noten maken hem vullend."},
+  {id:"s-rabarber", t:"Lente: aardbei-rabarber", seiz:["lente","zomer"], tags:["aardbei","yoghurt","zaden","sla"],
+   ing:["150 g aardbeien","1 stengel rabarber, gestoofd zonder suiker","2 handen sla","1 el gemalen lijnzaad","100 g kwark of yoghurt"],
+   hoe:"Alles behalve de sla blenden, dan de sla erbij.",
+   waarom:"Lijnzaad geeft vezels die vocht opnemen en je darmen helpen. Kwark geeft eiwit."},
+  {id:"s-zomer-bes", t:"Zomer: bessen-boost", seiz:["zomer"], tags:["bessen","spinazie","avocado","citroen"],
+   ing:["1 kop gemengde bessen (bosbes, framboos, aardbei)","150 g spinazie","½ avocado","sap van ½ limoen","water of ijsblokjes"],
+   hoe:"Diepvriesbessen eerst 1 minuut kort koken en laten afkoelen (vooral verstandig bij minder weerstand). Dan bessen, avocado, limoen en water blenden. Spinazie erbij.",
+   waarom:"Frambozen en aardbeien horen bij het fruit met het minste suiker, en alle bessen geven veel vezels en antioxidanten. Buiten het seizoen is diepvries prima: kook diepvriesbessen wel even 1 minuut voor de zekerheid."},
+  {id:"s-komkommer", t:"Zomer: fresh up komkommer", seiz:["zomer"], tags:["komkommer","citroen","munt","avocado"],
+   ing:["10 cm komkommer","sap van 1 citroen","handje munt","¼ avocado","500 ml water","ijsblokjes"],
+   hoe:"Alles in één keer blenden.",
+   waarom:"Bijna geen suiker en heel veel vocht. Ideaal op een warme dag in de camper."},
+  {id:"s-herfst", t:"Herfst: appel-boerenkool-kaneel", seiz:["herfst","winter"], tags:["appel","boerenkool","noten","kaneel"],
+   ing:["1 zoetzure Hollandse appel","2 blaadjes boerenkool zonder steel","1 el amandelpasta of handje amandelen","½ tl kaneel","250 ml (amandel)melk"],
+   hoe:"Appel, amandel, kaneel en melk blenden. Boerenkool erbij en lang blenden.",
+   waarom:"Appel uit eigen land is nu op z'n best. Kaneel en amandel maken hem warm van smaak en vullend."},
+  {id:"s-braam", t:"Herfst: braam-peer", seiz:["herfst"], tags:["bessen","peer","spinazie","zaden"],
+   ing:["100 g bramen","1 peer","1 hand spinazie of snijbiet","1 el chiazaad","water"],
+   hoe:"Fruit en chia blenden, groen erbij. Laat 5 min staan, dan wordt hij dikker.",
+   waarom:"Bramen en peer zijn nu in seizoen. Chiazaad geeft veel vezels."},
+  {id:"s-winter", t:"Winter: groene citrus", seiz:["winter"], tags:["sinaasappel","andijvie","avocado","gember"],
+   ing:["1 hele gepelde sinaasappel (niet het sap!)","1 kiwi","150 g andijvie","½ avocado","1 cm gember","water"],
+   hoe:"Fruit, avocado en gember blenden. Andijvie erbij.",
+   waarom:"Hele sinaasappel in plaats van sap: dan houd je de vezels en stijgt je bloedsuiker minder snel. Gember is lekker verwarmend."},
+  {id:"s-kokos", t:"Winter: kokos-bessen uit de vriezer", seiz:["winter","herfst"], tags:["kokos","bessen","spinazie","noten"],
+   ing:["150 g diepvriesbessen","200 ml kokosmelk (light) of kokoswater","1 hand spinazie","1 el notenpasta","water"],
+   hoe:"Kook de diepvriesbessen voor de zekerheid 1 minuut kort en laat ze afkoelen. Dan alles blenden.",
+   waarom:"Ingevroren bessen houden hun antioxidanten. Kokos en noten zorgen dat het fruit rustig binnenkomt."}
+];
+
+window.DRANKJES = [
+  {t:"Wendy's zomercocktail (bijna virgin)", video:"cocktail", tekst:"Haar eigen variatie op de Italiaanse sgroppino: citroensorbet die even smelt in een pannetje, in een champagneglas met een scheut Smirnoff Ice (± 1 deel op 3) en verse munt. Citroenfris én romig als een toetje, ± 4% alcohol. Wendy vult de precieze hoeveelheden nog aan."},
+  {t:"Citroenwater om de dag te beginnen", tekst:"Groot glas lauw water (eerst gekookt, dan afgekoeld) met een halve citroen. Drink met een rietje en spoel je mond na met water. Poets je tanden pas na een half uur: zuur maakt het glazuur even zacht."},
+  {t:"Citruswater", tekst:"Sinaasappel, limoen en citroen in partjes in een kan. Even aandrukken met een lepel, ijs en water erbij."},
+  {t:"Framboos-limoenwater", tekst:"2 limoenen uitknijpen boven een kan, de limoenen erbij met frambozen, licht aandrukken, ijs en water."},
+  {t:"Ananas-muntwater", tekst:"Munt even pletten, stukjes ananas erbij, aandrukken, ijs en water."},
+  {t:"Marokkaanse muntthee", tekst:"1 el groene thee in de pot, scheut kokend water, minuutje laten staan en afgieten. Bosje verse munt erin, suiker naar smaak (Mama: 6 lepels!), vullen met kokend water."},
+  {t:"Yogithee koud", tekst:"Zet een zakje Yogi-thee met een liter kokend water, laat afkoelen en een uur trekken. Koud drinken."}
+];
+
+/* ============ GEZOND LEVEN — levels ============ */
+window.GEZOND = [
+  {lvl:1, t:"Bloedsuiker & de hormoonfactor", kort:"Waarom je na witte boterham weer trek krijgt",
+   uitleg:["De 'hormoonfactor' is een manier van eten die draait om het hormoon insuline. Snelle koolhydraten (wit brood, snoep, sap) laten je bloedsuiker snel stijgen. Je lichaam maakt dan veel insuline aan en daarna zakt je suiker weer snel. Bij veel mensen geeft dat daarna weer trek in zoet.","Het idee: eet onbewerkt, combineer koolhydraten altijd met eiwit, vet en vezels, en kies als vuistregel (geen officieel advies) voor producten met een lage glykemische index (GI)."],
+   wetenschap:"Dat vezels, eiwit en vet je bloedsuiker rustiger laten stijgen, klopt. Uitspraken als 'alleen suiker, geen vet, veroorzaakt aderverkalking' zijn te kort door de bocht: zout en verzadigd vet tellen ook mee. Gebruik het als handige vuistregel, niet als wet.",
+   keuken:["Smoothie? Altijd groen + avocado, noten of zaden erbij.","Hele sinaasappel in plaats van sap.","Rijst of brood? Zet er groente en eiwit naast.","Zin in zoet? Eerst een handje noten."],
+   recepten:["harira-vega","s-inge","ezja"]},
+  {lvl:2, t:"Bloeddruk", kort:"Minder zout, meer groente, kalium en beweging",
+   uitleg:["De best onderzochte manier van eten bij hoge bloeddruk heet DASH: veel groente, fruit, volkoren, peulvruchten, noten, vis en weinig zout, suiker en rood vlees.","In Nederland is het advies maximaal 6 gram zout per dag. Let op: Maggi, bouillonblokjes, sojasaus en kant-en-klare kruidenmixen zitten vol zout."],
+   wetenschap:"Onderzoek laat zien dat DASH de bloeddruk verlaagt, met en zonder hoge bloeddruk, en nog meer samen met minder zout, beweging en gezond gewicht. Bespreek bloeddrukmedicatie altijd met je huisarts.",
+   keuken:["Halveer de Maggi en de bouillonblokjes (een blokje bevat al gauw 4–5 gram zout), proef eerst. Dat geldt ook voor de soepen hieronder.","Smaak uit kruiden: koriander, peterselie, komijn, gember, knoflook, citroen.","Kalium uit spinazie, banaan, peulvruchten en aardappel in de schil.","Elke week peulvruchten: linzen, kikkererwten, bonen.","Let op: slik je bloeddrukmedicijnen (zoals ACE-remmers of kaliumsparende plaspillen) of heb je nierproblemen? Overleg dan eerst met je huisarts of apotheker voordat je veel extra kalium eet."],
+   recepten:["linzensoep-lois","harira","chakchoeka"]},
+  {lvl:3, t:"Overgang & sterke botten", kort:"Calcium, vitamine D en eiwit",
+   uitleg:["Na de overgang neemt de botmassa sneller af omdat oestrogeen daalt. Calcium is de bouwsteen, vitamine D zorgt dat je lichaam het opneemt, en eiwit houdt je spieren sterk.","Advies in Nederland: vrouwen van 50 tot 70 jaar slikken elke dag 10 microgram vitamine D. Vanaf 70 jaar is dat 20 microgram voor iedereen."],
+   wetenschap:"Vitamine D samen met calcium remt het botverlies bij vrouwen na de overgang. Veel 'overgangssupplementen' hebben geen bewezen effect: wees er kritisch op.",
+   keuken:["Calcium: yoghurt, kwark, kaas, feta, of sojadrink met calcium.","Vette vis 1× per week voor vitamine D en omega-3.","Eiwit bij elke maaltijd: ei, peulvruchten, vis, kip, noten.","Elke dag even naar buiten. Je supplement slik je het hele jaar door, elke dag. Van oktober tot maart maakt je huid bijna geen vitamine D aan."],
+   recepten:["mhemmer","s-lente"]},
+  {lvl:4, t:"Gewrichten: artrose", kort:"Mediterraan eten en gezond gewicht",
+   uitleg:["Bij artrose helpt afvallen (bij overgewicht) het meest: elke kilo minder is minder druk op knieën en heupen. Combineer het met bewegen.","Het mediterrane patroon (olijfolie, groente, peulvruchten, vis, noten, kruiden) wordt het vaakst in verband gebracht met minder pijn en stijfheid."],
+   wetenschap:"De meeste, vaak kleine onderzoeken wijzen in de richting van het mediterrane eetpatroon bij artrose; hard bewijs is er nog weinig. Losse supplementen geven wisselende resultaten. Het westerse patroon (veel bewerkt, suiker, vet vlees) hangt samen met meer klachten.",
+   keuken:["Bak in olijfolie in plaats van boter.","Vette vis (makreel, sardines) voor omega-3.","Kurkuma, gember en knoflook: Mama's keuken zit er vol mee.","Minder bewerkt vlees en suiker."],
+   recepten:["salade-ma","chorba","courgettesoep"]},
+  {lvl:5, t:"Vezels: je darmen blij", kort:"30–40 gram per dag",
+   uitleg:["Vezels zijn het deel van plantaardig eten dat je niet verteert. Ze voeden je darmbacteriën, geven een vol gevoel en laten je bloedsuiker rustiger stijgen.","Je vindt ze in groente, fruit met schil, peulvruchten, volkoren, noten en zaden (lijnzaad, chia, hennep)."],
+   wetenschap:"Het Nederlandse advies is 30 tot 40 gram vezels per dag; de meeste mensen eten minder. Bouw langzaam op en drink genoeg water.",
+   keuken:["Linzen of kikkererwten in je soep.","Aardappel in de schil.","1 el lijnzaad of chia in je smoothie.","Fruit blenden in plaats van persen: dan blijven de vezels erin."],
+   recepten:["harira","linzensoep-laila","s-braam"]},
+  {lvl:6, t:"Vitamines & mineralen", kort:"Wat is het verschil en wat heb je nodig?",
+   uitleg:["Vitamines worden gemaakt door levende wezens (planten, dieren en bacteriën), bijvoorbeeld vitamine C en de B-vitamines. Vitamine D maakt je huid ook zelf in de zon. Mineralen komen uit de aarde en het water: calcium, ijzer, magnesium, kalium, zink.","Allebei heb je maar in kleine beetjes nodig, maar ze zijn onmisbaar voor je botten, energie, zenuwen en weerstand."],
+   wetenschap:"Wie gevarieerd eet, krijgt meestal genoeg binnen. Te veel slikken kan ook schadelijk zijn. Uitzondering: extra vitamine D voor vrouwen vanaf 50 en voor iedereen vanaf 70 (en voor wie weinig buiten komt of een donkere huid heeft).",
+   keuken:["Eet de regenboog: elke dag andere kleuren groente en fruit.","Ijzer uit peulvruchten en groene bladgroente, met wat citroen erbij voor de opname.","Kalium en magnesium uit noten, bonen, spinazie en banaan."],
+   recepten:["s-winter","minestrone","s-zomer-bes"]}
+];
+
+window.BRONNEN = [
+  ["Gezondheidsraad: Richtlijnen goede voeding 2025","https://zoek.officielebekendmakingen.nl/blg-1226497.pdf"],
+  ["RIVM: maximaal 6 gram zout per dag","https://www.rivm.nl/bibliotheek/rapporten/350050004.pdf"],
+  ["Gezondheidsraad: voedingsvezel","https://www.gezondheidsraad.nl/binaries/gezondheidsraad/documenten/adviezen/2015/11/04/voedingsvezel-achtergronddocument-bij-richtlijnen-goede-voeding-2015/A1530_Achtergronddocument_RGV2015-Voedingsvezel.pdf"],
+  ["DASH en bloeddruk: meta-analyse (Adv Nutr 2020)","https://pubmed.ncbi.nlm.nih.gov/32330233/"],
+  ["NIH: gezondheidsvoordelen van DASH","https://www.nhlbi.nih.gov/health/dash/health-benefits"],
+  ["Voedingscentrum: Vitaal ouder worden (vitamine D)","https://webshop.voedingscentrum.nl/wp-content/uploads/2026/06/Vitaal-ouder-worden.pdf"],
+  ["Mediterraan eten en artrose (umbrella review, Nutrients 2023)","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10347206/"],
+  ["Voeding en artrose (Rheumatology 2018)","https://pmc.ncbi.nlm.nih.gov/articles/PMC5905611"],
+  ["Smoothies en bloedsuiker (Nutrients 2020)","https://pmc.ncbi.nlm.nih.gov/articles/PMC7146348"],
+  ["Consumentenbond: supermarktsmoothies zijn vooral sap","https://www.consumentenbond.nl/acties-claims/nieuws/2026/nep-smoothies"],
+  ["Voedingscentrum: vitamines en mineralen","https://voedingscentrum.nl/Assets/Uploads/voedingscentrum/Documents/Factsheet vitamines en mineralen2024.pdf"],
+  ["This is Eindhoven: internationale supermarkten","https://www.thisiseindhoven.com/en/city-life/feeling-at-home/international-supermarkets"]
+];
+
+// Ingrediënten voor de koelkast-kiezer: [tag, label]
+window.KOELKAST = [
+  ["kip","Kip"],["kipfilet","Kipfilet"],["lam","Lam"],["rund","Rundvlees"],["spek","Spek"],["tonijn","Tonijn"],["garnalen","Garnalen"],["ei","Eieren"],
+  ["aardappel","Aardappels"],["rijst","Rijst"],["pasta","Pasta"],["couscous","Couscous"],["rotivel","Rotivellen"],["tortilla","Tortilla's"],
+  ["linzen","Linzen"],["kikkererwten","Kikkererwten"],["bonen","Bonen (blik)"],
+  ["ui","Ui"],["knoflook","Knoflook"],["tomaat","Tomaten"],["tomatenpuree","Tomatenpuree"],["paprika","Paprika"],["courgette","Courgette"],["wortel","Wortel"],["sperziebonen","Sperziebonen"],["spinazie","Spinazie"],["boerenkool","Boerenkool"],["andijvie","Andijvie"],["sla","Sla"],["zuurkool","Zuurkool"],["komkommer","Komkommer"],["selderij","Bleekselderij"],
+  ["avocado","Avocado"],["appel","Appel"],["peer","Peer"],["banaan","Banaan"],["bessen","Bessen"],["aardbei","Aardbeien"],["ananas","Ananas"],["sinaasappel","Sinaasappel"],["citroen","Citroen / limoen"],
+  ["kokos","Kokos (melk/water)"],["noten","Noten"],["zaden","Zaden (lijn/chia/hennep)"],["yoghurt","Yoghurt / kwark"],["kaas","Kaas"],["feta","Feta"],["peper","Pepers"],["koriander","Koriander / peterselie"],["gember","Gember"],["munt","Munt"],["kaneel","Kaneel"]
+];
+
+window.WINKELS.ma=window.WINKELS.tn;
+
+// Hoeken op thema
+window.HOEKEN = [
+  {id:"friends", naam:"Wendy & Friends", sub:"Recepten met een naam erachter", kleur:"#2E7D6B", intro:"Elk recept hier kreeg Wendy van een vriend, collega of familielid. Ze heeft ze allemaal vaak gemaakt en met liefde opgegeten."},
+  {id:"camper", naam:"Wendy's camperkeuken", sub:"Twee pitten, weinig afwas", kleur:"#8a4b2a", intro:"Makkelijke, snelle en gezonde maaltijden die Wendy in haar camper maakt: op twee gaspitjes, zonder oven en met weinig afwas. Dezelfde recepten vind je ook in hun eigen land-hoek."},
+  {id:"tiktok", naam:"TikTok-recepten", sub:"Uit korte kookvideo's", kleur:"#1f1f2e", intro:"Recepten die Wendy zag in korte kookvideo's en zelf wil maken. In eigen woorden opgeschreven, met grammen en ingrediënten uit de Nederlandse supermarkt. Bij elk recept staat wie het bedacht heeft."},
+  {id:"otto", naam:"Ottolenghi", sub:"Midden-Oosterse smaken", kleur:"#2c3e50", intro:"Recepten van Yotam Ottolenghi, in Wendy's eigen woorden opgeschreven. Bij elk recept staat de link naar zijn eigen site."},
+  {id:"chefs", naam:"Gordon & Jamie", sub:"Recepten van bekende chefs", kleur:"#5a3e2b", intro:"Favorieten van Gordon Ramsay en Jamie Oliver, in Wendy's eigen woorden opgeschreven, met de chef erbij genoemd."},
+  {id:"vega", naam:"Vega", sub:"Zonder vlees of vis", kleur:"#1e7a46", intro:"Vegetarische recepten. Tip: gebruik groentebouillon in plaats van kippen- of runderbouillon."},
+  {id:"vegan", naam:"Vegan", sub:"Helemaal plantaardig", kleur:"#0f7564", intro:"Zonder vlees, vis, ei of zuivel. Check je bouillonblokje: kies een plantaardige."},
+  {id:"hf", naam:"Hormoonfactor", sub:"Rustige bloedsuiker", kleur:"#8e44ad", intro:"Onbewerkt, veel groente, peulvruchten en eiwit, weinig snelle koolhydraten. Lees bij Gezond leven (level 1) wat de hormoonfactor is."}
+];
+window.VEG=["guacamole","tortillas-sander","harira-vega","chakchoeka","mhemmer","harissa","salade-ma","msemmen","ezja","telor","linzensoep-lois","courgettesoep","pastasalade-kaatje","portobello","aardappeltjes","tortilla-quiche","kousenband","quinoa-ontbijt","broccolisoep-inge","thaisoep-siem","couscoussalade-daantje","nasi-laura","aardappels-sander","bladerdeeg-geitenkaas-inge","banoffee-lieke","appelplaattaart-lena"];
+window.VEGAN=["guacamole","harira-vega","chakchoeka","harissa","linzensoep-lois","aardappeltjes","quinoa-ontbijt"];
+window.HF=["harira-vega","linzensoep-lois","salade-ma","ezja","chorba","courgettesoep","guacamole","gele-batata","tortilla-quiche","quinoa-ontbijt","wortelsoep","linzensoep-laila","mhemmer"];
