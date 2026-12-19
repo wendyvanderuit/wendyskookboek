@@ -132,6 +132,10 @@ function home(){
    <div class="cta"><a class="btn" href="#koelkast">${T('btn_kk')}</a><a class="btn alt" href="#recepten">${T('btn_all')}</a></div></div>
    <a href="#r-roti" style="display:block;position:relative;text-decoration:none;color:#fff"><video src="v/camper4.mp4" poster="v/camper4.jpg" autoplay muted loop playsinline aria-label="Roti in de pan">${subs('camper4',false)}</video><span style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.62);padding:8px 14px;border-radius:99px;font-weight:800">${esc(byId('roti').t)} · ${T('kook_dit')}</span></a>
   </div></header>
+  <section class="band" style="background:var(--soft)"><div class="w" style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center">
+   <div><span class="pill" style="background:var(--chili);color:#fff">✨ ${T('nieuw')}</span><h2 style="margin:10px 0 6px">${T('nieuw_t')}</h2><p class="lead">${T('nieuw_p')}</p><p class="note">${T('nieuw_volgt')}</p><a class="btn" href="#r-harira">${T('nieuw_btn')}</a></div>
+   <video src="v/harira-wendy.mp4" poster="v/harira-wendy.jpg" controls playsinline preload="metadata" style="width:100%;max-height:70vh;object-fit:contain;border-radius:16px;background:#000">${subs('harira-wendy')}</video>
+  </div></section>
   <section class="band" style="background:var(--bg)"><div class="w">
    <h2>${T('hoeken_t')}</h2><p class="lead">${T('hoeken_p')}</p>
    ${hoekTegels()}
