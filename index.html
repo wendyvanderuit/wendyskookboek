@@ -119,7 +119,7 @@ function card(r){
   const t=thumb(r),l=land(r.land);
   return `<a class="card" href="#r-${r.id}">${t?`<img src="${t}" alt="" loading="lazy">`:`<div class="ph" style="background:${l.kleur}">${esc(r.t[0])}</div>`}
   <div class="b"><div class="meta"><span>${esc(l.naam)}</span>${r.video?`<span class="pill v">▶ ${T('video')}</span>`:''}</div><h3>${esc(r.t)}</h3>
-  <div class="meta"><span>${r.p} ${esc(r.eenheid||T('pers'))}</span><span>· <bdi>${esc(r.tijd)}</bdi></span><span>· ${euro(r.prijs)}</span>${r.van?`<span>· ${T('van')} ${esc(r.van)}</span>`:''}</div></div></a>`;
+  <div class="meta"><span>${r.p} ${esc(r.eenheid||T('pers'))}</span><span>· <bdi>${esc(r.tijd)}</bdi></span>${r.van?`<span>· ${T('van')} ${esc(r.van)}</span>`:''}</div></div></a>`;
 }
 
 /* ---------- HOME ---------- */
@@ -190,7 +190,7 @@ function recept(id){
   <header class="hero" style="background:${l.kleur};color:${l.tekst||"#fff"}"><div class="w">
    <div><p style="margin:0;font-weight:800"><a href="#land-${r.land}" style="color:#fff">← ${esc(l.naam)}</a></p>
    <h1>${esc(r.t)}</h1><p>${esc(r.intro)}</p>
-   <div class="meta" style="color:inherit;font-size:15px"><span class="pill">⏱ <bdi>${esc(r.tijd)}</bdi></span><span class="pill">${euro(r.prijs)} <span style="font-weight:600">${T('indicatie')}</span></span>${r.van?`<span class="pill">${T('van')} ${esc(r.van)}</span>`:''}${r.bron?(r.link?`<a class="pill" href="${esc(r.link)}" target="_blank" rel="noopener">💡 ${esc(r.bron)} ↗</a>`:`<span class="pill">💡 ${esc(r.bron)}</span>`):''}</div>
+   <div class="meta" style="color:inherit;font-size:15px"><span class="pill">⏱ <bdi>${esc(r.tijd)}</bdi></span>${r.van?`<span class="pill">${T('van')} ${esc(r.van)}</span>`:''}${r.bron?(r.link?`<a class="pill" href="${esc(r.link)}" target="_blank" rel="noopener">💡 ${esc(r.bron)} ↗</a>`:`<span class="pill">💡 ${esc(r.bron)}</span>`):''}</div>
    <div class="cta"><button class="btn" id="kook" style="background:#fff;color:#2a1a0c;font-size:19px;min-height:54px">${T('start_kook')}</button></div>
    ${r.video?`<p style="font-weight:800">${T('geluid')}</p>`:''}</div>
    ${thumb(r)?`<img src="${thumb(r)}" alt="" style="width:100%;border-radius:16px;max-height:52vh;object-fit:cover">`:''}
