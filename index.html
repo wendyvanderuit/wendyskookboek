@@ -250,8 +250,8 @@ function koelkast(){
   app.innerHTML=`<section class="band" style="background:var(--sun);color:#2a1a0c"><div class="w">
    <h2>${T('kk_t')}</h2><p style="margin:0 0 14px;max-width:44em">${T('kk_p')}</p>
    <input id="zk" type="search" aria-label="${T('kk_typ')}" placeholder="${T('kk_typ')}" style="width:100%;max-width:420px;min-height:46px;border-radius:99px;border:0;padding:0 18px;margin-bottom:12px">
-   <div class="chips" id="kchips"></div>
-   <p style="margin-top:12px"><button class="btn sm" id="wis">${T('kk_wis')}</button></p></div></section>
+   <p style="margin:0 0 12px"><button class="btn sm" id="wis">✕ ${T('kk_wis')}</button></p>
+   <div class="chips" id="kchips"></div></div></section>
   <section class="band"><div class="w"><h2>${T('kk_3g')}</h2><div class="grid" id="kres"></div>
    <h2 style="margin-top:30px">${T('kk_3s')}</h2><div class="grid" id="kres2"></div></div></section>`;
   kkIndex();
