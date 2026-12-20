@@ -108,7 +108,7 @@ const KAART=new Set(['ezja','rode-batata','gele-batata','roti','couscous-mama','
 let ILLU=new Set();fetch('i/list.json').then(r=>r.ok?r.json():[]).then(j=>{ILLU=new Set(j);if(j.length&&ORIG)route()}).catch(()=>{});
 const PROD={masala:['p/prod-masala.jpg','Faja Lobi Roti Kip Masala'],trafasie:['p/prod-trafasie.jpg','Faja Lobi Nasi Trafasie Speciaal'],balsamico:['p/prod-balsamico.jpg','Balsamicocrème met sinaasappel']};
 const PRODR={'roti':['masala'],'roti-kipfilet':['masala','trafasie'],'roti-kip':['masala'],'zuurkoolstamp':['balsamico']};
-const WVID={};
+const WVID={'harira':'harira-wendy'};
 const VARKEN=new Set();
 const VVNL={"bolognese-ricardo": "Zonder varkensvlees? Neem 1000 g rundergehakt, of half rund en half kalf. Zonder alcohol? Gebruik 300 ml water in plaats van de rode wijn: de saus blijft net zo lekker.", "lasagna-ricardo": "Zonder varkensvlees? Neem 1000 g rundergehakt, of half rund en half kalf, en plakjes kalkoen- of kipfilet in plaats van ham. Zonder alcohol? Gebruik 300 ml water in plaats van de rode wijn.", "carbonara-romeins": "Zonder varkensvlees? Neem halal runderbacon of gerookte kalkoenfilet in plaats van guanciale. Die is magerder: bak hem in 2 el olijfolie.", "jo-caesarsalade": "Zonder varkensvlees? Neem kalkoen- of runderbacon (halal) in plaats van gewone bacon.", "zuurkoolstamp": "Zonder varkensvlees? Neem runderlappen of een rookworst van rund of kip (halal) in plaats van speklappen. In de filmpjes zie je speklappen; de rest van het recept blijft hetzelfde.", "pompoensoep-bas": "Zonder varkensvlees? Neem een rookworst van rund of kip (halal), of laat hem weg.", "o-varkenshaas-knoflook-sinaasappelsalsa": "Zonder varkensvlees? Neem kalfshaas of lamsfilet. Bak en laat rusten op dezelfde manier; die mogen vanbinnen mooi rosé blijven."};
 const RIJSTBIJ=['roti','roti-kipfilet','roti-kip'];
@@ -381,7 +381,7 @@ async function laadExtra(){
 /* ---------- TALEN ---------- */
 let LANG=store.get('taal','nl'),PACK=null,UI={},UI_NL={};
 /* ---------- ONDERTITELS (v/<naam>.<taal>.vtt) ---------- */
-const SUBS=new Set(["aard1", "aard2", "camper1", "camper2", "camper3", "camper4", "camper5", "cocktail", "faj1", "faj2", "faj3", "faj4", "gamba", "rotikip", "kipgaar", "kipragout", "porto", "rijst", "sambal", "smoothie", "tonijn", "zk1", "zk2", "zk3", "zk4"]);
+const SUBS=new Set(["harira-wendy","aard1", "aard2", "camper1", "camper2", "camper3", "camper4", "camper5", "cocktail", "faj1", "faj2", "faj3", "faj4", "gamba", "rotikip", "kipgaar", "kipragout", "porto", "rijst", "sambal", "smoothie", "tonijn", "zk1", "zk2", "zk3", "zk4"]);
 const SUBLANG={nl:'Nederlands',en:'English',it:'Italiano',es:'Español',de:'Deutsch',fr:'Français',ar:'العربية'};
 function subs(n,def=true){if(!SUBS.has(n))return'';const cur=SUBLANG[LANG]?LANG:'nl';return Object.keys(SUBLANG).map(l=>`<track kind="subtitles" src="v/${n}.${l}.vtt" srclang="${l}" label="${SUBLANG[l]}"${def&&l===cur?' default':''}>`).join('')}
 const VOICE={nl:'nl-NL',en:'en-GB',ar:'ar-SA',es:'es-ES',de:'de-DE',fr:'fr-FR',it:'it-IT'};
