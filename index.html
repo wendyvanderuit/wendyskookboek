@@ -132,6 +132,7 @@ function home(){
   app.innerHTML=`
   <header class="hero"><div class="w">
    <div><h1>${T('hero_t')}</h1>
+   <a href="#koelkast" style="display:block;margin:0 0 18px;background:#fff;color:#2a1a0c;border-radius:22px;padding:18px 22px;text-decoration:none;box-shadow:0 8px 20px #0002;border:3px solid var(--sun)"><b style="font-size:21px">🥕🧅🍗 ${T('promo_t')}</b><br><span>${T('promo_p')}</span></a>
    ${T('hero_p').split('\n\n').map(x=>`<p>${x}</p>`).join('')}
    <p style="font-weight:700">🥩🐟 ${T('halal')}</p>${LANG==='ar'?`<p style="font-weight:700">${T('geen_varken')}</p>`:''}
    <div class="cta"><a class="btn" href="#koelkast">${T('btn_kk')}</a><a class="btn alt" href="#recepten">${T('btn_all')}</a></div></div>
@@ -238,6 +239,7 @@ function recept(id){
 
 /* ---------- KOELKAST ---------- */
 let KKIDX=null,KKTXT={};
+const EMO={"kip": "🍗", "kipfilet": "🍗", "lam": "🐑", "rund": "🥩", "spek": "🥓", "tonijn": "🐟", "garnalen": "🦐", "ei": "🥚", "aardappel": "🥔", "rijst": "🍚", "pasta": "🍝", "couscous": "🥣", "rotivel": "🫓", "tortilla": "🌮", "linzen": "🫘", "kikkererwten": "🫘", "bonen": "🫘", "ui": "🧅", "knoflook": "🧄", "tomaat": "🍅", "tomatenpuree": "🥫", "paprika": "🫑", "courgette": "🥒", "wortel": "🥕", "sperziebonen": "🫛", "spinazie": "🥬", "boerenkool": "🥬", "andijvie": "🥬", "sla": "🥗", "zuurkool": "🥬", "komkommer": "🥒", "selderij": "🌿", "avocado": "🥑", "appel": "🍎", "peer": "🍐", "banaan": "🍌", "bessen": "🫐", "aardbei": "🍓", "ananas": "🍍", "sinaasappel": "🍊", "citroen": "🍋", "kokos": "🥥", "noten": "🥜", "zaden": "🌻", "yoghurt": "🥛", "kaas": "🧀", "feta": "🧀", "peper": "🌶️", "koriander": "🌿", "gember": "🫚", "munt": "🌱", "kaneel": "🪵", "champignons": "🍄", "broccoli": "🥦", "aubergine": "🍆", "pompoen": "🎃", "prei": "🧅", "asperges": "🌱", "mais": "🌽", "erwten": "🫛", "kool": "🥬", "room": "🥛", "boter": "🧈", "melk": "🥛", "vis": "🐟", "gehakt": "🥩", "bloem": "🌾", "suiker": "🍬", "honing": "🍯", "dadels": "🌴", "rozijnen": "🍇", "olijven": "🫒", "kappertjes": "🫒", "basilicum": "🌿", "dille": "🌿", "tijm": "🌿", "rozemarijn": "🌿", "soja": "🫙", "pindakaas": "🥜", "tahin": "🫙", "harissa": "🌶️", "bulgur": "🌾", "noedels": "🍜", "brood": "🍞", "deeg": "🥐", "griesmeel": "🌾", "wijn": "🍷", "saffraan": "🌸", "komijn": "🫙", "kurkuma": "🫙", "mozzarella": "🧀", "parmezaan": "🧀", "geitenkaas": "🧀", "ricotta": "🧀", "ingemaakte-citroen": "🍋", "kokosmelk": "🥥"};
 function kkIndex(){if(KKIDX)return;KKIDX={};const src=(ORIG&&ORIG.R)||RECEPTEN;const P=window.KKPAT||{};const re={};Object.keys(P).forEach(k=>re[k]=new RegExp('(^|[^a-zà-ÿ])('+P[k]+')','i'));
   src.forEach(r=>{const names=(r.ing||[]).map(i=>String(i).split('|')[2]||'').map(n=>n.toLowerCase());KKTXT[r.id]=names.join(' · ');const s=new Set();names.forEach(n=>Object.keys(re).forEach(k=>{if(re[k].test(n))s.add(k)}));(r.tags||[]).forEach(t=>{if(re[t])s.add(t)});KKIDX[r.id]=s})}
 const kkText=x=>(KKTXT[x.id]||'')+' · '+(x.ing||[]).map(i=>String(i).split('|')[2]||'').join(' · ').toLowerCase();
@@ -254,18 +256,22 @@ function koelkast(){
   const chips=()=>{const q=$('#zk').value.trim().toLowerCase();const own=[...sel].filter(t=>t.startsWith('q:'));
     const list=KOELKAST.filter(k=>!q||k[1].toLowerCase().includes(q)||k[0].includes(q));
     const extra=q&&!list.some(k=>k[1].toLowerCase()===q)&&!sel.has('q:'+q)?`<button class="chip" data-t="q:${esc(q)}" aria-pressed="false">🔎 ${T('kk_zoekop')} “${esc(q)}”</button>`:'';
-    $('#kchips').innerHTML=own.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="true">🔎 ${esc(t.slice(2))}</button>`).join('')+extra+list.map(k=>`<button class="chip" data-t="${k[0]}" aria-pressed="${sel.has(k[0])}">${esc(k[1])}</button>`).join('')};
+    $('#kchips').innerHTML=own.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="true">🔎 ${esc(t.slice(2))}</button>`).join('')+extra+list.map(k=>`<button class="chip" data-t="${k[0]}" aria-pressed="${sel.has(k[0])}">${EMO[k[0]]?EMO[k[0]]+' ':''}${esc(k[1])}</button>`).join('')};
   const has=t=>sel.has(t);
   const keysOf=x=>x.ing?[...(KKIDX[x.id]||new Set())]:x.tags;
-  const best=(list,all)=>list.map(x=>{const ks=keysOf(x);const qs=[...sel].filter(t=>t.startsWith('q:')&&x.ing&&kkText(x).includes(t.slice(2)));const hit=ks.filter(has).concat(qs);return {x,hit,mis:ks.filter(t=>!has(t)),s:hit.length*10-(ks.length-hit.length+qs.length)*0.5}}).filter(o=>all||o.hit.length).sort((a,b)=>b.s-a.s).slice(0,3);
+  const best=(list,all)=>list.map(x=>{const ks=keysOf(x);const qs=[...sel].filter(t=>t.startsWith('q:')&&x.ing&&kkText(x).includes(t.slice(2)));const hit=ks.filter(has).concat(qs);return {x,hit,mis:ks.filter(t=>!has(t)),s:hit.length*10-(ks.length-hit.length+qs.length)*0.5}}).filter(o=>all||o.hit.length).sort((a,b)=>b.s-a.s);
   const lab=t=>t.startsWith('q:')?t.slice(2):(KOELKAST.find(k=>k[0]===t)||[t,t])[1].toLowerCase();
+  let offG=0,offS=0;const pick=(arr,off)=>{if(arr.length<=3)return arr;const o=off%arr.length;const r=arr.slice(o,o+3);return r.length<3?r.concat(arr.slice(0,3-r.length)):r};
   const res=()=>{store.set('kk',[...sel]);
     if(!sel.size){$('#kres').innerHTML=`<p class="note">${T('kk_leeg')}</p>`;$('#kres2').innerHTML='';return}
-    const a=best(RECEPTEN);let b=best(SMOOTHIES);if(!b.length){const m=new Date().getMonth(),nu=m<2||m==11?'winter':m<5?'lente':m<8?'zomer':'herfst';b=best(SMOOTHIES.filter(x=>x.seiz.includes(nu)),1)}
+    const A=best(RECEPTEN);let B=best(SMOOTHIES);if(!B.length){const m=new Date().getMonth(),nu=m<2||m==11?'winter':m<5?'lente':m<8?'zomer':'herfst';B=best(SMOOTHIES.filter(x=>x.seiz.includes(nu)),1)}const a=pick(A,offG),b=pick(B,offS);
     $('#kres').innerHTML=a.length?a.map(o=>`<div>${card(o.x)}<p class="note" style="margin:6px 4px">${T('kk_heb')} ${o.hit.map(lab).join(', ')}${o.mis.length?`<br>${T('kk_nodig')} ${o.mis.map(lab).join(', ')}`:''}</p></div>`).join(''):`<p class="note">${T('kk_geen_g')}</p>`;
+    $('#kres').insertAdjacentHTML('afterend','');document.getElementById('wg')?.remove();if(A.length>3)$('#kres').insertAdjacentHTML('afterend',`<p id="wg" style="margin:14px 0 0"><button class="btn" id="wgb" style="font-size:19px;min-height:54px">🔄 ${T('kk_wissel')}</button></p>`);
     $('#kres2').innerHTML=b.length?b.map(o=>`<a class="box" href="#smoothies" style="text-decoration:none"><h3>${esc(o.x.t)}</h3><p class="note" style="margin:0">${o.hit.length?`${T('kk_heb')} ${o.hit.map(lab).join(', ')}<br>`:''}${o.mis.length?`${T('kk_nodig')} ${o.mis.map(lab).join(', ')}`:''}</p></a>`).join(''):`<p class="note">${T('kk_geen_s')}</p>`;
+    document.getElementById('ws')?.remove();if(B.length>3)$('#kres2').insertAdjacentHTML('afterend',`<p id="ws" style="margin:14px 0 0"><button class="btn sm" id="wsb">🔄 ${T('kk_wissel_s')}</button></p>`);
+    const g=$('#wgb');if(g)g.onclick=()=>{offG+=3;res();$('#kres').scrollIntoView({behavior:'smooth',block:'start'})};const w=$('#wsb');if(w)w.onclick=()=>{offS+=3;res()};
   };
-  $('#kchips').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);if(t.startsWith('q:'))$('#zk').value='';chips();res()};
+  $('#kchips').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);offG=0;offS=0;if(t.startsWith('q:'))$('#zk').value='';chips();res()};
   $('#zk').oninput=chips;$('#wis').onclick=()=>{sel.clear();chips();res()};chips();res();
 }
 
