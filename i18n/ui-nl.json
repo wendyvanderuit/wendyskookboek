@@ -71,8 +71,8 @@
  "gz_levels": "levels uitgespeeld",
  "vh_t": "Hoe dit kookboek ontstond",
  "vh_namen": "De namen achter de recepten",
- "ins_t": "Ottolenghi & andere koks",
- "ins_p": "Gerechten van koks en websites waar Wendy fan van is: in het kort wat het is, met een link naar het originele recept.",
+ "ins_t": "Inspiratie",
+ "ins_p": "Gerechten van koks en websites waar Wendy fan van is. Hier staat in het kort wat het is, met een link naar het originele recept. Zodra Wendy er zelf een maakt en filmt, wordt het een eigen recept in het kookboek.",
  "orig": "Origineel recept →",
  "hoofding": "Hoofdingrediënten:",
  "ft_1": "Met en voor vrienden & familie",
@@ -131,5 +131,14 @@
  "kk_wissel_s": "Andere 3 smoothies",
  "promo_t": "Wat heb ik in huis? Probeer het!",
  "promo_p": "Tik aan wat er in je koelkast ligt en krijg meteen 3 gerechten die je kunt maken. Niks voor jou? Tik op wisselen voor 3 nieuwe.",
- "gratis": "Wendy's Kookboek is helemaal gratis. Geen abonnement, geen nieuwsbrief, geen reclame en geen kosten. Je hoeft je nergens voor aan te melden. Gewoon gedeeld, uit liefde voor koken."
+ "gratis": "Wendy's Kookboek is helemaal gratis. Geen abonnement, geen nieuwsbrief, geen reclame en geen kosten. Je hoeft je nergens voor aan te melden. Gewoon gedeeld, uit liefde voor koken.",
+ "ins_otto": "Bekijk alle Ottolenghi-recepten →",
+ "ins_andere": "Andere koks & websites",
+ "glutenvrij": "glutenvrij",
+ "vh_p1": "Van jongs af aan keek Wendy in de keuken hoe de Tunesische gerechten van haar familie werden gemaakt. Hoeveelheden kreeg je niet: \"alles gaat op gevoel en op smaak.\"",
+ "vh_p2": "Haar familie aan moederskant komt uit Tunesië. Haar eerste erwtensoep maakte ze toen ze acht was, en vanaf haar twaalfde schreef ze gerechten op. Zo groeide het boek uit tot 160 pagina's, aangevuld met recepten van vrienden, collega's en familie.",
+ "vh_p3": "\"Gerechten waar een naam achter staat, van mezelf, mijn vrienden of familie, die heb ik uitvoerig geproefd en daar heb ik ontzettend van genoten.\" Nu kookt ze op twee pitten in haar camper, en filmt ze het, zodat jij kunt meekijken.",
+ "vh_p4": "\"Eten met je geliefden, familie, vrienden en je hebt een heel bijzonder feest. Daarom stond de deur altijd open voor iedereen die aan wilde schuiven.\"",
+ "vh_p5": "Vrienden, collega's en familie die hun lievelingsrecept gaven.",
+ "ft_tel": "We tellen bezoeken anoniem met GoatCounter, zonder cookies."
 }

@@ -1913,7 +1913,7 @@ window.DRANKJES = [
 
 /* ============ GEZOND LEVEN — levels ============ */
 window.GEZOND = [
-  {lvl:1, t:"Bloedsuiker & de hormoonfactor", kort:"Waarom je na witte boterham weer trek krijgt",
+  {lvl:1, t:"Bloedsuiker & de hormoonfactor", kort:"Waarom je na een witte boterham weer trek krijgt",
    uitleg:["De 'hormoonfactor' is een manier van eten die draait om het hormoon insuline. Snelle koolhydraten (wit brood, snoep, sap) laten je bloedsuiker snel stijgen. Je lichaam maakt dan veel insuline aan en daarna zakt je suiker weer snel. Bij veel mensen geeft dat daarna weer trek in zoet.","Het idee: eet onbewerkt, combineer koolhydraten altijd met eiwit, vet en vezels, en kies als vuistregel (geen officieel advies) voor producten met een lage glykemische index (GI)."],
    wetenschap:"Dat vezels, eiwit en vet je bloedsuiker rustiger laten stijgen, klopt. Uitspraken als 'alleen suiker, geen vet, veroorzaakt aderverkalking' zijn te kort door de bocht: zout en verzadigd vet tellen ook mee. Gebruik het als handige vuistregel, niet als wet.",
    keuken:["Smoothie? Altijd groen + avocado, noten of zaden erbij.","Hele sinaasappel in plaats van sap.","Rijst of brood? Zet er groente en eiwit naast.","Zin in zoet? Eerst een handje noten."],
