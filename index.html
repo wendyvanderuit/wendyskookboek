@@ -133,7 +133,7 @@ function home(){
   <header class="hero"><div class="w">
    <div><h1>${T('hero_t')}</h1>
    <a href="#koelkast" style="display:block;margin:0 0 18px;background:#fff;color:#2a1a0c;border-radius:22px;padding:18px 22px;text-decoration:none;box-shadow:0 8px 20px #0002;border:3px solid var(--sun)"><b style="font-size:21px">🥕🧅🍗 ${T('promo_t')}</b><br><span>${T('promo_p')}</span></a>
-   ${T('hero_p').split('\n\n').map(x=>`<p>${x}</p>`).join('')}
+   ${T('hero_p').split('\n\n').map(x=>`<p>${x}</p>`+(x.includes('❤️')?`<p style="font-style:italic;margin:26px 0 30px;opacity:.92">${T('gratis')}</p>`:'')).join('')}
    <p style="font-weight:700">🥩🐟 ${T('halal')}</p>${LANG==='ar'?`<p style="font-weight:700">${T('geen_varken')}</p>`:''}
    <div class="cta"><a class="btn" href="#koelkast">${T('btn_kk')}</a><a class="btn alt" href="#recepten">${T('btn_all')}</a></div></div>
    <a href="#r-roti" style="display:block;position:relative;text-decoration:none;color:#fff"><video src="v/camper4.mp4" poster="v/camper4.jpg" autoplay muted loop playsinline aria-label="Roti in de pan">${subs('camper4',false)}</video><span style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.62);padding:8px 14px;border-radius:99px;font-weight:800">${esc(byId('roti').t)} · ${T('kook_dit')}</span></a>
