@@ -109,7 +109,8 @@ let ILLU=new Set();fetch('i/list.json').then(r=>r.ok?r.json():[]).then(j=>{ILLU=
 const PROD={masala:['p/prod-masala.jpg','Faja Lobi Roti Kip Masala'],trafasie:['p/prod-trafasie.jpg','Faja Lobi Nasi Trafasie Speciaal'],balsamico:['p/prod-balsamico.jpg','Balsamicocrème met sinaasappel']};
 const PRODR={'roti':['masala'],'roti-kipfilet':['masala','trafasie'],'roti-kip':['masala'],'zuurkoolstamp':['balsamico']};
 const WVID={};
-const VARKEN=new Set(['carbonara-romeins','jo-caesarsalade','zuurkoolstamp','pompoensoep-bas','bolognese-ricardo','lasagna-ricardo','o-varkenshaas-knoflook-sinaasappelsalsa']);
+const VARKEN=new Set();
+const VVNL={"bolognese-ricardo": "Zonder varkensvlees? Neem 1000 g rundergehakt, of half rund en half kalf. Zonder alcohol? Gebruik 300 ml water in plaats van de rode wijn: de saus blijft net zo lekker.", "lasagna-ricardo": "Zonder varkensvlees? Neem 1000 g rundergehakt, of half rund en half kalf, en plakjes kalkoen- of kipfilet in plaats van ham. Zonder alcohol? Gebruik 300 ml water in plaats van de rode wijn.", "carbonara-romeins": "Zonder varkensvlees? Neem halal runderbacon of gerookte kalkoenfilet in plaats van guanciale. Die is magerder: bak hem in 2 el olijfolie.", "jo-caesarsalade": "Zonder varkensvlees? Neem kalkoen- of runderbacon (halal) in plaats van gewone bacon.", "zuurkoolstamp": "Zonder varkensvlees? Neem runderlappen of een rookworst van rund of kip (halal) in plaats van speklappen. In de filmpjes zie je speklappen; de rest van het recept blijft hetzelfde.", "pompoensoep-bas": "Zonder varkensvlees? Neem een rookworst van rund of kip (halal), of laat hem weg.", "o-varkenshaas-knoflook-sinaasappelsalsa": "Zonder varkensvlees? Neem kalfshaas of lamsfilet. Bak en laat rusten op dezelfde manier; die mogen vanbinnen mooi rosé blijven."};
 const RIJSTBIJ=['roti','roti-kipfilet','roti-kip'];
 const FOTO={'roti-kipfilet':['p/roti-kipfilet.jpg','p/roti-kipfilet-2.jpg'],'guacamole':['p/guacamole.jpg'],'tacotubs':['p/tacotubs.jpg','p/tacotubs-2.jpg','p/tacotubs-3.jpg'],'huevos-rancheros':['p/huevos-rancheros.jpg']};
 const thumb=r=>{if(FOTO[r.id])return FOTO[r.id][0];if(KAART.has(r.id))return `k/${r.id}-1.jpg`;if(ILLU.has(r.id))return `i/${r.id}.jpg`;const v=(r.steps||[]).map(s=>s[1]).filter(Boolean);const k=r.id==='roti'?'camper4':v[v.length-1];return k&&VIDS.has(k)?`v/${k}.jpg`:null};
@@ -180,6 +181,16 @@ function hoek(id){
   <section class="band"><div class="w"><div class="grid">${rs.map(card).join('')}</div></div></section>`;
 }
 
+
+/* ---------- VOORLEZEN (ondertitels via telefoonstem) ---------- */
+const VROUW=/samantha|karen|moira|tessa|serena|kate|ellen|claire|flo|anna|petra|helena|marie|amélie|amelie|audrey|aurélie|alice|federica|paola|elsa|mónica|monica|paulina|marisol|laila|mariam|hoda|zira|female|vrouw|femme/i;
+function stemVoor(){const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(LANG));return vs.find(v=>VROUW.test(v.name))||vs[0]||null}
+async function cues(n){try{const t=await fetch(`v/${n}.${SUBLANG[LANG]?LANG:'nl'}.vtt`).then(r=>r.ok?r.text():'');const ts=x=>{const p=x.trim().split(':').map(parseFloat);return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]};return t.split(/\n\n+/).map(b=>{const L=b.split('\n');const i=L.findIndex(l=>l.includes('-->'));if(i<0)return null;const [a,e]=L[i].split('-->');return {s:ts(a),e:ts(e.split(' ')[1]||e),t:L.slice(i+1).join(' ').replace(/<[^>]+>/g,'').replace(/\[[^\]]*\]/g,'').trim()}}).filter(c=>c&&c.t)}catch(e){return[]}}
+function voorlezers(){if(!('speechSynthesis' in window))return;document.querySelectorAll('#app video').forEach(v=>{const m=(v.getAttribute('src')||'').match(/v\/([a-z0-9]+)\.mp4/);if(!m||!SUBS.has(m[1])||v.dataset.vl)return;v.dataset.vl=1;const b=document.createElement('button');b.className='btn sm';b.style.margin='8px 0';b.textContent=T('voorlezen');v.insertAdjacentElement('afterend',b);let aan=false,lijst=[],klaar=new Set();
+ const tik=()=>{if(!aan)return;const t=v.currentTime;const c=lijst.find((c,i)=>t>=c.s&&t<c.e+.3&&!klaar.has(i));if(c){const i=lijst.indexOf(c);klaar.add(i);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c.t);u.lang=VOICE[LANG]||'nl-NL';const s=stemVoor();if(s)u.voice=s;u.rate=1.02;u.pitch=1.05;speechSynthesis.speak(u)}};
+ v.addEventListener('timeupdate',tik);v.addEventListener('seeked',()=>{klaar=new Set(lijst.map((c,i)=>c.e<v.currentTime?i:-1).filter(i=>i>=0))});
+ b.onclick=async()=>{aan=!aan;b.textContent=aan?T('stop_lezen'):T('voorlezen');if(aan){if(!lijst.length)lijst=await cues(m[1]);klaar=new Set();v.muted=true;v.currentTime=0;speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(''));v.play().catch(()=>{})}else{speechSynthesis.cancel();v.muted=false}}})}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 /* ---------- ÉÉN RECEPT ---------- */
 function fmt(q){if(q>=100)return String(Math.round(q/10)*10);if(q>=10)return String(Math.round(q/5)*5||Math.round(q));q=Math.round(q*4)/4;const w=Math.floor(q),f=q-w;const fr=[[.25,'¼'],[.33,'⅓'],[.5,'½'],[.67,'⅔'],[.75,'¾']].find(x=>Math.abs(x[0]-f)<.06);if(f<.06)return String(w||'');if(fr)return (w||'')+fr[1];return q.toFixed(1).replace('.',',')}
 function ingLine(s,k){const [q,u,n]=s.split('|');if(n===undefined)return esc(s);const num=parseFloat(String(q).replace(',','.'));const amt=isNaN(num)?'':fmt(num*k);const mv=isNaN(num)||u||num*k>1.01;const nm=n.replace(/([A-Za-zÀ-ÿ]+)\(([a-zà-ÿ]{1,5})\)/g,(m,b,e)=>mv?(e==='en'?b.replace(/([aeou])\1([^aeiou])$/,'$1$2'):b)+e:b);return `<b>${esc([amt,u].filter(Boolean).join(' '))}</b> ${esc(nm)}`}
@@ -195,6 +206,7 @@ function recept(id){
    ${r.video?`<p style="font-weight:800">${T('geluid')}</p>`:''}</div>
    ${thumb(r)?`<img src="${thumb(r)}" alt="" style="width:100%;border-radius:16px;max-height:52vh;object-fit:cover">`:''}
   </div></header>
+  ${(r.vv||(LANG==='nl'&&VVNL[r.id]))?`<section class="band" style="padding-bottom:0"><div class="w"><div class="box" style="border:3px solid var(--sun)"><h3>🔄 ${T('zonder_varken')}</h3><p style="margin:0">${esc(r.vv||VVNL[r.id])}</p></div></div></section>`:''}
   ${WVID[r.id]?`<section class="band" style="padding-bottom:0"><div class="w"><div class="box"><h3>👩‍🍳 ${T('wendy_vertelt')}</h3><video src="v/${WVID[r.id]}.mp4" poster="v/${WVID[r.id]}.jpg" controls playsinline preload="metadata" style="max-height:70vh;width:100%;object-fit:contain;border-radius:12px;background:#000">${subs(WVID[r.id])}</video></div></div></section>`:''}
   ${PRODR[r.id]?`<section class="band" style="padding-bottom:0"><div class="w"><h3>🛒 ${T('winkel_t')}</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${PRODR[r.id].map(k=>`<figure style="margin:0"><img src="${PROD[k][0]}" alt="${esc(PROD[k][1])}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px"><figcaption class="note">${esc(PROD[k][1])}</figcaption></figure>`).join('')}</div><p class="note">📸 ${T('fotos_wendy')}</p></div></section>`:''}
   ${(r.kijk||[]).length?`<section class="band" style="padding-bottom:0"><div class="w"><div class="box"><h3>🎬 ${T('kijk_t')}</h3><ul style="margin:0">${r.kijk.map(k=>`<li><a href="${esc(k[1])}" target="_blank" rel="noopener">${esc(k[0])} ↗</a></li>`).join('')}</ul></div></div></section>`:''}
@@ -218,7 +230,7 @@ function recept(id){
   </div></section>`;
   const draw=()=>{const k=n/r.p;$('#np').textContent=n+' '+(r.eenheid||(n===1?T('persoon'):T('personen')));$('#ing').innerHTML=r.ing.map(s=>`<li>${ingLine(s,k)}</li>`).join('')};
   $('#kook').onclick=()=>kookmodus(r,n);
-  $('#min').onclick=()=>{if(n>1){n--;draw()}};$('#plus').onclick=()=>{n++;draw()};draw();
+  $('#min').onclick=()=>{if(n>1){n--;draw()}};$('#plus').onclick=()=>{n++;draw()};draw();voorlezers();
   $('#copy').onclick=()=>{const t=r.t+' ('+$('#np').textContent+')\n'+[...$('#ing').children].map(li=>'- '+li.textContent).join('\n');navigator.clipboard.writeText(t).then(()=>$('#cmsg').textContent=T('gekopieerd')).catch(()=>$('#cmsg').textContent='Kopiëren lukt hier niet.')};
   const ld=document.createElement('script');ld.type='application/ld+json';ld.id='ld';ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Recipe",name:r.t,description:r.intro,author:{"@type":"Person",name:r.van||'Wendy'},recipeYield:r.p+' porties',recipeCuisine:l.naam,recipeIngredient:r.ing.map(s=>s.replace(/\|/g,' ').trim()),recipeInstructions:r.steps.map(s=>({"@type":"HowToStep",text:s[0]}))});document.getElementById('ld')?.remove();document.head.appendChild(ld);
   scrollTo(0,0);
@@ -381,7 +393,7 @@ const put=(o,k,v)=>{if(v!=null&&v!=='')o[k]=v};
 function overlay(P){
   RECEPTEN.forEach(r=>{if(P.tijd&&P.tijd[r.tijd])r.tijd=P.tijd[r.tijd];else if(P.tu&&r.tijd)r.tijd=String(r.tijd).replace(/\b(uur|u)\b/g,P.tu.h).replace(/\bmin\b/g,P.tu.min);if(P.van&&P.van[r.van])r.van=P.van[r.van];if(P.eenheid&&P.eenheid[r.eenheid])r.eenheid=P.eenheid[r.eenheid];if(P.kijk&&r.kijk)r.kijk=r.kijk.map(k=>[P.kijk[k[0]]||k[0],k[1]])});
   if(P.kk)KOELKAST.forEach(k=>{if(P.kk[k[0]])k[1]=P.kk[k[0]]});
-  RECEPTEN.forEach(r=>{const x=P.r&&P.r[r.id];if(!x)return;put(r,'t',x.t);put(r,'intro',x.intro);put(r,'tip',x.tip);
+  RECEPTEN.forEach(r=>{const x=P.r&&P.r[r.id];if(!x)return;put(r,'t',x.t);put(r,'intro',x.intro);put(r,'tip',x.tip);put(r,'vv',x.vv);
     if(Array.isArray(x.ing)&&x.ing.length===r.ing.length)r.ing=x.ing;if(Array.isArray(x.gear)&&x.gear.length===(r.gear||[]).length)r.gear=x.gear;
     if(Array.isArray(x.steps))x.steps.forEach((t,i)=>{if(r.steps[i]&&t)r.steps[i][0]=t});if(Array.isArray(x.check)&&r.check&&x.check.length===r.check.length)r.check=x.check});
   LANDEN.forEach(l=>{const x=P.landen&&P.landen[l.id];if(x){put(l,'naam',x.naam);put(l,'sub',x.sub);put(l,'intro',x.intro)}});
