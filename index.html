@@ -95,7 +95,7 @@ footer h3{font-size:22px;margin-bottom:6px}footer p,footer li{font-size:15px;mar
 <script src="otto-rec-2.js" onerror="0"></script>
 <script>(window.OTTOREC||[]).forEach(r=>{if(!RECEPTEN.some(x=>x.id===r.id))RECEPTEN.push(r)});</script>
 <script src="stappen.js" onerror="0"></script>
-<script>Object.entries(window.STAPPEN||{}).forEach(([id,e])=>{const r=RECEPTEN.find(x=>x.id===id);if(!r)return;r.steps=e.s.length===r.steps.length?r.steps.map((s,i)=>[e.s[i]!=null?e.s[i]:s[0],...s.slice(1)]):e.s.map(t=>[t,'']);if(e.ing)r.ing=e.ing;if(e.tip)r.tip=e.tip});</script>
+<script>Object.entries(window.STAPPEN||{}).forEach(([id,e])=>{const r=RECEPTEN.find(x=>x.id===id);if(!r)return;r.steps=e.s.length===r.steps.length?r.steps.map((s,i)=>[e.s[i]!=null?e.s[i]:s[0],...s.slice(1)]):e.s.map(t=>[t,'']);if(e.ing)r.ing=e.ing;if(e.tip)r.tip=e.tip;if(e.meta)Object.assign(r,e.meta)});</script>
 <script>
 {
 const $=s=>document.querySelector(s), app=$('#app');
@@ -180,7 +180,7 @@ function hoek(id){
 
 /* ---------- ÉÉN RECEPT ---------- */
 function fmt(q){if(q>=100)return String(Math.round(q/10)*10);if(q>=10)return String(Math.round(q/5)*5||Math.round(q));q=Math.round(q*4)/4;const w=Math.floor(q),f=q-w;const fr=[[.25,'¼'],[.33,'⅓'],[.5,'½'],[.67,'⅔'],[.75,'¾']].find(x=>Math.abs(x[0]-f)<.06);if(f<.06)return String(w||'');if(fr)return (w||'')+fr[1];return q.toFixed(1).replace('.',',')}
-function ingLine(s,k){const [q,u,n]=s.split('|');if(n===undefined)return esc(s);const num=parseFloat(String(q).replace(',','.'));const amt=isNaN(num)?'':fmt(num*k);const mv=isNaN(num)||u||num*k>1.01;const nm=n.replace(/([A-Za-zÀ-ÿ]+)\(([a-zà-ÿ]{1,5})\)/g,(m,b,e)=>mv?b+e:b);return `<b>${esc([amt,u].filter(Boolean).join(' '))}</b> ${esc(nm)}`}
+function ingLine(s,k){const [q,u,n]=s.split('|');if(n===undefined)return esc(s);const num=parseFloat(String(q).replace(',','.'));const amt=isNaN(num)?'':fmt(num*k);const mv=isNaN(num)||u||num*k>1.01;const nm=n.replace(/([A-Za-zÀ-ÿ]+)\(([a-zà-ÿ]{1,5})\)/g,(m,b,e)=>mv?(e==='en'?b.replace(/([aeou])\1([^aeiou])$/,'$1$2'):b)+e:b);return `<b>${esc([amt,u].filter(Boolean).join(' '))}</b> ${esc(nm)}`}
 function recept(id){
   const r=byId(id);if(r&&!r.gear)r.gear=[];if(!r){lijst();return}
   let n=r.p;const l=land(r.land),w=WINKELS[r.land];
