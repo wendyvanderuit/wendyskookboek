@@ -1323,7 +1323,7 @@ window.RECEPTEN = [
   check:["Baktijd per stuk (± 5 min): hoeveelheid geschat."]
 },
 {
-  id:"quinoa-ontbijt", t:"Quinoa-ontbijt (hormoonfactor-proof)", land:"bak", van:"vriendin", p:2, tijd:"20 min", prijs:2,
+  id:"quinoa-ontbijt", t:"Quinoa-ontbijt voor een rustige bloedsuiker", land:"bak", van:"vriendin", p:2, tijd:"20 min", prijs:2,
   intro:"Warm ontbijt van quinoa in amandelmelk met kaneel, noten en bessen. Vult lang en houdt je bloedsuiker rustig.",
   tags:["noten","bessen","kaneel"],
   ing:["150|g|quinoa (biologisch)","250|ml|amandelmelk","200|ml|water","1|tl|kaneel","30|g|amandelen of andere noten","100|g|bosbessen of gojibessen"],
@@ -1913,8 +1913,8 @@ window.DRANKJES = [
 
 /* ============ GEZOND LEVEN — levels ============ */
 window.GEZOND = [
-  {lvl:1, t:"Bloedsuiker & de hormoonfactor", kort:"Waarom je na een witte boterham weer trek krijgt",
-   uitleg:["De 'hormoonfactor' is een manier van eten die draait om het hormoon insuline. Snelle koolhydraten (wit brood, snoep, sap) laten je bloedsuiker snel stijgen. Je lichaam maakt dan veel insuline aan en daarna zakt je suiker weer snel. Bij veel mensen geeft dat daarna weer trek in zoet.","Het idee: eet onbewerkt, combineer koolhydraten altijd met eiwit, vet en vezels, en kies als vuistregel (geen officieel advies) voor producten met een lage glykemische index (GI)."],
+  {lvl:1, t:"Bloedsuiker in balans", kort:"Waarom je na een witte boterham weer trek krijgt",
+   uitleg:["Een rustige bloedsuiker draait om het hormoon insuline. Snelle koolhydraten (wit brood, snoep, sap) laten je bloedsuiker snel stijgen. Je lichaam maakt dan veel insuline aan en daarna zakt je suiker weer snel. Bij veel mensen geeft dat daarna weer trek in zoet.","Het idee: eet onbewerkt, combineer koolhydraten altijd met eiwit, vet en vezels, en kies als vuistregel (geen officieel advies) voor producten met een lage glykemische index (GI)."],
    wetenschap:"Dat vezels, eiwit en vet je bloedsuiker rustiger laten stijgen, klopt. Uitspraken als 'alleen suiker, geen vet, veroorzaakt aderverkalking' zijn te kort door de bocht: zout en verzadigd vet tellen ook mee. Gebruik het als handige vuistregel, niet als wet.",
    keuken:["Smoothie? Altijd groen + avocado, noten of zaden erbij.","Hele sinaasappel in plaats van sap.","Rijst of brood? Zet er groente en eiwit naast.","Zin in zoet? Eerst een handje noten."],
    recepten:["harira-vega","s-inge","ezja"]},
@@ -1924,7 +1924,7 @@ window.GEZOND = [
    keuken:["Halveer de Maggi en de bouillonblokjes (een blokje bevat al gauw 4–5 gram zout), proef eerst. Dat geldt ook voor de soepen hieronder.","Smaak uit kruiden: koriander, peterselie, komijn, gember, knoflook, citroen.","Kalium uit spinazie, banaan, peulvruchten en aardappel in de schil.","Elke week peulvruchten: linzen, kikkererwten, bonen.","Let op: slik je bloeddrukmedicijnen (zoals ACE-remmers of kaliumsparende plaspillen) of heb je nierproblemen? Overleg dan eerst met je huisarts of apotheker voordat je veel extra kalium eet."],
    recepten:["linzensoep-lois","harira","chakchoeka"]},
   {lvl:3, t:"Overgang & sterke botten", kort:"Calcium, vitamine D en eiwit",
-   uitleg:["Na de overgang neemt de botmassa sneller af omdat oestrogeen daalt. Calcium is de bouwsteen, vitamine D zorgt dat je lichaam het opneemt, en eiwit houdt je spieren sterk.","Advies in Nederland: vrouwen van 50 tot 70 jaar slikken elke dag 10 microgram vitamine D. Vanaf 70 jaar is dat 20 microgram voor iedereen."],
+   uitleg:["Na de overgang neemt de botmassa sneller af omdat oestrogeen daalt. Calcium is de bouwsteen, vitamine D zorgt dat je lichaam het opneemt, en eiwit houdt je spieren sterk.","Advies in Nederland: vrouwen van 50 tot 70 jaar slikken elke dag 10 microgram vitamine D. Vanaf 70 jaar is dat 20 microgram voor iedereen. Ook kinderen tot en met 3 jaar, zwangeren, en vrouwen en mannen met een getinte of donkere huid of die weinig buiten komen, krijgen 10 microgram per dag."],
    wetenschap:"Vitamine D samen met calcium remt het botverlies bij vrouwen na de overgang. Veel 'overgangssupplementen' hebben geen bewezen effect: wees er kritisch op.",
    keuken:["Calcium: yoghurt, kwark, kaas, feta, of sojadrink met calcium.","Vette vis 1× per week voor vitamine D en omega-3.","Eiwit bij elke maaltijd: ei, peulvruchten, vis, kip, noten.","Elke dag even naar buiten. Je supplement slik je het hele jaar door, elke dag. Van oktober tot maart maakt je huid bijna geen vitamine D aan."],
    recepten:["mhemmer","s-lente"]},
@@ -1940,7 +1940,7 @@ window.GEZOND = [
    recepten:["harira","linzensoep-laila","s-braam"]},
   {lvl:6, t:"Vitamines & mineralen", kort:"Wat is het verschil en wat heb je nodig?",
    uitleg:["Vitamines worden gemaakt door levende wezens (planten, dieren en bacteriën), bijvoorbeeld vitamine C en de B-vitamines. Vitamine D maakt je huid ook zelf in de zon. Mineralen komen uit de aarde en het water: calcium, ijzer, magnesium, kalium, zink.","Allebei heb je maar in kleine beetjes nodig, maar ze zijn onmisbaar voor je botten, energie, zenuwen en weerstand."],
-   wetenschap:"Wie gevarieerd eet, krijgt meestal genoeg binnen. Te veel slikken kan ook schadelijk zijn. Uitzondering: extra vitamine D voor vrouwen vanaf 50 en voor iedereen vanaf 70 (en voor wie weinig buiten komt of een donkere huid heeft).",
+   wetenschap:"Wie gevarieerd eet, krijgt meestal genoeg binnen. Te veel slikken kan ook schadelijk zijn. Uitzondering: extra vitamine D voor kinderen tot en met 3 jaar, zwangeren, vrouwen vanaf 50, iedereen vanaf 70, en mensen met een getinte of donkere huid of die weinig buiten komen.",
    keuken:["Eet de regenboog: elke dag andere kleuren groente en fruit.","Ijzer uit peulvruchten en groene bladgroente, met wat citroen erbij voor de opname.","Kalium en magnesium uit noten, bonen, spinazie en banaan."],
    recepten:["s-winter","minestrone","s-zomer-bes"]}
 ];
@@ -1981,7 +1981,7 @@ window.HOEKEN = [
   {id:"chefs", naam:"Gordon & Jamie", sub:"Recepten van bekende chefs", kleur:"#5a3e2b", intro:"Favorieten van Gordon Ramsay en Jamie Oliver, in Wendy's eigen woorden opgeschreven, met de chef erbij genoemd."},
   {id:"vega", naam:"Vega", sub:"Zonder vlees of vis", kleur:"#1e7a46", intro:"Vegetarische recepten. Tip: gebruik groentebouillon in plaats van kippen- of runderbouillon."},
   {id:"vegan", naam:"Vegan", sub:"Helemaal plantaardig", kleur:"#0f7564", intro:"Zonder vlees, vis, ei of zuivel. Check je bouillonblokje: kies een plantaardige."},
-  {id:"hf", naam:"Hormoonfactor", sub:"Rustige bloedsuiker", kleur:"#8e44ad", intro:"Onbewerkt, veel groente, peulvruchten en eiwit, weinig snelle koolhydraten. Lees bij Gezond leven (level 1) wat de hormoonfactor is."}
+  {id:"hf", naam:"Rustige bloedsuiker", sub:"Weinig snelle koolhydraten", kleur:"#8e44ad", intro:"Onbewerkt, veel groente, peulvruchten en eiwit, weinig snelle koolhydraten. Lees bij Gezond leven (level 1) hoe het werkt."}
 ];
 window.VEG=["guacamole","tortillas-sander","harira-vega","chakchoeka","mhemmer","harissa","salade-ma","msemmen","ezja","telor","linzensoep-lois","courgettesoep","pastasalade-kaatje","portobello","aardappeltjes","tortilla-quiche","kousenband","quinoa-ontbijt","broccolisoep-inge","thaisoep-siem","couscoussalade-daantje","nasi-laura","aardappels-sander","bladerdeeg-geitenkaas-inge","banoffee-lieke","appelplaattaart-lena"];
 window.VEGAN=["guacamole","harira-vega","chakchoeka","harissa","linzensoep-lois","aardappeltjes","quinoa-ontbijt"];
