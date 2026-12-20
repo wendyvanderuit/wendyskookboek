@@ -22,7 +22,7 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 video{width:100%;display:block;border-radius:16px;background:#000}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+footer{padding-bottom:90px!important}</style>
 <link rel="icon" href="anjer-48.png"><link rel="apple-touch-icon" href="anjer-180.png">
 </head>
 <body>
@@ -256,7 +256,7 @@ function koelkast(){
    <h2 style="margin-top:30px">${T('kk_3s')}</h2><div class="grid" id="kres2"></div></div></section>`;
   kkIndex();
   const chips=()=>{const q=$('#zk').value.trim().toLowerCase();const own=[...sel].filter(t=>t.startsWith('q:'));
-    const list=KOELKAST.filter(k=>!q||k[1].toLowerCase().includes(q)||k[0].includes(q));
+    const list=KOELKAST.filter(k=>sel.has(k[0])||!q||k[1].toLowerCase().includes(q)||k[0].includes(q)).sort((a,b)=>(sel.has(b[0])?1:0)-(sel.has(a[0])?1:0));
     const extra=q&&!list.some(k=>k[1].toLowerCase()===q)&&!sel.has('q:'+q)?`<button class="chip" data-t="q:${esc(q)}" aria-pressed="false">🔎 ${T('kk_zoekop')} “${esc(q)}”</button>`:'';
     $('#kchips').innerHTML=own.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="true">🔎 ${esc(t.slice(2))}</button>`).join('')+extra+list.map(k=>`<button class="chip" data-t="${k[0]}" aria-pressed="${sel.has(k[0])}">${EMO[k[0]]?EMO[k[0]]+' ':''}${esc(k[1])}</button>`).join('')};
   const has=t=>sel.has(t);
@@ -273,7 +273,7 @@ function koelkast(){
     document.getElementById('ws')?.remove();if(B.length>3)$('#kres2').insertAdjacentHTML('afterend',`<p id="ws" style="margin:14px 0 0"><button class="btn sm" id="wsb">🔄 ${T('kk_wissel_s')}</button></p>`);
     const g=$('#wgb');if(g)g.onclick=()=>{offG+=3;res();$('#kres').scrollIntoView({behavior:'smooth',block:'start'})};const w=$('#wsb');if(w)w.onclick=()=>{offS+=3;res()};
   };
-  $('#kchips').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);offG=0;offS=0;if(t.startsWith('q:'))$('#zk').value='';chips();res()};
+  $('#kchips').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);offG=0;offS=0;$('#zk').value='';chips();res()};
   $('#zk').oninput=chips;$('#wis').onclick=()=>{sel.clear();chips();res()};chips();res();
 }
 
