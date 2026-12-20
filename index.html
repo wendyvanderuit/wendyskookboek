@@ -103,13 +103,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const land=id=>LANDEN.find(l=>l.id===id)||{naam:'',kleur:'#999'};
 const byId=id=>RECEPTEN.find(r=>r.id===id);
 const sm=id=>SMOOTHIES.find(s=>s.id===id);
-const VIDS=new Set(['rijst','kipragout','camper1','camper2','camper3','camper4','camper5','hofstraat','sambal','kipgaar','faj1','faj2','faj3','faj4','gamba','zk1','zk2','zk3','zk4','tonijn','porto','aard1','aard2','smoothie','cocktail']);
+const VIDS=new Set(['rijst','kipragout','camper1','camper2','camper3','camper4','camper5','rotikip','sambal','kipgaar','faj1','faj2','faj3','faj4','gamba','zk1','zk2','zk3','zk4','tonijn','porto','aard1','aard2','smoothie','cocktail']);
 const KAART=new Set(['ezja','rode-batata','gele-batata','roti','couscous-mama','harira','brik']);
 let ILLU=new Set();fetch('i/list.json').then(r=>r.ok?r.json():[]).then(j=>{ILLU=new Set(j);if(j.length&&ORIG)route()}).catch(()=>{});
 const PROD={masala:['p/prod-masala.jpg','Faja Lobi Roti Kip Masala'],trafasie:['p/prod-trafasie.jpg','Faja Lobi Nasi Trafasie Speciaal'],balsamico:['p/prod-balsamico.jpg','Balsamicocrème met sinaasappel']};
-const PRODR={'roti':['masala'],'roti-kipfilet':['masala','trafasie'],'roti-hofstraat':['masala'],'zuurkoolstamp':['balsamico']};
+const PRODR={'roti':['masala'],'roti-kipfilet':['masala','trafasie'],'roti-kip':['masala'],'zuurkoolstamp':['balsamico']};
 const WVID={};
-const RIJSTBIJ=['roti','roti-kipfilet','roti-hofstraat'];
+const RIJSTBIJ=['roti','roti-kipfilet','roti-kip'];
 const FOTO={'roti-kipfilet':['p/roti-kipfilet.jpg','p/roti-kipfilet-2.jpg'],'guacamole':['p/guacamole.jpg'],'tacotubs':['p/tacotubs.jpg','p/tacotubs-2.jpg','p/tacotubs-3.jpg'],'huevos-rancheros':['p/huevos-rancheros.jpg']};
 const thumb=r=>{if(FOTO[r.id])return FOTO[r.id][0];if(KAART.has(r.id))return `k/${r.id}-1.jpg`;if(ILLU.has(r.id))return `i/${r.id}.jpg`;const v=(r.steps||[]).map(s=>s[1]).filter(Boolean);const k=r.id==='roti'?'camper4':v[v.length-1];return k&&VIDS.has(k)?`v/${k}.jpg`:null};
 const euro=n=>'€'.repeat(n||1);
@@ -367,7 +367,7 @@ async function laadExtra(){
 /* ---------- TALEN ---------- */
 let LANG=store.get('taal','nl'),PACK=null,UI={},UI_NL={};
 /* ---------- ONDERTITELS (v/<naam>.<taal>.vtt) ---------- */
-const SUBS=new Set(["aard1", "aard2", "camper1", "camper2", "camper3", "camper4", "camper5", "cocktail", "faj1", "faj2", "faj3", "faj4", "gamba", "hofstraat", "kipgaar", "kipragout", "porto", "rijst", "sambal", "smoothie", "tonijn", "zk1", "zk2", "zk3", "zk4"]);
+const SUBS=new Set(["aard1", "aard2", "camper1", "camper2", "camper3", "camper4", "camper5", "cocktail", "faj1", "faj2", "faj3", "faj4", "gamba", "rotikip", "kipgaar", "kipragout", "porto", "rijst", "sambal", "smoothie", "tonijn", "zk1", "zk2", "zk3", "zk4"]);
 const SUBLANG={nl:'Nederlands',en:'English',it:'Italiano',es:'Español',de:'Deutsch',fr:'Français',ar:'العربية'};
 function subs(n,def=true){if(!SUBS.has(n))return'';const cur=SUBLANG[LANG]?LANG:'nl';return Object.keys(SUBLANG).map(l=>`<track kind="subtitles" src="v/${n}.${l}.vtt" srclang="${l}" label="${SUBLANG[l]}"${def&&l===cur?' default':''}>`).join('')}
 const VOICE={nl:'nl-NL',en:'en-GB',ar:'ar-SA',es:'es-ES',de:'de-DE',fr:'fr-FR',it:'it-IT'};

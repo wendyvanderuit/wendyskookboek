@@ -92,7 +92,7 @@ window.RECEPTEN = [
   check:["Nieuw recept van 18 december 2026, opgeschreven uit Wendy's eigen verhaal. Hoeveelheden voor 4: zo kookte ze het voor 2 personen + 2 porties over.","Sperziebonen: 1 zak, ± 450 g, hoeveelheid geschat.","Water (150 ml in totaal): hoeveelheid geschat."]
 },
 {
-  id:"roti-hofstraat", t:"Roti uit de Hofstraat", land:"sr", van:"Wendy", p:4, tijd:"1 u", prijs:2, video:true,
+  id:"roti-kip", t:"Surinaamse roti met kip", land:"sr", van:"Wendy", p:4, tijd:"1 u", prijs:2, video:true,
   intro:"Zoals Wendy hem thuis maakte: stukjes kip met rode ui in een gele masala-saus, aardappel en boontjes apart gebakken.",
   tags:["kipfilet","kip","aardappel","sperziebonen","ui","knoflook","rotivel"],
   ing:["600|g|kipfilet of kipdijfilet","2||rode ui(en)","3||teentje(s) knoflook","1||Madame Jeanette","||karwijzaad","||zwarte peperkorrels","2|el|roti masala","1||Surinaams maggiblok","200|ml|water","800|g|aardappels","300|g|sperziebonen","4|el|olie","4||ei(eren), hardgekookt en gepeld","4||rotivel(len) (Faja Lobi), of tortilla's","||extra: Wendy's rijst (zie recept, optioneel)"],
@@ -102,7 +102,7 @@ window.RECEPTEN = [
     ["Kook de aardappels ± 12 min in water met een snufje zout, tot ze net zacht zijn. Giet af.",""],
     ["Haal de puntjes van de sperziebonen. Kook ze ± 7 min beetgaar in een tweede pan. Giet af.",""],
     ["Snijd de kip in stukjes. Snipper de uien, hak de knoflook en snijd de peper fijn.",""],
-    ["Verhit 2 el olie in de koekenpan op middelhoog vuur. Bak de rode ui en knoflook met de helft van het karwijzaad en de zwarte peperkorrels. Bak de kip met de peper ± 5 min mee. Roer de masala erdoor en blus af met het water. Verkruimel het maggiblok erin.","hofstraat"],
+    ["Verhit 2 el olie in de koekenpan op middelhoog vuur. Bak de rode ui en knoflook met de helft van het karwijzaad en de zwarte peperkorrels. Bak de kip met de peper ± 5 min mee. Roer de masala erdoor en blus af met het water. Verkruimel het maggiblok erin.","rotikip"],
     ["Laat de kip ± 10 min zacht pruttelen, tot hij vanbinnen niet meer roze is en het vocht helder is. Niet langer, anders wordt hij droog.",""],
     ["Doe de eieren de laatste 5 min erbij.",""],
     ["Verhit ondertussen de rest van de olie in de tweede pan. Bak aardappels en boontjes ± 5 min, tot de aardappels een goudbruin randje hebben. Schep ze in een schaal.",""],
