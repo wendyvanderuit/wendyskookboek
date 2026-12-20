@@ -433,6 +433,7 @@ function route(){
   if(h.startsWith('hoek-')){hoek(h.slice(5));return scrollTo(0,0)}
   ({home,recepten:()=>lijst(),koelkast,smoothies,gezond,verhaal,inspiratie}[h]||home)();scrollTo(0,0);
 }
+const GCE=(p,t)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:t,event:true})}catch(e){}};const GCV=new Set();addEventListener('play',e=>{const v=e.target;if(!v||v.tagName!=='VIDEO'||v.muted&&v.autoplay)return;const m=(v.getAttribute('src')||'').match(/v\/([a-z0-9-]+)\.mp4/);if(!m)return;const k=location.hash+'|'+m[1];if(GCV.has(k))return;GCV.add(k);GCE('video-'+m[1],'Video bekeken: '+m[1])},true);addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;if(b.id==='wgb')GCE('knop-wissel-gerechten','Wisselknop gerechten');else if(b.id==='wsb')GCE('knop-wissel-smoothies','Wisselknop smoothies');else if(b.dataset&&b.dataset.vl!==undefined||/🔊/.test(b.textContent))GCE('knop-voorlezen','Voorleesknop')},true);
 addEventListener('hashchange',route);addEventListener('hashchange',()=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname+location.hash})}catch(e){}});Promise.all([laadExtra(),fetch('i18n/ui-nl.json').then(r=>r.json()).then(j=>UI_NL=j).catch(()=>{})]).then(()=>{snapshot();zetTaal(LANG)});
 addEventListener('claude:export',e=>e.detail.setRows('#app',RECEPTEN.map(r=>({Recept:r.t,Keuken:land(r.land).naam,Personen:r.p,Tijd:r.tijd,Van:r.van||'',Ingrediënten:r.ing.map(s=>s.replace(/\|/g,' ').trim()).join('; ')}))));
 }
