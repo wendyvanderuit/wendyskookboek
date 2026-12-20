@@ -246,7 +246,7 @@ function kkIndex(){if(KKIDX)return;KKIDX={};const src=(ORIG&&ORIG.R)||RECEPTEN;c
   src.forEach(r=>{const names=(r.ing||[]).map(i=>String(i).split('|')[2]||'').map(n=>n.toLowerCase());KKTXT[r.id]=names.join(' · ');const s=new Set();names.forEach(n=>Object.keys(re).forEach(k=>{if(re[k].test(n))s.add(k)}));(r.tags||[]).forEach(t=>{if(re[t])s.add(t)});KKIDX[r.id]=s})}
 const kkText=x=>(KKTXT[x.id]||'')+' · '+(x.ing||[]).map(i=>String(i).split('|')[2]||'').join(' · ').toLowerCase();
 function koelkast(){
-  let sel=new Set(store.get('kk',[]));
+  let sel=new Set();
   app.innerHTML=`<section class="band" style="background:var(--sun);color:#2a1a0c"><div class="w">
    <h2>${T('kk_t')}</h2><p style="margin:0 0 14px;max-width:44em">${T('kk_p')}</p>
    <input id="zk" type="search" aria-label="${T('kk_typ')}" placeholder="${T('kk_typ')}" style="width:100%;max-width:420px;min-height:46px;border-radius:99px;border:0;padding:0 18px;margin-bottom:12px">
@@ -256,7 +256,7 @@ function koelkast(){
    <h2 style="margin-top:30px">${T('kk_3s')}</h2><div class="grid" id="kres2"></div></div></section>`;
   kkIndex();
   const chips=()=>{const q=$('#zk').value.trim().toLowerCase();const own=[...sel].filter(t=>t.startsWith('q:'));
-    const list=KOELKAST.filter(k=>sel.has(k[0])||!q||k[1].toLowerCase().includes(q)||k[0].includes(q)).sort((a,b)=>(sel.has(b[0])?1:0)-(sel.has(a[0])?1:0));
+    const nuttig=k=>Object.values(KKIDX).some(x=>x.has(k[0]))||SMOOTHIES.some(x=>(x.tags||[]).includes(k[0]));const list=KOELKAST.filter(nuttig).filter(k=>sel.has(k[0])||!q||k[1].toLowerCase().includes(q)||k[0].includes(q)).sort((a,b)=>(sel.has(b[0])?1:0)-(sel.has(a[0])?1:0));
     const extra=q&&!list.some(k=>k[1].toLowerCase()===q)&&!sel.has('q:'+q)?`<button class="chip" data-t="q:${esc(q)}" aria-pressed="false">🔎 ${T('kk_zoekop')} “${esc(q)}”</button>`:'';
     $('#kchips').innerHTML=own.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="true">🔎 ${esc(t.slice(2))}</button>`).join('')+extra+list.map(k=>`<button class="chip" data-t="${k[0]}" aria-pressed="${sel.has(k[0])}">${EMO[k[0]]?EMO[k[0]]+' ':''}${esc(k[1])}</button>`).join('')};
   const has=t=>sel.has(t);
