@@ -139,6 +139,8 @@ function home(){
    <div class="cta"><a class="btn" href="#koelkast">${T('btn_kk')}</a><a class="btn alt" href="#recepten">${T('btn_all')}</a></div></div>
    <a href="#r-roti" style="display:block;position:relative;text-decoration:none;color:#fff"><video src="v/camper4.mp4" poster="v/camper4.jpg" autoplay muted loop playsinline aria-label="Roti in de pan">${subs('camper4',false)}</video><span style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.62);padding:8px 14px;border-radius:99px;font-weight:800">${esc(byId('roti').t)} · ${T('kook_dit')}</span></a>
   </div></header>
+  <section class="band"><div class="w"><h2>⭐ ${T('fav_t')}</h2><p class="lead">${T('fav_p')}</p>
+   <div class="grid">${['roti-kipfilet','linzensalade-rodekool','couscoussalade-daantje','fajitas','tacotubs','zuurkoolstamp','pompoensoep-bas','harira'].map(id=>RECEPTEN.find(r=>r.id===id)).filter(Boolean).map(card).join('')}</div></div></section>
   <section class="band" style="background:var(--bg)"><div class="w">
    <h2>${T('hoeken_t')}</h2><p class="lead">${T('hoeken_p')}</p>
    ${hoekTegels()}
