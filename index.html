@@ -140,7 +140,7 @@ function home(){
    <a href="#r-roti" style="display:block;position:relative;text-decoration:none;color:#fff"><video src="v/camper4.mp4" poster="v/camper4.jpg" autoplay muted loop playsinline aria-label="Roti in de pan">${subs('camper4',false)}</video><span style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.62);padding:8px 14px;border-radius:99px;font-weight:800">${esc(byId('roti').t)} · ${T('kook_dit')}</span></a>
   </div></header>
   <section class="band"><div class="w"><h2>⭐ ${T('fav_t')}</h2><p class="lead">${T('fav_p')}</p>
-   <div class="grid">${['roti-kipfilet','linzensalade-rodekool','couscoussalade-daantje','fajitas','tacotubs','zuurkoolstamp','pompoensoep-bas','harira'].map(id=>RECEPTEN.find(r=>r.id===id)).filter(Boolean).map(card).join('')}</div></div></section>
+   <div class="grid">${['roti-kipfilet','linzensalade-rodekool','couscoussalade-daantje','fajitas','tacotubs','curry-gamba','zuurkoolstamp','pompoensoep-bas','harira','harira-vega'].map(id=>RECEPTEN.find(r=>r.id===id)).filter(Boolean).map(card).join('')}${['s-winter','s-kokos'].map(id=>(SMOOTHIES||[]).find(x=>x.id===id)).filter(Boolean).map(x=>`<a class="card" href="#smoothies"><div class="ph" style="background:var(--leaf);font-size:64px">🥤</div><div class="b"><div class="meta"><span>Smoothie</span></div><h3>${esc(x.t)}</h3></div></a>`).join('')}</div></div></section>
   <section class="band" style="background:var(--bg)"><div class="w">
    <h2>${T('hoeken_t')}</h2><p class="lead">${T('hoeken_p')}</p>
    ${hoekTegels()}
