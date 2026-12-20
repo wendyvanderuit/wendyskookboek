@@ -357,7 +357,7 @@ window.RECEPTEN = [
 {
   id:"linguine-pomodoro", t:"Linguine pomodoro (de favoriet van Frank Sinatra)", land:"pasta", p:4, tijd:"25 min", prijs:1, tiktok:true,
   bron:"Detroit-kok (YouTube Shorts)",
-  intro:"Simpele, frisse pasta met kerstomaatjes die je in olie en boter laat openploffen, met knoflook, basilicum en een vleugje chili. Het zou de lievelingspasta van Frank Sinatra zijn geweest. Gevonden op TikTok bij een kok uit Detroit.",
+  intro:"Simpele, frisse pasta met kerstomaatjes die je in olie en boter laat openploffen, met knoflook, basilicum en een vleugje chili. Het zou de lievelingspasta van Frank Sinatra zijn geweest. Gevonden op TikTok bij Chef Mike.",
   tags:["pasta","linguine","tomaat","ui","knoflook","basilicum","peterselie","kaas","vegetarisch"],
   ing:["500|g|linguine","500|g|kerstomaatjes","1||ui","3||teentjes knoflook","3|el|olijfolie (+ extra om te besprenkelen)","20|g|roomboter","0,5|tl|chilivlokken","1|hand|verse basilicum","1|hand|verse platte peterselie, gehakt","50|g|Parmigiano Reggiano, vers geraspt","||zout","||zwarte peper"],
   gear:["grote pastapan","grote hapjespan of koekenpan","kopje (voor pastawater)","rasp"],
@@ -442,7 +442,7 @@ window.RECEPTEN = [
 },
 {
   id:"linzensalade-rodekool", t:"Franse linzensalade met rode kool", land:"soep", p:4, tijd:"35 min", prijs:1, tiktok:true,
-  bron:"Detroit-kok (YouTube Shorts)",
+  bron:"Chef Mike (@cheifmike4, TikTok)", link:"https://www.tiktok.com/@cheifmike4/video/7716000485517413650",
   intro:"Een stevige, kleurrijke salade van groene linzen met knapperige rode kool, wortel en rode ui in een frisse mosterd-honingdressing. De warme linzen zuigen de dressing op. Lekker als lunch of als bijgerecht. Gevonden op TikTok bij een kok uit Detroit.",
   tags:["linzen","rode kool","wortel","rode ui","mosterd","honing","koriander","salade","vegetarisch"],
   ing:["300|g|groene linzen (Puy-linzen)","2||laurierblaadjes","3||teentjes knoflook, gekneusd","1|hand|verse koriander","300|g|rode kool (± ¼ kool)","2||wortels","1||rode ui","3|el|rodewijnazijn","6|el|olijfolie","1|el|Dijonmosterd","1|el|honing","||zout","||zwarte peper"],
