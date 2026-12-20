@@ -163,6 +163,7 @@ function lijst(filter){
    <div class="chips" style="margin-bottom:22px"><a class="chip" style="text-decoration:none" href="#recepten" aria-pressed="${!filter}">${T('alles')}</a>${LANDEN.map(l=>`<a class="chip" style="text-decoration:none" href="#land-${l.id}" aria-pressed="${filter===l.id}">${esc(l.naam)}</a>`).join('')}</div>
    ${ls.map(l=>{const rs=RECEPTEN.filter(r=>r.land===l.id);return rs.length?`${L?'':`<h3 style="font-size:28px;margin:22px 0 4px">${esc(l.naam)}</h3>`}<p class="note" style="margin:0 0 12px">${esc(l.sub)}</p><div class="grid">${rs.map(card).join('')}</div>`:''}).join('')}
   </div></section>`;
+  if(filter==='ma'){const h=app.querySelector('header.hero');if(h)h.insertAdjacentHTML('afterend',`<section class="band" style="padding-bottom:0"><div class="w"><div class="box"><h3>👩‍🍳 ${T('wendy_vertelt')}</h3><video src="v/harira-wendy.mp4" poster="v/harira-wendy.jpg" controls playsinline preload="metadata" style="max-height:70vh;width:100%;object-fit:contain;border-radius:12px;background:#000">${subs('harira-wendy')}</video><p style="margin:8px 0 0"><a href="#r-harira">→ Harira</a></p></div></div></section>`);voorlezers()}
   const z=$('#zoek');if(z){const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');z.oninput=()=>{const q=norm(z.value.trim());$('#zres').innerHTML=q.length<2?'':(RECEPTEN.filter(r=>norm([r.t,r.intro,r.van,(r.ing||[]).join(' ')].join(' ')).includes(q)).slice(0,12).map(card).join('')||`<p class="note">${T('zoek_niks')}</p>`)}}
 }
 
