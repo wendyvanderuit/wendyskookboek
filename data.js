@@ -12,6 +12,7 @@ window.LANDEN = [
   {id:"soep", intro:"Soepen en salades van vrienden: Yuna, Kaatje, Loïs en Oma Laïla. Een maaltijd in één pan.", naam:"Soepen & salades", sub:"Van vrienden, met liefde", kleur:"#0f7564"},
   {id:"pasta", intro:"Snel, makkelijk en altijd goed. Wendy's tonijnpasta is berucht: je blijft ervan eten.", naam:"Pasta", sub:"Snel en altijd goed", kleur:"#8f5a08"},
   {id:"bak", intro:"Ontbijt, brood en bakken: veel glutenvrij, uit Wendy's balansweken en van vrienden.", naam:"Ontbijt & bakken", sub:"Veel glutenvrij", kleur:"#a0522d"},
+  {id:"gourmet", intro:"Gourmetten en steengrillen met kerstsfeer: veel vis, wat vlees en pannetjes onder de steen. Met slimme tips zodat niemand lang hoeft te wachten.", naam:"Gourmetten & steengrill", sub:"Kerstgourmet met vis, vlees en pannetjes", kleur:"#8b1a1a"},
   {id:"nl", intro:"Hollandse pot met een twist: zuurkool met balsamico, en aardappeltjes uit eigen tuin.", naam:"Hollands", sub:"Stamppot en meer", kleur:"#2c3e50"}
 ];
 
@@ -2035,3 +2036,633 @@ KOELKAST.push(["ricotta", "Ricotta / roomkaas"]);
 KOELKAST.push(["ingemaakte-citroen", "Ingemaakte citroen"]);
 KOELKAST.push(["kokosmelk", "Kokosmelk"]);
 window.KKPAT={"kip": "kip(?!pen ?bouillon|bouillon)|kippen(?!bouillon)|drumstick", "kipfilet": "kipfilet|kipdijfilet", "lam": "lam\\b|lams", "rund": "rund(?!erbouillon|bouillon)|riblap|biefstuk|ossenstaart|kalf", "spek": "spek|bacon|guanciale|pancetta|ontbijtspek", "tonijn": "tonijn", "garnalen": "garnal|gamba", "ei": "ei\\b|ei\\(|eieren|eidooier|eiwit", "aardappel": "aardappel|krieltje", "rijst": "rijst|basmati", "pasta": "pasta|spaghetti|linguine|fettuccine|penne|orzo|macaroni|tagliatelle|lasagne", "couscous": "couscous", "rotivel": "rotivel|roti vel|rotivellen", "tortilla": "tortilla|wrap|taco", "linzen": "linzen", "kikkererwten": "kikkererwt", "bonen": "bonen|kidney|zwarte bonen|witte bonen", "ui": "ui\\b|ui\\(|uien|uitje|sjalot", "knoflook": "knoflook", "tomaat": "(cherry|tros|pruim|kers|vleestomaat)?toma(at|atjes?|ten)(?!puree)", "tomatenpuree": "tomatenpuree|passata", "paprika": "paprika(?!poeder)", "courgette": "courgette", "wortel": "wortel|bospeen|winterpeen", "sperziebonen": "sperziebon|kousenband|boontjes", "spinazie": "spinazie", "boerenkool": "boerenkool", "andijvie": "andijvie", "sla": "sla\\b|ijsbergsla|rucola|veldsla|waterkers|romaine", "zuurkool": "zuurkool", "komkommer": "komkommer", "selderij": "selderij|bleekselderij|knolselderij", "avocado": "avocado", "appel": "appel(?!azijn|sap|stroop)", "peer": "peer|peren", "banaan": "banaan|bananen", "bessen": "bessen|bramen|frambo|blauwe bes|rode bes", "aardbei": "aardbei", "ananas": "ananas", "sinaasappel": "sinaasappel", "citroen": "citroen|limoen", "kokos": "kokos|santen", "noten": "noten|walno|amandel|pinda|cashew|hazelno|pecan|pistach", "zaden": "lijnzaad|chia|hennep|sesam|pompoenpit|zonnebloempit|zaden", "yoghurt": "yoghurt|kwark", "kaas": "kaas|cheddar|gouda|geraspte kaas", "feta": "feta|witte kaas", "peper": "rode peper|spaanse peper|chili|madame jeanette|jalape|groene peper|pepers", "koriander": "koriander(?!zaad|poeder)|peterselie", "gember": "gember", "munt": "munt", "kaneel": "kaneel", "champignons": "champignon|paddenstoel|portobello|shiitake|oesterzwam", "broccoli": "broccoli", "aubergine": "aubergine", "pompoen": "pompoen(?!pit)|flespompoen", "prei": "prei", "asperges": "asperge", "mais": "ma[iï]s", "erwten": "erwt|doperwt", "kool": "(?<!zuur|boeren|bloem|knol|spruit|kool)kool|paksoi", "room": "room(?!boter|kaas)|crème fra|creme fra|zure room|slagroom|kookroom", "boter": "boter|roomboter", "melk": "melk", "vis": "vis\\b|zalm|makreel|kabeljauw|zeebaars|sardine|forel|mossel|inktvis|witvis", "gehakt": "gehakt|kefta|kipgehakt|lamsgehakt|rundergehakt", "bloem": "bloem(?!kool)|meel|zelfrijzend", "suiker": "suiker|basterdsuiker|kristalsuiker", "honing": "honing", "dadels": "dadel|medjool", "rozijnen": "rozijn", "olijven": "olijven|olijf(?!olie)", "kappertjes": "kappertje", "basilicum": "basilicum", "dille": "dille", "tijm": "tijm", "rozemarijn": "rozemarijn", "soja": "soja|ketjap", "pindakaas": "pindakaas", "tahin": "tahin", "harissa": "harissa|sambal", "bulgur": "bulgur|quinoa|freekeh", "noedels": "noedel|mie\\b|mihoen", "brood": "brood|pita|baguette|ciabatta|naan|brioche", "deeg": "bladerdeeg|filodeeg|brickvel|brick\\b|yufka|malsouka", "griesmeel": "griesmeel", "wijn": "wijn(?!azijn)|witte wijn|rode wijn", "saffraan": "saffraan", "komijn": "komijn", "kurkuma": "kurkuma|koenjit", "mozzarella": "mozzarella|burrata", "parmezaan": "parmezaan|parmigiano|pecorino|grana", "geitenkaas": "geitenkaas", "ricotta": "ricotta|roomkaas|mascarpone|cottage", "ingemaakte-citroen": "ingemaakte citroen|gekonfijte citroen", "kokosmelk": "kokosmelk|santen"};
+
+// Gourmetten (kerst 2026), nagekeken door het controlepanel
+window.RECEPTEN.push(...[
+{
+"id": "g-zalm-sinaasappel-dille",
+"t": "Zalmblokjes met sinaasappel en dille",
+"land": "gourmet",
+"p": 4,
+"tijd": "10 min voorbereiden, 3-4 min bakken",
+"prijs": 2,
+"intro": "Zalm is met kerst feestelijk en op de steen in een paar minuten klaar. Het sinaasappelrasp geeft een frisse kerstgeur.",
+"tags": [],
+"ing": [
+"400|g|zalmfilet zonder vel",
+"1||sinaasappel (rasp en sap)",
+"2|el|verse dille, fijngehakt",
+"1|el|olijfolie",
+"||peper en een snufje zout"
+],
+"gear": [
+"gourmetstel met steen en pannetjes"
+],
+"steps": [
+[
+"Snijd de 400 g zalmfilet in blokjes van 2 x 2 cm.",
+""
+],
+[
+"Meng het rasp van 1 sinaasappel, 2 el dille en 1 el olijfolie in een kom. Schep de zalmblokjes erdoor en zet ze afgedekt in de koelkast tot het gourmetten.",
+""
+],
+[
+"Leg per persoon 2-3 blokjes op de hete steen. Bak ze 3-4 minuten en draai ze elke minuut een kwartslag.",
+""
+],
+[
+"Ze zijn klaar als ze vanbinnen net niet meer glazig zijn. Druppel er wat van het sap van de sinaasappel over en maal er peper over.",
+""
+]
+],
+"tip": "Zet de zalm in twee schaaltjes op tafel: één schaaltje nu, het andere na een half uur uit de koelkast.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "steen"
+},
+{
+"id": "g-coquilles-citroenboter",
+"t": "Coquilles met citroen-kappertjesboter",
+"land": "gourmet",
+"p": 4,
+"tijd": "10 min voorbereiden, 3 min bakken",
+"prijs": 2,
+"intro": "Het luxe hapje van de avond. Coquilles zijn heel snel klaar en voelen echt als kerst.",
+"tags": [],
+"ing": [
+"12||coquilles (vers of ontdooid)",
+"40|g|zachte roomboter",
+"1||citroen (rasp en 1 el sap)",
+"1|el|kappertjes, fijngehakt",
+"1|el|bieslook, fijngeknipt"
+],
+"gear": [
+"gourmetstel met steen en pannetjes"
+],
+"steps": [
+[
+"Ontdooi bevroren coquilles een nacht in de koelkast. Dep de 12 coquilles kurkdroog met keukenpapier.",
+""
+],
+[
+"Prak 40 g zachte roomboter met het rasp van 1 citroen, 1 el citroensap, 1 el kappertjes en 1 el bieslook. Zet het boterpotje op tafel.",
+""
+],
+[
+"Leg per persoon 2-3 coquilles op een heet, schoon stuk van de steen. Bak ze 1,5 minuut per kant tot er een goudbruin korstje op zit.",
+""
+],
+[
+"Leg ze op je bord en schep er een klein klontje van de citroen-kappertjesboter op.",
+""
+]
+],
+"tip": "Niet langer bakken: te lang gebakken coquilles worden rubberachtig. Ze moeten vanbinnen net wit zijn.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "steen"
+},
+{
+"id": "g-gamba-knoflook",
+"t": "Knoflookgamba's uit het pannetje",
+"land": "gourmet",
+"p": 4,
+"tijd": "10 min voorbereiden, 6-8 min in het pannetje",
+"prijs": 2,
+"intro": "Pittige gamba's die in olie en knoflook liggen te pruttelen onder de steen. Zo heb je iets lekkers terwijl je wacht.",
+"tags": [],
+"ing": [
+"300|g|rauwe gepelde gamba's",
+"4|el|olijfolie",
+"3|tenen|knoflook, in plakjes",
+"1||snufje chilivlokken",
+"2|el|peterselie, fijngehakt",
+"||stokbrood om te dippen"
+],
+"gear": [
+"gourmetstel met steen en pannetjes"
+],
+"steps": [
+[
+"Dep de 300 g gamba's droog. Meng de 4 el olijfolie met de 3 tenen knoflook en een snufje chilivlokken in een kommetje.",
+""
+],
+[
+"Doe per pannetje 1 el van de knoflookolie en 4-5 gamba's.",
+""
+],
+[
+"Schuif het pannetje onder de steen. Laat het 6-8 minuten pruttelen en schud het pannetje halverwege even.",
+""
+],
+[
+"De gamba's zijn klaar als ze helemaal roze en vanbinnen wit zijn. Strooi er wat van de 2 el peterselie over en dip er stokbrood in de olie.",
+""
+]
+],
+"tip": "Diepvriesgamba's eerst een nacht in de koelkast laten ontdooien en goed droogdeppen, anders wordt het soep.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "pannetje"
+},
+{
+"id": "g-kabeljauw-prei-pannetje",
+"t": "Kerstvispannetje met kabeljauw en prei",
+"land": "gourmet",
+"p": 4,
+"tijd": "15 min voorbereiden, 8-10 min in het pannetje",
+"prijs": 2,
+"intro": "Een romig visgratin in het klein. Het is eerst glazig en na tien minuten goudbruin en klaar.",
+"tags": [],
+"ing": [
+"300|g|kabeljauwfilet",
+"1||kleine prei, in dunne ringetjes",
+"100|ml|kookroom",
+"50|g|geraspte kaas (bijv. Gruyère of jong belegen)",
+"1|tl|mosterd",
+"||peper, nootmuskaat"
+],
+"gear": [
+"gourmetstel met steen en pannetjes"
+],
+"steps": [
+[
+"Fruit de ringetjes van 1 kleine prei vooraf 4 minuten zacht in een koekenpan. Laat ze afkoelen.",
+""
+],
+[
+"Roer 100 ml kookroom met 1 tl mosterd, peper en een snufje nootmuskaat. Snijd de 300 g kabeljauw in blokjes van 1,5 cm.",
+""
+],
+[
+"Leg in elk pannetje een lepel prei, 4-5 blokjes kabeljauw en 2 el van de room.",
+""
+],
+[
+"Strooi er een flinke snuf van de 50 g geraspte kaas over en schuif het pannetje 8-10 minuten onder de steen, tot de vis wit is en de kaas bubbelt.",
+""
+]
+],
+"tip": "Je kunt hier ook een paar gamba's of wat zalmblokjes tussen doen. Zo is het een mini-visschotel.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "pannetje"
+},
+{
+"id": "g-dorade-rozemarijn",
+"t": "Doradefilet met rozemarijn en citroen",
+"land": "gourmet",
+"p": 4,
+"tijd": "10 min voorbereiden, 4-5 min bakken",
+"prijs": 2,
+"intro": "Een stevige witvis die mooi krokant wordt op de steen. Begin aan de velkant.",
+"tags": [],
+"ing": [
+"4||doradefilets (of zeebaars), ±400 g",
+"1|tl|verse rozemarijn, heel fijn gehakt",
+"1||citroen, in partjes",
+"1|el|olijfolie",
+"||grof zeezout en peper"
+],
+"gear": [
+"gourmetstel met steen en pannetjes"
+],
+"steps": [
+[
+"Snijd de 4 doradefilets in stukken van ongeveer 4 x 4 cm en dep ze droog.",
+""
+],
+[
+"Bestrijk de stukken met 1 el olijfolie en bestrooi ze met 1 tl rozemarijn en wat peper.",
+""
+],
+[
+"Leg ze met het vel naar beneden op de hete steen. Bak ze 3 minuten tot het vel krokant is.",
+""
+],
+[
+"Draai ze om en bak ze nog 1-2 minuten. Knijp er een partje van de citroen over en strooi er een paar korrels zeezout over.",
+""
+]
+],
+"tip": "Het vel blijft beter heel als je niet te vroeg draait: los laten liggen tot de vis vanzelf loskomt.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "steen"
+},
+{
+"id": "g-biefstuk-cranberryboter",
+"t": "Biefstukpuntjes met cranberry-rozemarijnboter",
+"land": "gourmet",
+"p": 4,
+"tijd": "15 min voorbereiden, 2-3 min bakken",
+"prijs": 2,
+"intro": "Mals rundvlees met een kerstboter: zoet, fris en een beetje kruidig.",
+"tags": [],
+"ing": [
+"300|g|biefstuk of ossenhaas (halal kan)",
+"50|g|zachte roomboter",
+"1|el|gedroogde cranberry's, fijngehakt",
+"½|tl|verse rozemarijn, heel fijn",
+"||grof zeezout en peper"
+],
+"gear": [
+"gourmetstel met steen en pannetjes"
+],
+"steps": [
+[
+"Snijd de 300 g biefstuk in plakjes van ½ cm dik (half bevroren snijdt het makkelijker).",
+""
+],
+[
+"Prak 50 g zachte roomboter met 1 el gehakte cranberry's, ½ tl rozemarijn en een draai peper. Zet de boter in een potje op tafel.",
+""
+],
+[
+"Leg per persoon 2-3 plakjes op de hete steen. Bak ze 1 minuut, draai ze om en bak ze nog ½-1 minuut.",
+""
+],
+[
+"Strooi er pas na het omdraaien wat zeezout op. Leg er op je bord een klein klontje van de cranberry-rozemarijnboter op.",
+""
+]
+],
+"tip": "Kies echte biefstuk of ossenhaas. Hamburgertjes en gehakt moeten altijd helemaal doorbakken.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "steen"
+},
+{
+"id": "g-eend-sinaasappel",
+"t": "Eendenborst met sinaasappel en honing",
+"land": "gourmet",
+"p": 4,
+"tijd": "10 min voorbereiden, 3-4 min bakken",
+"prijs": 2,
+"intro": "Eend met sinaasappel is een kerstklassieker. In dunne reepjes is het op de steen in een paar minuten klaar.",
+"tags": [],
+"ing": [
+"1||grote eendenborstfilet (±350 g)",
+"1||sinaasappel (rasp)",
+"1|el|vloeibare honing",
+"1||takje tijm, blaadjes",
+"||peper en zout"
+],
+"gear": [
+"gourmetstel met steen en pannetjes"
+],
+"steps": [
+[
+"Snijd het vetlaagje van de 350 g eendenborst voor een groot deel weg (een dun randje is genoeg). Snijd het vlees in reepjes van ½ cm.",
+""
+],
+[
+"Leg de reepjes op de hete steen. Bak ze 1,5-2 minuten per kant, tot ze vanbinnen nog licht roze zijn.",
+""
+],
+[
+"Roer 1 el honing met het rasp van 1 sinaasappel en de blaadjes van 1 takje tijm.",
+""
+],
+[
+"Druppel het honingmengsel pas op je bord over de eend (op de steen verbrandt het) en maal er peper over.",
+""
+]
+],
+"tip": "Te veel vet op de steen geeft rook. Snijd daarom vooraf het meeste vet eraf.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "steen"
+},
+{
+"id": "g-kip-tijm-citroen",
+"t": "Kippendij met tijm, citroen en knoflook",
+"land": "gourmet",
+"p": 4,
+"tijd": "10 min voorbereiden (+30 min marineren), 6-8 min bakken",
+"prijs": 2,
+"intro": "Sappige kippendij die minder snel uitdroogt dan kipfilet. Met een frisse kerstkruidenmarinade.",
+"tags": [],
+"ing": [
+"400|g|kippendijfilet (halal kan)",
+"1||citroen (rasp)",
+"1|teen|knoflook, geperst",
+"1|tl|tijm",
+"1|el|olijfolie",
+"||peper en zout"
+],
+"gear": [
+"gourmetstel met steen en pannetjes"
+],
+"steps": [
+[
+"Snijd de 400 g kippendij in dunne reepjes van hooguit 1 cm dik.",
+""
+],
+[
+"Meng het rasp van 1 citroen, 1 teen knoflook, 1 tl tijm en 1 el olijfolie. Schep de kip erdoor en laat hem 30 minuten afgedekt in de koelkast staan.",
+""
+],
+[
+"Dep de reepjes droog met keukenpapier en leg ze met het 'rauwe' vorkje op de hete steen.",
+""
+],
+[
+"Bak ze 6-8 minuten en draai ze regelmatig. Snijd één reepje open: het moet helemaal wit zijn, zonder roze.",
+""
+]
+],
+"tip": "Kip komt in een apart schaaltje met een eigen vorkje. Leg gebakken kip nooit terug op het bord van de rauwe kip.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "steen"
+},
+{
+"id": "g-brie-cranberry-walnoot",
+"t": "Brie met cranberry en walnoot",
+"land": "gourmet",
+"p": 4,
+"tijd": "5 min voorbereiden, 5-7 min in het pannetje",
+"prijs": 2,
+"intro": "Een smeltend kaaspannetje dat naar kerst smaakt. Heerlijk om met stokbrood in te dippen.",
+"tags": [],
+"ing": [
+"200|g|brie of camembert",
+"2|el|cranberrycompote (of veenbessensaus)",
+"30|g|walnoten, grof gehakt",
+"1|tl|vloeibare honing",
+"||stokbrood"
+],
+"gear": [
+"gourmetstel met steen en pannetjes"
+],
+"steps": [
+[
+"Snijd de 200 g brie in plakjes of blokjes van 1 cm.",
+""
+],
+[
+"Leg in elk pannetje 3-4 stukjes brie met 1 tl cranberrycompote erop.",
+""
+],
+[
+"Strooi er wat van de 30 g walnoten over en druppel er een beetje van de 1 tl honing op.",
+""
+],
+[
+"Schuif het pannetje 5-7 minuten onder de steen, tot de kaas zacht en gesmolten is. Dip er stokbrood in.",
+""
+]
+],
+"tip": "Ook lekker met een plakje peer onder de kaas.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "pannetje"
+},
+{
+"id": "g-champignon-roomkaas",
+"t": "Gevulde champignons met kruidenkaas",
+"land": "gourmet",
+"p": 4,
+"tijd": "10 min voorbereiden, 8-10 min in het pannetje",
+"prijs": 2,
+"intro": "Kastanjechampignons met een kern van kruidenkaas en een korstje. Vegetarisch, en ook gourmetters die vlees eten vinden ze lekker.",
+"tags": [],
+"ing": [
+"12||kastanjechampignons",
+"100|g|roomkaas met knoflook en kruiden",
+"40|g|geraspte kaas",
+"1|el|bladpeterselie, fijngehakt",
+"||peper"
+],
+"gear": [
+"gourmetstel met steen en pannetjes"
+],
+"steps": [
+[
+"Draai de steeltjes uit de 12 champignons en hak de steeltjes fijn.",
+""
+],
+[
+"Roer de gehakte steeltjes door de 100 g kruidenroomkaas met wat peper.",
+""
+],
+[
+"Vul elke champignon met een theelepel van het mengsel en strooi er wat van de 40 g geraspte kaas over.",
+""
+],
+[
+"Zet 3 champignons in een pannetje en schuif ze 8-10 minuten onder de steen, tot de kaas goudbruin is. Strooi er wat van de 1 el peterselie over.",
+""
+]
+],
+"tip": "Maak ze vooraf klaar en zet ze gevuld in de koelkast. Aan tafel hoef je ze dan alleen nog onder de steen te schuiven.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "pannetje"
+},
+{
+"id": "g-appel-speculaas-crumble",
+"t": "Appel-speculaascrumble uit het pannetje",
+"land": "gourmet",
+"p": 4,
+"tijd": "10 min voorbereiden, 6-8 min in het pannetje",
+"prijs": 2,
+"intro": "Warme appel met kaneel en een krokant speculaaslaagje. Het is een kerstmisversie van appelcrumble.",
+"tags": [],
+"ing": [
+"2||appels (bijv. Elstar), in kleine blokjes",
+"1|el|bruine suiker",
+"½|tl|kaneel",
+"20|g|roomboter",
+"6||speculaasjes, verkruimeld",
+"||vanille-ijs of slagroom"
+],
+"gear": [
+"gourmetstel met steen en pannetjes"
+],
+"steps": [
+[
+"Schep de blokjes van 2 appels om met 1 el bruine suiker en ½ tl kaneel.",
+""
+],
+[
+"Doe in elk pannetje een klein klontje van de 20 g roomboter en 2-3 el van de appelblokjes.",
+""
+],
+[
+"Schuif het pannetje 5-6 minuten onder de steen tot de appel zacht is.",
+""
+],
+[
+"Strooi er wat van de 6 verkruimelde speculaasjes over en laat het nog 1-2 minuten warm worden. Serveer met een bolletje vanille-ijs.",
+""
+]
+],
+"tip": "Maak de steen eerst even schoon met keukenpapier (pas op, heet!), dan smaakt het toetje niet naar vis.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "pannetje"
+},
+{
+"id": "g-peer-chocolade",
+"t": "Peer met warme chocolade en sinaasappel",
+"land": "gourmet",
+"p": 4,
+"tijd": "5 min voorbereiden, 5-6 min in het pannetje",
+"prijs": 2,
+"intro": "Een simpel toetje: zachte peer met smeltende pure chocolade. Iedereen maakt zijn eigen pannetje.",
+"tags": [],
+"ing": [
+"2||rijpe peren, in plakjes",
+"60|g|pure chocolade, in stukjes",
+"1||sinaasappel (rasp)",
+"1|el|geschaafde amandelen",
+"4|el|slagroom of Griekse yoghurt"
+],
+"gear": [
+"gourmetstel met steen en pannetjes"
+],
+"steps": [
+[
+"Leg in elk pannetje 4-5 plakjes van de 2 peren.",
+""
+],
+[
+"Leg er 2-3 stukjes van de 60 g pure chocolade op en strooi er een beetje van het rasp van 1 sinaasappel over.",
+""
+],
+[
+"Schuif het pannetje 5-6 minuten onder de steen, tot de chocolade smelt en de peer warm is.",
+""
+],
+[
+"Strooi er wat van de 1 el geschaafde amandelen over en schep er 1 el slagroom of yoghurt op.",
+""
+]
+],
+"tip": "Kinderen vinden het extra leuk met een paar mini-marshmallows erbij.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "pannetje"
+},
+{
+"id": "g-saus-limoen-dille",
+"t": "Limoen-dillesaus",
+"land": "gourmet",
+"p": 4,
+"tijd": "5 min",
+"prijs": 2,
+"intro": "Een frisse saus die bij alle vis en coquilles past.",
+"tags": [],
+"ing": [
+"150|ml|Griekse yoghurt",
+"2|el|mayonaise",
+"1||limoen (rasp en 1 el sap)",
+"2|el|verse dille, fijngehakt",
+"||peper en zout"
+],
+"gear": [
+"kom",
+"garde"
+],
+"steps": [
+[
+"Roer 150 ml Griekse yoghurt met 2 el mayonaise glad.",
+""
+],
+[
+"Roer er het rasp van 1 limoen, 1 el limoensap en 2 el dille door.",
+""
+],
+[
+"Breng op smaak met peper en zout en zet de saus tot gebruik in de koelkast.",
+""
+]
+],
+"tip": "Een dag van tevoren maken mag, dan trekt de smaak beter in.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "koud"
+},
+{
+"id": "g-saus-cranberry-mosterd",
+"t": "Cranberry-mosterdsaus",
+"land": "gourmet",
+"p": 4,
+"tijd": "5 min",
+"prijs": 2,
+"intro": "Zoet en pittig tegelijk: lekker bij eend, kip en biefstuk.",
+"tags": [],
+"ing": [
+"4|el|cranberrycompote (veenbessensaus)",
+"1|el|grove mosterd",
+"2|el|mayonaise",
+"1|tl|honing"
+],
+"gear": [
+"kom",
+"garde"
+],
+"steps": [
+[
+"Roer 4 el cranberrycompote los in een kom.",
+""
+],
+[
+"Roer er 1 el grove mosterd, 2 el mayonaise en 1 tl honing door.",
+""
+],
+[
+"Proef en voeg eventueel nog een beetje mosterd toe als je hem pittiger wilt.",
+""
+]
+],
+"tip": "Mooi rood op tafel, dus meteen kerstsfeer.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "koud"
+},
+{
+"id": "g-saus-groene-kruiden",
+"t": "Groene kruidensaus",
+"land": "gourmet",
+"p": 4,
+"tijd": "5 min",
+"prijs": 2,
+"intro": "Een frisse groene saus van verse kruiden en olie, lekker bij vlees, vis en groente.",
+"tags": [],
+"ing": [
+"1||bosje bladpeterselie",
+"½||bosje koriander of basilicum",
+"1|teen|knoflook",
+"1|el|rode wijnazijn of citroensap",
+"6|el|olijfolie",
+"||snufje chilivlokken, zout"
+],
+"gear": [
+"kom",
+"garde"
+],
+"steps": [
+[
+"Hak het bosje peterselie en ½ bosje koriander heel fijn (of pulseer ze kort in een hakmolentje).",
+""
+],
+[
+"Pers 1 teen knoflook erbij en roer er 1 el azijn of citroensap en 6 el olijfolie door.",
+""
+],
+[
+"Breng op smaak met een snufje chilivlokken en zout. Laat de saus 15 minuten staan.",
+""
+]
+],
+"tip": "Zonder alcohol en halal. Zet de saus apart van het rauwe vlees en gebruik een eigen lepel.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "koud"
+}
+]);
+window.GOURMET={"regels": ["Zet de steen 30 minuten voordat de gasten aan tafel gaan op de hoogste stand. Pas als een druppel water sist en meteen verdampt, is hij klaar.", "Snijd alles klein en dun: blokjes of plakjes van hooguit 1 cm. Dan is het binnen 2-4 minuten gaar.", "Spreek rondes af: ieder legt 2-3 stukjes tegelijk op de steen, niet meer. Een volle steen koelt af en dan wordt alles grauw en taai.", "Laat de pannetjes ondertussen werken. Schuif bij elke ronde een pannetje (kaas, vis of groente) onder de steen: dat is 6-10 minuten gaar, precies de tijd dat je zit te wachten.", "Geef iedereen twee vorkjes in twee kleuren (rauw en gaar) en gebruik aparte borden voor rauw. Kip en gehakt moeten helemaal gaar zijn, zonder roze vanbinnen.", "Zet vlees en vis in kleine schaaltjes op tafel en zet de rest in de koelkast. Na 2 uur buiten de koelkast gaat het weg.", "Reken 200-250 gram vis/vlees per persoon (met pannetjes en brood is dat ruim genoeg). Begin met vis (snel gaar), daarna vlees, en eindig met een zoet pannetje."], "pp": "Per volwassene: 200-250 g vis en vlees samen (bijv. 125 g vis/zeevruchten + 100 g vlees; met veel vis: 175 g vis + 50-75 g vlees). 150-200 g groente (paprika, champignons, courgette, kleine tomaatjes, rode ui). 75-100 g brood (stokbrood of focaccia). 50-75 g kaas voor de pannetjes. 3-4 el saus in totaal (2-3 sausjes). Een frisse salade en eventueel krieltjes (100 g). Fruit voor het toetje: ½ appel of peer. Kinderen: de helft.", "top": ["g-coquilles-citroenboter", "g-zalm-sinaasappel-dille", "g-kabeljauw-prei-pannetje", "g-brie-cranberry-walnoot", "g-appel-speculaas-crumble"]};

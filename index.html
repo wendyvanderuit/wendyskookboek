@@ -85,7 +85,7 @@ footer h3{font-size:22px;margin-bottom:6px}footer p,footer li{font-size:15px;mar
 .pill.v{background:var(--chili);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:15px}
-.chip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.chip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}.kkp .chip[aria-pressed=true]{background:var(--sun);border-color:#2a1a0c;color:#2a1a0c}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .box h3{font-size:22px;margin-bottom:8px}
 .box ul{margin:0;padding-inline-start:20px}.box li{margin:4px 0}
@@ -124,8 +124,8 @@ $('#bronnen').innerHTML=BRONNEN.map(b=>`<li><a href="${esc(b[1])}">${esc(b[0])}<
 
 function card(r){
   const t=thumb(r),l=land(r.land);
-  return `<a class="card" href="#r-${r.id}">${t?`<img src="${t}" alt="" loading="lazy">`:`<div class="ph" style="background:${l.kleur}">${esc(r.t[0])}</div>`}
-  <div class="b"><div class="meta"><span>${esc(l.naam)}</span>${r.video?`<span class="pill v">▶ ${T('video')}</span>`:''}</div><h3>${esc(r.t)}</h3>
+  return `<a class="card" href="#r-${r.id}">${t?`<img src="${t}" alt="" loading="lazy">`:`<div class="ph" style="background:${l.kleur}">${r.land==='gourmet'?(r.waar==='pannetje'?'🍳':r.waar==='koud'?'🥣':'🔥'):esc(r.t[0])}</div>`}
+  <div class="b"><div class="meta"><span>${esc(l.naam)}</span>${r.video?`<span class="pill v">▶ ${T('video')}</span>`:''}${r.nieuw&&Date.now()-Date.parse(r.nieuw)<30*864e5?`<span class="pill" style="background:#8b1a1a;color:#fff">✨ ${T('nieuw_label')}</span>`:''}</div><h3>${esc(r.t)}</h3>
   <div class="meta"><span>${r.p} ${esc(r.eenheid||T('pers'))}</span><span>· <bdi>${esc(r.tijd)}</bdi></span>${r.van?`<span>· ${T('van')} ${esc(r.van)}</span>`:''}</div></div></a>`;
 }
 
@@ -134,13 +134,14 @@ function home(){
   const top=RECEPTEN.filter(r=>r.top);
   app.innerHTML=`
   <header class="hero"><div class="w">
-   <div><h1>${T('hero_t')}</h1>
-   <a href="#koelkast" style="display:block;margin:0 0 18px;background:#fff;color:#2a1a0c;border-radius:22px;padding:18px 22px;text-decoration:none;box-shadow:0 8px 20px #0002;border:3px solid var(--sun)"><b style="font-size:21px">🥕🧅🍗 ${T('promo_t')}</b><br><span>${T('promo_p')}</span></a>
+   <div><h1>${T('hero_t')}</h1><p style="font-size:20px;font-weight:800;margin:0 0 4px">${T('hero_sub1')}</p><p style="margin:0 0 12px;font-weight:700">${T('hero_sub2')} <a href="#koelkast" style="color:inherit">${T('hero_sub2_link')}</a>.</p>
+   <a href="#koelkast" style="display:block;margin:0 0 18px;background:#fff;color:#2a1a0c;border-radius:22px;padding:18px 22px;text-decoration:none;box-shadow:0 8px 20px #0002;border:3px solid #0f7564"><b style="font-size:21px">🥕🧅🍗 ${T('promo_t')}</b><br><span>${T('promo_p')}</span></a>
    ${T('hero_p').split('\n\n').map(x=>`<p>${x}</p>`+(x.includes('❤️')?`<p style="font-style:italic;margin:26px 0 30px;opacity:.92">${T('gratis')}</p>`:'')).join('')}
    <p style="font-weight:700">🥩🐟 ${T('halal')}</p>${LANG==='ar'?`<p style="font-weight:700">${T('geen_varken')}</p>`:''}
    <div class="cta"><a class="btn" href="#koelkast">${T('btn_kk')}</a><a class="btn alt" href="#recepten">${T('btn_all')}</a></div></div>
    <a href="#r-roti" style="display:block;position:relative;text-decoration:none;color:#fff"><video src="v/camper4.mp4" poster="v/camper4.jpg" autoplay muted loop playsinline aria-label="Roti in de pan">${subs('camper4',false)}</video><span style="position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.62);padding:8px 14px;border-radius:99px;font-weight:800">${esc(byId('roti').t)} · ${T('kook_dit')}</span></a>
   </div></header>
+  ${(()=>{const N=RECEPTEN.filter(r=>r.nieuw&&Date.now()-Date.parse(r.nieuw)<30*864e5).sort((a,b)=>b.nieuw.localeCompare(a.nieuw)).slice(0,6);return N.length?`<section class="band" style="background:var(--soft)"><div class="w"><h2>✨ ${T('nieuw_t')}</h2><p class="lead">${T('nieuw_p')}</p><div class="grid">${N.map(card).join('')}</div></div></section>`:''})()}
   <section class="band"><div class="w"><h2>⭐ ${T('fav_t')}</h2><p class="lead">${T('fav_p')}</p>
    <div class="grid">${['roti-kipfilet','linzensalade-rodekool','couscoussalade-daantje','fajitas','tacotubs','curry-gamba','zuurkoolstamp','pompoensoep-bas','harira','harira-vega'].map(id=>RECEPTEN.find(r=>r.id===id)).filter(Boolean).map(card).join('')}${['s-winter','s-kokos'].map(id=>(SMOOTHIES||[]).find(x=>x.id===id)).filter(Boolean).map(x=>`<a class="card" href="#smoothies"><div class="ph" style="background:var(--leaf);font-size:64px">🥤</div><div class="b"><div class="meta"><span>Smoothie</span></div><h3>${esc(x.t)}</h3></div></a>`).join('')}</div></div></section>
   <section class="band" style="background:var(--bg)"><div class="w">
@@ -168,13 +169,14 @@ function lijst(filter){
    <div class="chips" style="margin-bottom:22px"><a class="chip" style="text-decoration:none" href="#recepten" aria-pressed="${!filter}">${T('alles')}</a>${LANDEN.map(l=>`<a class="chip" style="text-decoration:none" href="#land-${l.id}" aria-pressed="${filter===l.id}">${esc(l.naam)}</a>`).join('')}</div>
    ${ls.map(l=>{const rs=RECEPTEN.filter(r=>r.land===l.id);return rs.length?`${L?'':`<h3 style="font-size:28px;margin:22px 0 4px">${esc(l.naam)}</h3>`}<p class="note" style="margin:0 0 12px">${esc(l.sub)}</p><div class="grid">${rs.map(card).join('')}</div>`:''}).join('')}
   </div></section>`;
+  if(filter==='gourmet'&&window.GOURMET){const G={...GOURMET,...((LANG!=='nl'&&PACK&&PACK.gm)||{})},h=app.querySelector('header.hero');if(h)h.insertAdjacentHTML('afterend',`<section class="band" style="padding-bottom:0"><div class="w" style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))"><div class="box"><h3>🔥 ${T('gm_regels')}</h3><ol style="margin:0;padding-inline-start:22px">${G.regels.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ol></div><div class="box" style="background:var(--soft)"><h3>⚖️ ${T('gm_pp')}</h3><p style="margin:0 0 14px">${esc(G.pp)}</p><h3>${T('gm_top')}</h3><ul style="margin:0">${G.top.map(id=>RECEPTEN.find(r=>r.id===id)).filter(Boolean).map(r=>`<li><a href="#r-${r.id}">${esc(r.t)}</a></li>`).join('')}</ul></div></div></section>`)}
   if(filter==='ma'){const h=app.querySelector('header.hero');if(h)h.insertAdjacentHTML('afterend',`<section class="band" style="padding-bottom:0"><div class="w"><div class="box"><h3>👩‍🍳 ${T('wendy_vertelt')}</h3><video src="v/harira-wendy.mp4" poster="v/harira-wendy.jpg" controls playsinline preload="metadata" style="max-height:70vh;width:100%;object-fit:contain;border-radius:12px;background:#000">${subs('harira-wendy')}</video><p style="margin:8px 0 0"><a href="#r-harira">→ Harira</a></p></div></div></section>`);voorlezers()}
   const z=$('#zoek');if(z){const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');z.oninput=()=>{const q=norm(z.value.trim());$('#zres').innerHTML=q.length<2?'':(RECEPTEN.filter(r=>norm([r.t,r.intro,r.van,(r.ing||[]).join(' ')].join(' ')).includes(q)).slice(0,12).map(card).join('')||`<p class="note">${T('zoek_niks')}</p>`)}}
 }
 
 /* ---------- HOEKEN ---------- */
 const CAMPER=['roti','roti-kipfilet','rijst','kipragout','tacotubs','huevos-rancheros','fajitas','sambal-wendy','pasta-tonijn','zuurkoolstamp','aardappeltjes','portobello','guacamole'];
-const SAUS=['sambal-wendy','harissa','toum','cowboy-candy','guacamole','o-citroen-ahorn-dressing','o-tahin-peterselie-dressing'];
+const SAUS=['g-saus-limoen-dille','g-saus-cranberry-mosterd','g-saus-groene-kruiden','sambal-wendy','harissa','toum','cowboy-candy','guacamole','o-citroen-ahorn-dressing','o-tahin-peterselie-dressing'];
 const hoekSet=id=>({saus:RECEPTEN.filter(r=>SAUS.includes(r.id)),otto:RECEPTEN.filter(r=>/Ottolenghi/.test(r.bron||'')),chefs:RECEPTEN.filter(r=>/Gordon Ramsay|Jamie Oliver/.test(r.bron||'')),tiktok:RECEPTEN.filter(r=>r.tiktok),camper:RECEPTEN.filter(r=>CAMPER.includes(r.id)),friends:RECEPTEN.filter(r=>r.van&&!/^(Wendy|Oma|Mama|Bonny|vriendin|vrienden|Instagram-inspiratie|Wendy's favoriet)$/.test(r.van)),vega:RECEPTEN.filter(r=>VEG.includes(r.id)||(r.id.startsWith('x-')&&r.land==='bak')),vegan:RECEPTEN.filter(r=>VEGAN.includes(r.id)),hf:RECEPTEN.filter(r=>HF.includes(r.id)||/zaden|koolhydraatarm|cracker|briks/i.test(r.t))}[id]||[]);
 function hoekTegels(){
   const TT=[...LANDEN.map(l=>({h:'#land-'+l.id,n:l.naam,s:l.sub,k:l.kleur,tx:l.tekst,c:RECEPTEN.filter(r=>r.land===l.id).length})),
@@ -227,7 +229,7 @@ function voorlezers(){if(!('speechSynthesis' in window))return;document.querySel
  b.onclick=async()=>{aan=!aan;b.textContent=aan?T('stop_lezen'):T('voorlezen');if(aan){if(!lijst.length)lijst=await cues(m[1]);klaar=new Set();v.muted=true;v.currentTime=0;speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(''));v.play().catch(()=>{})}else{speechSynthesis.cancel();v.muted=false}}})}
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 /* ---------- ÉÉN RECEPT ---------- */
-function fmt(q){if(q>=100)return String(Math.round(q/10)*10);if(q>=10)return String(Math.round(q/5)*5||Math.round(q));q=Math.round(q*4)/4;const w=Math.floor(q),f=q-w;const fr=[[.25,'¼'],[.33,'⅓'],[.5,'½'],[.67,'⅔'],[.75,'¾']].find(x=>Math.abs(x[0]-f)<.06);if(f<.06)return String(w||'');if(fr)return (w||'')+fr[1];return q.toFixed(1).replace('.',',')}
+function fmt(q){if(q>=10&&Math.abs(q-Math.round(q))<.01)return String(Math.round(q));if(q>=100)return String(Math.round(q/10)*10);if(q>=10)return String(Math.round(q/5)*5||Math.round(q));q=Math.round(q*4)/4;const w=Math.floor(q),f=q-w;const fr=[[.25,'¼'],[.33,'⅓'],[.5,'½'],[.67,'⅔'],[.75,'¾']].find(x=>Math.abs(x[0]-f)<.06);if(f<.06)return String(w||'');if(fr)return (w||'')+fr[1];return q.toFixed(1).replace('.',',')}
 function ingLine(s,k){let [q,u,n]=s.split('|');q=String(q||'').replace(/^(\d*)\s*([¼½¾⅓⅔])/,(m,w,f)=>String((+w||0)+{'¼':.25,'½':.5,'¾':.75,'⅓':1/3,'⅔':2/3}[f]));if(n===undefined)return esc(s);const num=parseFloat(String(q).replace(',','.'));const amt=isNaN(num)?'':fmt(num*k);const mv=isNaN(num)||u||num*k>1.01;const nm=n.replace(/([A-Za-zÀ-ÿ]+)\(([a-zà-ÿ]{1,5})\)/g,(m,b,e)=>mv?(e==='en'?b.replace(/([aeou])\1([^aeiou])$/,'$1$2'):b)+e:b);return `<b>${esc([amt,u].filter(Boolean).join(' '))}</b> ${esc(nm)}`}
 function recept(id){
   const r=byId(id);if(r&&!r.gear)r.gear=[];if(!r){lijst();return}
@@ -299,10 +301,10 @@ window.KKT=()=>({dietOK,DIET,DIETS,kkIndex,R:RECEPTEN,KK:KOELKAST,KKIDX});functi
 const kkText=x=>(KKTXT[x.id]||'')+' · '+(x.ing||[]).map(i=>String(i).split('|')[2]||'').join(' · ').toLowerCase();
 function koelkast(){
   let sel=new Set();
-  app.innerHTML=`<section class="band" style="background:var(--sun);color:#2a1a0c"><div class="w">
+  app.innerHTML=`<section class="band kkp" style="background:#0f7564;color:#fff"><div class="w">
    <h2>${T('kk_t')}</h2><p style="margin:0 0 14px;max-width:44em">${T('kk_p')}</p>
    <input id="zk" type="search" aria-label="${T('kk_typ')}" placeholder="${T('kk_typ')}" style="width:100%;max-width:420px;min-height:46px;border-radius:99px;border:0;padding:0 18px;margin-bottom:12px">
-   <details id="dt" style="background:#fff;border-radius:18px;padding:12px 16px;margin:0 0 14px"><summary style="font-weight:800;cursor:pointer">🍽️ ${T('kk_dieet')} <span id="dtn"></span></summary>
+   <details id="dt" style="background:#fff;color:#2a1a0c;border-radius:18px;padding:12px 16px;margin:0 0 14px"><summary style="font-weight:800;cursor:pointer">🍽️ ${T('kk_dieet')} <span id="dtn"></span></summary>
     <p class="note" style="margin:8px 0">${T('kk_dieet_p')}</p><div class="chips" id="dchips"></div>
     <p style="margin:12px 0 4px;font-weight:800">🚫 ${T('kk_niet')}</p><p class="note" style="margin:0 0 8px">${T('kk_niet_p')}</p><div class="chips" id="nchips"></div>
     <p class="note" style="margin:10px 0 0">⚠️ ${T('kk_allergie')}</p></details>
@@ -334,7 +336,7 @@ function koelkast(){
     document.getElementById('ws')?.remove();if(B.length>3)$('#kres2').insertAdjacentHTML('afterend',`<p id="ws" style="margin:14px 0 0"><button class="btn sm" id="wsb">🔄 ${T('kk_wissel_s')}</button></p>`);
     const g=$('#wgb');if(g)g.onclick=()=>{offG+=3;res();$('#kres').scrollIntoView({behavior:'smooth',block:'start'})};const w=$('#wsb');if(w)w.onclick=()=>{offS+=3;res()};
   };
-  $('#kchips').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);offG=0;offS=0;$('#zk').value='';chips();res()};
+  $('#kchips').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;if(!sel.has(t)&&t.startsWith('q:')){const w=t.slice(2).toLowerCase().replace(/[^a-zà-ÿ\u0600-\u06ff \-]/g,'').trim().slice(0,30);if(w.length>1)try{GCE('ingredient-mist-'+w.replace(/ +/g,'-'),'Ingrediënt gezocht maar niet in de lijst: '+w)}catch(e){}}sel.has(t)?sel.delete(t):sel.add(t);offG=0;offS=0;$('#zk').value='';chips();res()};
   $('#dchips').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const k=b.dataset.d;ds.has(k)?ds.delete(k):ds.add(k);store.set('dieet',[...ds]);offG=0;dchips();res()};
   $('#nchips').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const k=b.dataset.n;nl.has(k)?nl.delete(k):nl.add(k);store.set('nietlust',[...nl]);offG=0;dchips();res()};dchips();
   $('#zk').oninput=chips;$('#wis').onclick=()=>{sel.clear();chips();res()};chips();res();
