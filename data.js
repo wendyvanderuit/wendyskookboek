@@ -138,7 +138,7 @@ window.RECEPTEN = [
   id:"sambal-wendy", t:"Wendy's geroosterde Madame Jeanette-sambal", land:"sr", van:"Wendy", p:1, tijd:"40 min", prijs:1, video:true, eenheid:"potje",
   intro:"Pittige saus van geroosterde tomaatjes en gele pepertjes. 'Zo lekker!'",
   tags:["tomaat","peper","knoflook","citroen"],
-  ing:["250|g|zachte cherrytomaatjes (rood en geel)","3||Madame Jeanette of gele peper(s)","1||groene peper(s)","3||teentje(s) knoflook","0,25||ui(en)","3|el|zonnebloemolie (of de olie van gemarineerde kip)","||suiker (snufje)","||balsamico (scheutje)","||gewone azijn (scheutje)","||kip- en runderbouillon (beetje)","||Maggi (beetje)","||ketchup (een druppeltje)","||vissaus (een paar druppels)","2|cm|verse gember (optioneel)","0,5|bos|verse koriander (optioneel)","||zout naar smaak"],
+  ing:["250|g|zachte cherrytomaatjes (rood en geel)","3||Madame Jeanette of gele peper(s)","1||groene peper(s)","3||teentje(s) knoflook","0,25||ui(en)","3|el|zonnebloemolie (of de olie van gemarineerde kip)","||suiker (snufje)","||balsamico (scheutje)","||gewone azijn (scheutje)","||kip- en runderbouillon (beetje)","||Maggi (beetje)","||ketchup (een druppeltje)","||vissaus (een paar druppels)","2|cm|verse gember (optioneel)","0,5|bos|verse koriander (optioneel)","||rawit: kleine, hele pittige pepertjes (optioneel, voor extra pit)","||zout naar smaak"],
   gear:["airfryer (of oven met ovenschaal en bakpapier)","vijzel of staafmixer"],
   steps:[
     ["Verwarm de oven voor op 200 °C, of gebruik de airfryer zoals Wendy.",""],
