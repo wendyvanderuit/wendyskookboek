@@ -44,6 +44,7 @@ html,body{overflow-x:hidden}.skip{position:absolute;top:-60px;inset-inline-start
 <a href="#home" data-i18n="nav_home">Home</a><a href="#koelkast" data-i18n="nav_kk">Wat heb ik?</a><a href="#recepten" data-i18n="nav_hoeken">Recepten</a><a href="#smoothies" data-i18n="nav_smoothies">Smoothies</a><a href="#hoek-otto" data-i18n="nav_otto">Ottolenghi</a><a href="#gezond" data-i18n="nav_gezond">Gezond</a><a href="#verhaal" data-i18n="nav_verhaal">Verhaal</a>
 </div><label for="taal" style="flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;font-weight:800;font-size:13px;line-height:1;cursor:pointer"><span id="taal_lbl" dir="ltr">🌍 Taal / Language</span><select id="taal" aria-label="Taal / Language" style="flex:none;min-height:42px;border-radius:99px;border:0;padding:0 10px;font-weight:800;background:#fff;color:#b8321e"><option value="nl">🇳🇱 NL</option><option value="en">🇬🇧 EN</option><option value="ar">🌐 AR</option><option value="es">🇪🇸 ES</option><option value="it">🇮🇹 IT</option><option value="de">🇩🇪 DE</option><option value="fr">🇫🇷 FR</option></select></label></div></nav>
 
+<form name="beoordeling" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="recept"><input name="sterren"><input name="moeite"><textarea name="tekst"></textarea><input name="naam"><input name="taal"><input name="bot-field"></form>
 <main id="app"><p class="w" style="padding:40px 18px">Even laden…</p></main>
 
 <style>
@@ -96,6 +97,7 @@ footer h3{font-size:22px;margin-bottom:6px}footer p,footer li{font-size:15px;mar
 <script src="otto-rec-2.js" onerror="0"></script>
 <script>(window.OTTOREC||[]).forEach(r=>{if(!RECEPTEN.some(x=>x.id===r.id))RECEPTEN.push(r)});</script>
 <script src="stappen.js" onerror="0"></script>
+<script src="reviews.js" onerror="0"></script>
 <script>Object.entries(window.STAPPEN||{}).forEach(([id,e])=>{const r=RECEPTEN.find(x=>x.id===id);if(!r)return;r.steps=e.s.length===r.steps.length?r.steps.map((s,i)=>[e.s[i]!=null?e.s[i]:s[0],...s.slice(1)]):e.s.map(t=>[t,'']);if(e.ing)r.ing=e.ing;if(e.tip)r.tip=e.tip;if(e.meta)Object.assign(r,e.meta)});</script>
 <script>
 {
@@ -192,6 +194,33 @@ function hoek(id){
 const VROUW=/samantha|karen|moira|tessa|serena|kate|ellen|claire|flo|anna|petra|helena|marie|amélie|amelie|audrey|aurélie|alice|federica|paola|elsa|mónica|monica|paulina|marisol|laila|mariam|hoda|zira|female|vrouw|femme/i;
 function stemVoor(){const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(LANG));return vs.find(v=>VROUW.test(v.name))||vs[0]||null}
 async function cues(n){try{const t=await fetch(`v/${n}.${SUBLANG[LANG]?LANG:'nl'}.vtt`).then(r=>r.ok?r.text():'');const ts=x=>{const p=x.trim().split(':').map(parseFloat);return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]};return t.split(/\n\n+/).map(b=>{const L=b.split('\n');const i=L.findIndex(l=>l.includes('-->'));if(i<0)return null;const [a,e]=L[i].split('-->');return {s:ts(a),e:ts(e.split(' ')[1]||e),t:L.slice(i+1).join(' ').replace(/<[^>]+>/g,'').replace(/\[[^\]]*\]/g,'').trim()}}).filter(c=>c&&c.t)}catch(e){return[]}}
+function beoordeling(r){const el=$('#beoord');if(!el)return;const L=(window.REVIEWS||{})[r.id]||[];const st=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+ const gem=L.length>=3?(L.reduce((a,x)=>a+x.s,0)/L.length).toLocaleString(LANG==='ar'?'ar':LANG,{maximumFractionDigits:1}):null;
+ const item=x=>`<div class="box" style="padding:12px 14px"><div style="color:#e0a100;font-size:20px" aria-label="${x.s}/5">${st(x.s)}</div>${x.m?`<span class="pill">${T('bo_'+x.m)}</span>`:''}${x.t?`<p style="margin:6px 0 0" dir="auto">${esc(x.t)}</p>`:''}<p class="note" style="margin:4px 0 0">— ${esc(x.n||T('bo_anoniem'))}</p></div>`;
+ const nieuw=[...L].reverse();
+ el.innerHTML=`<div class="w"><h2>⭐ ${T('bo_t')}</h2>
+ <p style="margin:0 0 12px">${gem?`<b style="font-size:22px">${gem} ★</b> (${L.length})`:L.length?'':T('bo_nog')}</p>
+ <div style="display:grid;gap:10px;margin-bottom:18px">${nieuw.slice(0,3).map(item).join('')}${nieuw.length>3?`<details><summary style="cursor:pointer;min-height:44px;font-weight:700">${T('bo_meer')} (${nieuw.length-3})</summary><div style="display:grid;gap:10px">${nieuw.slice(3).map(item).join('')}</div></details>`:''}</div>
+ <form id="bform" class="box" style="display:grid;gap:12px">
+  <b>${T('bo_vraag')}</b>
+  <div id="bster" role="radiogroup" aria-label="${T('bo_vraag')}" style="display:flex;gap:4px">${[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" aria-label="${i}/5" style="font-size:36px;background:none;border:0;cursor:pointer;color:#c9b38a;min-width:44px;min-height:44px;padding:0">☆</button>`).join('')}</div>
+  <div id="brest" hidden style="display:grid;gap:12px">
+   <div><span class="note">${T('bo_moeite')}</span><div id="bmoei" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${['makkelijk','gingwel','lastig'].map(m=>`<button type="button" class="chip" data-m="${m}" style="min-height:44px;padding:6px 14px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer">${T('bo_'+m)}</button>`).join('')}</div></div>
+   <label>${T('bo_tip')}<textarea id="btekst" maxlength="500" rows="3" dir="auto" style="width:100%;margin-top:4px;font:inherit;padding:8px;border-radius:10px;border:2px solid var(--line)"></textarea></label>
+   <label>${T('bo_naam')}<input id="bnaam" maxlength="30" autocomplete="given-name" dir="auto" style="width:100%;margin-top:4px;font:inherit;padding:8px;border-radius:10px;border:2px solid var(--line)"></label>
+   <p hidden><label>Niet invullen <input name="bot-field" id="bbot"></label></p>
+   <button class="btn" type="submit">${T('bo_stuur')}</button>
+   <p class="note" style="margin:0">${T('bo_privacy')}</p>
+  </div>
+  <p id="bmsg" role="status" style="margin:0;font-weight:700"></p>
+ </form></div>`;
+ let S=0,M='';const kleur=()=>el.querySelectorAll('#bster button').forEach(b=>{const on=+b.dataset.s<=S;b.textContent=on?'★':'☆';b.style.color=on?'#e0a100':'#c9b38a';b.setAttribute('aria-pressed',on&&+b.dataset.s===S)});
+ el.querySelectorAll('#bster button').forEach(b=>b.onclick=()=>{S=+b.dataset.s;kleur();$('#brest').hidden=false});
+ el.querySelectorAll('#bmoei button').forEach(b=>b.onclick=()=>{M=M===b.dataset.m?'':b.dataset.m;el.querySelectorAll('#bmoei button').forEach(x=>{const on=x.dataset.m===M;x.style.background=on?'var(--leaf)':'#fff';x.style.color=on?'#fff':'inherit'})});
+ $('#bform').onsubmit=e=>{e.preventDefault();if(!S){$('#bmsg').textContent=T('bo_kies');return}
+  const d=new URLSearchParams({'form-name':'beoordeling',recept:r.id,sterren:S,moeite:M,tekst:$('#btekst').value.trim(),naam:$('#bnaam').value.trim(),taal:LANG,'bot-field':$('#bbot').value});
+  $('#bmsg').textContent='…';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()}).then(x=>{if(!x.ok)throw 0;$('#brest').hidden=true;$('#bster').style.pointerEvents='none';$('#bmsg').textContent=T('bo_dank');try{GCE('beoordeling-'+r.id+'-'+S,'Beoordeling '+S+' sterren')}catch(e){}}).catch(()=>$('#bmsg').textContent=T('bo_fout'))};
+}
 function voorlezers(){if(!('speechSynthesis' in window))return;document.querySelectorAll('#app video').forEach(v=>{const m=(v.getAttribute('src')||'').match(/v\/([a-z0-9-]+)\.mp4/);if(!m||!SUBS.has(m[1])||v.dataset.vl)return;v.dataset.vl=1;const b=document.createElement('button');b.className='btn sm';b.style.margin='8px 0';b.textContent=T('voorlezen');v.insertAdjacentElement('afterend',b);let aan=false,lijst=[],klaar=new Set();
  const tik=()=>{if(!aan)return;const t=v.currentTime;const c=lijst.find((c,i)=>t>=c.s&&t<c.e+.3&&!klaar.has(i));if(c){const i=lijst.indexOf(c);klaar.add(i);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c.t);u.lang=VOICE[LANG]||'nl-NL';const s=stemVoor();if(s)u.voice=s;u.rate=1.02;u.pitch=1.05;speechSynthesis.speak(u)}};
  v.addEventListener('timeupdate',tik);v.addEventListener('seeked',()=>{klaar=new Set(lijst.map((c,i)=>c.e<v.currentTime?i:-1).filter(i=>i>=0))});
@@ -233,10 +262,11 @@ function recept(id){
    ${r.tip?`<div class="box" style="background:var(--soft)"><h3>${T('tip')}</h3><p style="margin:0">${esc(r.tip)}</p></div>`:''}
    ${KAART.has(r.id)?`<div class="box" style="grid-column:1/-1"><h3>${T('kaart')}</h3><p class="note" style="margin:0 0 10px">${T('kaart_note')}</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"><img src="k/${r.id}-1.jpg" alt="Voorkant receptkaart ${esc(r.t)}" style="width:100%;border-radius:12px"><img src="k/${r.id}-2.jpg" alt="Achterkant receptkaart ${esc(r.t)}" style="width:100%;border-radius:12px"></div></div>`:''}
    ${r.check&&r.check.length&&/nagekeken/.test(location.search)?`<div class="box"><h3>${T('check')}</h3><ul>${r.check.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`:''}
-  </div></section>`;
+  </div></section>
+  <section class="band" id="beoord"></section>`;
   const draw=()=>{const k=n/r.p;$('#np').textContent=n+' '+(r.eenheid||(n===1?T('persoon'):T('personen')));$('#ing').innerHTML=r.ing.map(s=>`<li>${ingLine(s,k)}</li>`).join('')};
   $('#kook').onclick=()=>kookmodus(r,n);
-  $('#min').onclick=()=>{if(n>1){n--;draw()}};$('#plus').onclick=()=>{n++;draw()};draw();voorlezers();
+  $('#min').onclick=()=>{if(n>1){n--;draw()}};$('#plus').onclick=()=>{n++;draw()};draw();voorlezers();beoordeling(r);
   $('#copy').onclick=()=>{const t=r.t+' ('+$('#np').textContent+')\n'+[...$('#ing').children].map(li=>'- '+li.textContent).join('\n');navigator.clipboard.writeText(t).then(()=>$('#cmsg').textContent=T('gekopieerd')).catch(()=>$('#cmsg').textContent='Kopiëren lukt hier niet.')};
   const ld=document.createElement('script');ld.type='application/ld+json';ld.id='ld';ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Recipe",name:r.t,description:r.intro,author:{"@type":"Person",name:r.van||'Wendy'},recipeYield:r.p+' porties',recipeCuisine:l.naam,recipeIngredient:r.ing.map(s=>s.replace(/\|/g,' ').trim()),recipeInstructions:r.steps.map(s=>({"@type":"HowToStep",text:s[0]}))});document.getElementById('ld')?.remove();document.head.appendChild(ld);
   scrollTo(0,0);
