@@ -6,7 +6,7 @@
 <title>Wendy's Kookboek</title>
 <meta name="claude:search" content="Een gratis kookboek-website met recepten uit Tunesië, Marokko, Suriname, Mexico en Indonesië, waarin je bij elke stap een kort filmpje ziet. Je kiest wat je in huis hebt en krijgt drie gerechten of smoothies voorgesteld, met smoothies per seizoen en een gezondheidsdeel in levels over bloedsuiker, bloeddruk, overgang en gewrichten. Lijkt op een kookvideo-app of receptenblog.">
 <meta name="description" content="Wendy's Kookboek: Mama's Tunesische recepten en recepten van vrienden en familie, met filmpjes. Gratis, in 7 talen. Kies wat je in huis hebt en krijg 3 gerechten. Smoothies per seizoen en gezond eten in levels.">
-<meta name="theme-color" content="#b8321e"><meta name="apple-mobile-web-app-title" content="Kookboek"><meta property="og:title" content="Wendy's Kookboek">
+<meta name="theme-color" content="#0f7564"><meta name="apple-mobile-web-app-title" content="Kookboek"><meta property="og:title" content="Wendy's Kookboek">
 <meta property="og:description" content="Mama's Tunesische recepten en recepten van vrienden en familie, met filmpjes. Gratis, in 7 talen.">
 <meta property="og:image" content="https://wendyskookboek.nl/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://wendyskookboek.nl/"><meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://wendyskookboek.nl/"><link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,7 @@ footer{padding-bottom:90px!important}</style>
 <body>
 
 <style>
-.top{background:#962817;color:#fff;position:sticky;top:0;z-index:5}
+.top{background:#0f7564;color:#fff;position:sticky;top:0;z-index:5}
 .top .w{display:flex;align-items:center;gap:6px;padding-block:8px}
 .logo{font:800 22px "Baloo 2",sans-serif;text-decoration:none;margin-inline-end:auto;white-space:nowrap}
 .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
@@ -98,7 +98,9 @@ footer h3{font-size:22px;margin-bottom:6px}footer p,footer li{font-size:15px;mar
 <script>(window.OTTOREC||[]).forEach(r=>{if(!RECEPTEN.some(x=>x.id===r.id))RECEPTEN.push(r)});</script>
 <script src="stappen.js" onerror="0"></script>
 <script src="reviews.js" onerror="0"></script>
-<script>Object.entries(window.STAPPEN||{}).forEach(([id,e])=>{const r=RECEPTEN.find(x=>x.id===id);if(!r)return;r.steps=e.s.length===r.steps.length?r.steps.map((s,i)=>[e.s[i]!=null?e.s[i]:s[0],...s.slice(1)]):e.s.map(t=>[t,'']);if(e.ing)r.ing=e.ing;if(e.tip)r.tip=e.tip;if(e.meta)Object.assign(r,e.meta)});</script>
+<script>
+(()=>{try{const q=new URLSearchParams(location.search).get('r');if(q)history.replaceState(null,'',location.pathname+'#r-'+q)}catch(e){}})();
+Object.entries(window.STAPPEN||{}).forEach(([id,e])=>{const r=RECEPTEN.find(x=>x.id===id);if(!r)return;r.steps=e.s.length===r.steps.length?r.steps.map((s,i)=>[e.s[i]!=null?e.s[i]:s[0],...s.slice(1)]):e.s.map(t=>[t,'']);if(e.ing)r.ing=e.ing;if(e.tip)r.tip=e.tip;if(e.meta)Object.assign(r,e.meta)});</script>
 <script>
 {
 const $=s=>document.querySelector(s), app=$('#app');
