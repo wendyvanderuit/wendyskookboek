@@ -446,8 +446,8 @@ function schaalStap(t,k,r){if(k===1||!t)return t;
  const IW=new Set();r.ing.forEach(x=>{const n=(String(x).split('|')[2]||x).toLowerCase().replace(/\((\p{L}+)\)/gu,'$1');n.split(/[^a-zà-ÿœ\u0600-\u06ff]+/).forEach(w=>{if(w.length>=4)IW.add(w.slice(0,4))})});
  const val=x=>{x=String(x);const m=x.match(/^(\d*)\s*([¼½¾⅓⅔])$/);if(m)return(+m[1]||0)+{'¼':.25,'½':.5,'¾':.75,'⅓':1/3,'⅔':2/3}[m[2]];return parseFloat(x.replace(',','.'))};
  return t.replace(/(\d+(?:[.,]\d+)?|\d*[¼½¾⅓⅔])(?:(\s*[–-]\s*)(\d+(?:[.,]\d+)?))?(?=\s*([^\s\d(),.;:]+)(?:\s+([^\s\d(),.;:]+))?)/g,(m,a,sep,b,w1,w2)=>{
-  if(!w1||NO.test(w1))return m;const isU=U.test(w1)&&!/^(tenen|teentjes?|eieren|ei|stuks?|eggs?|cloves?|Eier|Ei|Zehen|huevos?|dientes|œufs?|oeufs?|gousses?|uova|uovo|spicchi|بيض|بيضات|فص|فصوص|snuf(je)?|pinch|Prise|pizca|pincée|pizzico|رشة)$/i.test(w1);const ok=U.test(w1)||[w1,w2].some(w=>w&&w.length>=4&&IW.has(w.toLowerCase().slice(0,4)));if(!ok)return m;
-  const f=x=>{const v=val(x);if(isNaN(v))return x;return fmt(isU?v*k:Math.max(1,Math.round(v*k*2)/2))};return f(a)+(b?sep+f(b):'')})}
+  if(!w1||(NO.test(w1)&&!(/^stuk/i.test(w1)&&w2&&IW.has(w2.toLowerCase().slice(0,4)))))return m;const isU=U.test(w1)&&!/^(tenen|teentjes?|eieren|ei|stuks?|eggs?|cloves?|Eier|Ei|Zehen|huevos?|dientes|œufs?|oeufs?|gousses?|uova|uovo|spicchi|بيض|بيضات|فص|فصوص|snuf(je)?|pinch|Prise|pizca|pincée|pizzico|رشة)$/i.test(w1);const ok=U.test(w1)||[w1,w2].some(w=>w&&w.length>=4&&IW.has(w.toLowerCase().slice(0,4)));if(!ok)return m;
+  const f=x=>{const v=val(x);if(isNaN(v))return x;return fmt(isU?v*k:Math.max(Math.min(1,v),Math.round(v*k*2)/2))};return f(a)+(b?sep+f(b):'')})}
 function kookmodus(r,n){
   const k=n/r.p;
   const stappen=[{t:T('km_klaar'),lijst:r.ing.map(s=>ingLine(s,k)),v:''},...r.steps.map(s=>({t:schaalStap(s[0],k,r),v:s[1]})),{t:T('km_eet')+(r.tip?' Tip: '+r.tip:''),v:'',eind:true}];
