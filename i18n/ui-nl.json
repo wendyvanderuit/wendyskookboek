@@ -140,5 +140,18 @@
  "vh_p3": "\"Gerechten waar een naam achter staat, van mezelf, mijn vrienden of familie, die heb ik uitvoerig geproefd en daar heb ik ontzettend van genoten.\" Nu kookt ze op twee pitten in haar camper, en filmt ze het, zodat jij kunt meekijken.",
  "vh_p4": "\"Eten met je geliefden, familie, vrienden en je hebt een heel bijzonder feest. Daarom stond de deur altijd open voor iedereen die aan wilde schuiven.\"",
  "vh_p5": "Vrienden, collega's en familie die hun lievelingsrecept gaven.",
- "ft_tel": "We tellen bezoeken anoniem met GoatCounter, zonder cookies."
+ "ft_tel": "We tellen bezoeken anoniem met GoatCounter, zonder cookies.",
+ "kk_dieet": "Mijn voorkeuren en allergieën",
+ "kk_dieet_p": "Tik aan wat voor jou geldt. Dan krijg je alleen gerechten die daarbij passen. Je keuze wordt onthouden op dit apparaat.",
+ "kk_niet": "Lust ik niet",
+ "kk_niet_p": "Tik aan wat je niet lust. Gerechten waar dat in zit, krijg je niet meer te zien.",
+ "kk_allergie": "Allergie? We filteren op de ingrediënten in het recept, maar controleer altijd zelf het etiket van wat je koopt (bijvoorbeeld bouillonblokjes en sauzen).",
+ "dt_vega": "Vegetarisch",
+ "dt_vegan": "Veganistisch",
+ "dt_halal": "Halal (geen varken, geen alcohol)",
+ "dt_gluten": "Zonder gluten",
+ "dt_ei": "Zonder ei",
+ "dt_noten": "Zonder noten en pinda's",
+ "dt_melk": "Zonder melk (lactose)",
+ "dt_vis": "Zonder vis en schaaldieren"
 }

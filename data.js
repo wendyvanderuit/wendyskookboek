@@ -1980,6 +1980,7 @@ window.HOEKEN = [
   {id:"tiktok", naam:"TikTok-recepten", sub:"Uit korte kookvideo's", kleur:"#1f1f2e", intro:"Recepten die Wendy zag in korte kookvideo's en zelf wil maken. In eigen woorden opgeschreven, met grammen en ingrediënten uit de Nederlandse supermarkt. Bij elk recept staat wie het bedacht heeft."},
   {id:"otto", naam:"Ottolenghi", sub:"Midden-Oosterse smaken", kleur:"#2c3e50", intro:"Recepten van Yotam Ottolenghi, in Wendy's eigen woorden opgeschreven. Bij elk recept staat de link naar zijn eigen site."},
   {id:"chefs", naam:"Gordon & Jamie", sub:"Recepten van bekende chefs", kleur:"#5a3e2b", intro:"Favorieten van Gordon Ramsay en Jamie Oliver, in Wendy's eigen woorden opgeschreven, met de chef erbij genoemd."},
+  {id:"saus", naam:"Sausjes", sub:"Dips, dressings en sambal", kleur:"#c0392b", intro:"Sausjes, dips en dressings om bij je eten te zetten: van Wendy's eigen sambal tot toum en cowboy candy."},
   {id:"vega", naam:"Vega", sub:"Zonder vlees of vis", kleur:"#1e7a46", intro:"Vegetarische recepten. Tip: gebruik groentebouillon in plaats van kippen- of runderbouillon."},
   {id:"vegan", naam:"Vegan", sub:"Helemaal plantaardig", kleur:"#0f7564", intro:"Zonder vlees, vis, ei of zuivel. Check je bouillonblokje: kies een plantaardige."},
   {id:"hf", naam:"Rustige bloedsuiker", sub:"Weinig snelle koolhydraten", kleur:"#8e44ad", intro:"Onbewerkt, veel groente, peulvruchten en eiwit, weinig snelle koolhydraten. Lees bij Gezond leven (level 1) hoe het werkt."}
