@@ -311,7 +311,7 @@ const DIETS=[['vega','🥕'],['vegan','🌱'],['halal','☪️'],['gluten','🌾
 function dietOK(r,ds){const f=DIET[r.id]||[];const h=k=>f.includes(k);for(const d of ds){
  if(d==='vega'&&(h('vlees')||h('vis')))return false;
  if(d==='vegan'&&(h('vlees')||h('vis')||h('dier')))return false;
- if(d==='halal'&&h('nothalal')&&!(LANG==='ar'&&VVNL[r.id]))return false;
+ if(d==='halal'&&h('nothalal')&&!r.halalok&&!(LANG==='ar'&&VVNL[r.id]))return false;
  if(d==='gluten'&&h('gluten'))return false;
  if(d==='ei'&&h('ei'))return false;
  if(d==='noten'&&h('noten'))return false;
