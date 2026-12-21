@@ -154,7 +154,7 @@ function home(){
   const top=RECEPTEN.filter(r=>r.top);
   app.innerHTML=`
   <header class="hero"><div class="w">
-   <div><h1>${T('hero_t')}</h1><p style="font-size:20px;font-weight:800;margin:0 0 4px">${T('hero_sub1')}</p><p style="margin:0 0 12px;font-weight:700">${T('hero_sub2')} <a href="#koelkast" style="color:inherit">${T('hero_sub2_link')}</a>.</p>
+   <div><h1>${T('hero_t')}</h1><p style="font-size:20px;font-weight:800;margin:0 0 14px">${T('hero_sub1')}</p>
    <a href="#koelkast" style="display:block;margin:0 0 18px;background:#fff;color:#2a1a0c;border-radius:22px;padding:18px 22px;text-decoration:none;box-shadow:0 8px 20px #0002;border:3px solid #0f7564"><b style="font-size:21px">🥕🧅🍗 ${T('promo_t')}</b><br><span>${T('promo_p')}</span></a>
    ${T('hero_p').split('\n\n').map(x=>`<p>${x}</p>`+(x.includes('❤️')?`<p style="font-style:italic;margin:26px 0 30px;opacity:.92">${T('gratis')}</p>`:'')).join('')}
    <p style="font-weight:700">🥩🐟 ${T('halal')}</p>${LANG==='ar'?`<p style="font-weight:700">${T('geen_varken')}</p>`:''}
