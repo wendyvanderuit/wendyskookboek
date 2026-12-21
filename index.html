@@ -108,7 +108,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const land=id=>LANDEN.find(l=>l.id===id)||{naam:'',kleur:'#999'};
 const byId=id=>RECEPTEN.find(r=>r.id===id);
 const sm=id=>SMOOTHIES.find(s=>s.id===id);
-const VIDS=new Set(['rijst','kipragout','camper1','camper2','camper3','camper4','camper5','rotikip','sambal','kipgaar','faj1','faj2','faj3','faj4','gamba','zk1','zk2','zk3','zk4','tonijn','porto','aard1','aard2','smoothie','cocktail']);
+const VIDS=new Set(['rijst','kipragout','camper1','camper2','camper3','camper4','camper5','rotikip','sambal','kipgaar','faj1','faj2','faj3','gamba','zk1','zk2','zk3','zk4','tonijn','porto','aard1','aard2','smoothie']);
 const KAART=new Set(['ezja','rode-batata','gele-batata','roti','couscous-mama','harira','brik']);
 let ILLU=new Set();fetch('i/list.json').then(r=>r.ok?r.json():[]).then(j=>{ILLU=new Set(j);if(j.length&&ORIG)route()}).catch(()=>{});
 const PROD={masala:['p/prod-masala.jpg','Faja Lobi Roti Kip Masala'],trafasie:['p/prod-trafasie.jpg','Faja Lobi Nasi Trafasie Speciaal'],balsamico:['p/prod-balsamico.jpg','Balsamicocrème met sinaasappel']};
@@ -504,7 +504,7 @@ async function laadExtra(){
 /* ---------- TALEN ---------- */
 let LANG=store.get('taal','nl'),PACK=null,UI={},UI_NL={};
 /* ---------- ONDERTITELS (v/<naam>.<taal>.vtt) ---------- */
-const SUBS=new Set(["harira-wendy","aard1", "aard2", "camper1", "camper2", "camper3", "camper4", "camper5", "cocktail", "faj1", "faj2", "faj3", "faj4", "gamba", "rotikip", "kipgaar", "kipragout", "porto", "rijst", "sambal", "smoothie", "tonijn", "zk1", "zk2", "zk3", "zk4"]);
+const SUBS=new Set(["harira-wendy","aard1", "aard2", "camper1", "camper2", "camper3", "camper4", "camper5", "faj1", "faj2", "faj3", "gamba", "rotikip", "kipgaar", "kipragout", "porto", "rijst", "sambal", "smoothie", "tonijn", "zk1", "zk2", "zk3", "zk4"]);
 const SUBLANG={nl:'Nederlands',en:'English',it:'Italiano',es:'Español',de:'Deutsch',fr:'Français',ar:'العربية'};
 function subs(n,def=true){if(!SUBS.has(n))return'';const cur=SUBLANG[LANG]?LANG:'nl';return Object.keys(SUBLANG).map(l=>`<track kind="subtitles" src="v/${n}.${l}.vtt" srclang="${l}" label="${SUBLANG[l]}"${def&&l===cur?' default':''}>`).join('')}
 const VOICE={nl:'nl-NL',en:'en-GB',ar:'ar-SA',es:'es-ES',de:'de-DE',fr:'fr-FR',it:'it-IT'};
