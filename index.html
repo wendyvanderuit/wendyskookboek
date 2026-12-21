@@ -208,9 +208,9 @@ function hoekTegels(){
   return `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))">${TT.map(t=>`<a href="${t.h}" style="text-decoration:none;background:${t.k};color:${t.tx||'#fff'};border-radius:18px;padding:14px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between"><b style="font:800 clamp(18px,5vw,22px)/1.05 'Baloo 2',sans-serif;overflow-wrap:anywhere;hyphens:auto">${esc(t.n)}</b><span style="font-size:14px;opacity:.92">${esc(t.s)} · ${t.c}</span></a>`).join('')}</div>`;
 }
 function namenVan(v){return String(v||'').split(/\s*(?:,|&|\ben\b|\band\b)\s*/i).map(x=>x.trim()).filter(Boolean)}
-function kok(naam){naam=decodeURIComponent(naam);const rs=RECEPTEN.filter(r=>namenVan(r.van).some(n=>n.toLowerCase()===naam.toLowerCase()));
-  app.innerHTML=`<header class="hero"><div class="w" style="grid-template-columns:1fr"><div><p style="margin:0;font-weight:800"><a href="#recepten" style="color:inherit">${T('terug_hoeken')}</a></p><h1>👩‍🍳 ${T('kok_t')} ${esc(naam)}</h1><p>${rs.length} ${T('kok_p')}</p></div></div></header>
-  <section class="band"><div class="w"><div class="grid">${rs.map(card).join('')}</div></div></section>`;}
+function kok(naam){naam=decodeURIComponent(naam);const rs=RECEPTEN.filter(r=>namenVan(r.van).some(n=>n.toLowerCase()===naam.toLowerCase()));const nre=naam.toLowerCase()==='fleur'?/receptenmaker|fleur/i:new RegExp('\\b'+naam.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');const BR=(window.OVERIG||[]).filter(x=>x.type==='bron'&&nre.test(x.bron||''));const tot=rs.length+BR.length;
+  app.innerHTML=`<header class="hero"><div class="w" style="grid-template-columns:1fr"><div><p style="margin:0;font-weight:800"><a href="#recepten" style="color:inherit">${T('terug_hoeken')}</a></p><h1>👩‍🍳 ${T('kok_t')} ${esc(naam)}</h1><p>${tot} ${T('kok_p')}</p></div></div></header>
+  ${rs.length?`<section class="band"><div class="w"><div class="grid">${rs.map(card).join('')}</div></div></section>`:''}${BR.length?`<section class="band" style="background:var(--soft)"><div class="w"><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">${BR.map(bronKaart).join('')}</div></div></section>`:''}`;}
 function hoek(id){
   const H=HOEKEN.find(x=>x.id===id);if(!H)return lijst();const rs=hoekSet(id);
   app.innerHTML=`<header class="hero" style="background:${H.kleur};color:#fff"><div class="w" style="grid-template-columns:1fr"><div><p style="margin:0;font-weight:800"><a href="#recepten" style="color:inherit">${T('terug_hoeken')}</a></p><h1>${esc(H.naam)}</h1><p style="max-width:44em">${esc(H.intro)}</p></div></div></header>
@@ -461,9 +461,10 @@ function kookmodus(r,n){
 
 
 /* ---------- INSPIRATIE (Ottolenghi & andere koks) ---------- */
+function bronKaart(x){return (x=>`<article class="box" style="display:flex;flex-direction:column;gap:6px"><h3>${esc(x.t)}</h3>${x.orig?`<p class="note" style="margin:0">${esc(x.orig)}</p>`:''}<p style="margin:0">${esc(x.kort)}</p>${(x.hoofd||[]).length?`<p style="margin:0" class="note"><b>${T('hoofding')}</b> ${x.hoofd.map(esc).join(', ')}</p>`:''}<div class="meta">${x.bron?`<span class="pill">${esc(x.bron)}</span>`:''}${x.boek?`<span class="pill">${esc(x.boek)}</span>`:''}${x.glutenvrij?`<span class="pill">${T('glutenvrij')}</span>`:''}</div>${x.link?`<a class="btn sm alt" style="border:2px solid var(--line);align-self:flex-start" href="${esc(x.link)}">${T('orig')}</a>`:''}</article>`)(x)}
 function inspiratie(){
   const O=(window.OTTO||[]).filter(x=>!byId(x.id)),B=(window.OVERIG||[]).filter(x=>x.type==='bron');
-  const kaart=x=>`<article class="box" style="display:flex;flex-direction:column;gap:6px"><h3>${esc(x.t)}</h3>${x.orig?`<p class="note" style="margin:0">${esc(x.orig)}</p>`:''}<p style="margin:0">${esc(x.kort)}</p>${(x.hoofd||[]).length?`<p style="margin:0" class="note"><b>${T('hoofding')}</b> ${x.hoofd.map(esc).join(', ')}</p>`:''}<div class="meta">${x.bron?`<span class="pill">${esc(x.bron)}</span>`:''}${x.boek?`<span class="pill">${esc(x.boek)}</span>`:''}${x.glutenvrij?`<span class="pill">${T('glutenvrij')}</span>`:''}</div>${x.link?`<a class="btn sm alt" style="border:2px solid var(--line);align-self:flex-start" href="${esc(x.link)}">${T('orig')}</a>`:''}</article>`;
+  const kaart=bronKaart;
   app.innerHTML=`<header class="hero" style="background:#2c3e50;color:#fff"><div class="w" style="grid-template-columns:1fr"><div><h1>${T('ins_t')}</h1><p style="max-width:44em">${T('ins_p')}</p></div></div></header>
   ${O.length?`<section class="band"><div class="w"><h2>Ottolenghi <span class="note">(${O.length})</span></h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">${O.map(kaart).join('')}</div></div></section>`:`<section class="band"><div class="w"><p><a class="btn" href="#hoek-otto">${T('ins_otto')}</a></p></div></section>`}
   ${B.length?`<section class="band" style="background:var(--soft)"><div class="w"><h2>${T('ins_andere')} <span class="note">(${B.length})</span></h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">${B.map(kaart).join('')}</div></div></section>`:''}`;
@@ -472,6 +473,7 @@ async function laadExtra(){
   const get=f=>fetch(f).then(r=>r.ok?r.json():[]).catch(()=>[]);
   const [o,x]=await Promise.all([get('otto.json'),get('overig.json')]);
   window.OTTO=Array.isArray(o)?o:[];window.OVERIG=Array.isArray(x)?x:[];
+  setTimeout(()=>{if(location.hash.startsWith('#kok-'))route()},0);
   const catLand={ontbijt:'bak',brood:'bak',bakken:'bak',snack:'bak',drank:'bak',lunch:'soep',salade:'soep',soep:'soep',hoofd:'wereld'};
   OVERIG.filter(e=>e.type==='eigen'&&e.ing&&e.steps).forEach(e=>{if(byId(e.id))return;RECEPTEN.push({id:e.id,t:e.t,land:catLand[e.cat]||'bak',van:e.bron&&!String(e.bron).startsWith('Wendy/vrienden')?e.bron:'vrienden',p:e.p||4,tijd:e.tijd||'',prijs:1,intro:e.kort||'',tags:[],ing:e.ing,gear:[],steps:e.steps.map(t=>[t,'']),check:[...(e.glutenvrij?['Glutenvrij recept.']:[]),...(/Natuurhoekje|Liebete|Folkersma/.test(e.bron||'')?['Recept van '+e.bron+'. Wendy vraagt nog even of het hier mag staan.']:[])]})});
 }
