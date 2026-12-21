@@ -2665,4 +2665,426 @@ window.RECEPTEN.push(...[
 "waar": "koud"
 }
 ]);
+window.RECEPTEN.push(...[
+{
+"id": "g-halloumi-granaatappel",
+"t": "Halloumi met granaatappel en munt",
+"land": "gourmet",
+"p": 4,
+"tijd": "5 min voorbereiden, 3-4 min bakken",
+"prijs": 1,
+"intro": "Halloumi is de kaas die niet smelt maar een goudbruin korstje krijgt. Met rode granaatappelpitjes ziet het er meteen uit als kerst.",
+"tags": [],
+"ing": [
+"250|g|halloumi",
+"½||granaatappel (de pitjes)",
+"1|el|verse munt, fijngesneden",
+"1|el|vloeibare honing",
+"1||limoen (rasp en 1 el sap)",
+"||peper"
+],
+"gear": [
+"gourmetstel"
+],
+"steps": [
+[
+"Snijd de 250 g halloumi in plakken of blokjes van 1 cm dik en dep ze droog.",
+""
+],
+[
+"Roer 1 el honing met het rasp van 1 limoen en 1 el limoensap in een kommetje. Zet het met de pitjes van ½ granaatappel en 1 el munt op tafel.",
+""
+],
+[
+"Leg per persoon 3-4 stukjes halloumi op de hete steen. Bak ze 1,5-2 minuten per kant tot er een goudbruin korstje op zit.",
+""
+],
+[
+"Leg ze op je bord, druppel er wat van de honing-limoen over en strooi er granaatappelpitjes, munt en peper over.",
+""
+]
+],
+"tip": "Halloumi is al zout: niet extra zouten. Wel snel opeten, afgekoeld wordt hij taai.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "steen",
+"sets": [
+"steen",
+"plaat"
+],
+"vega": true,
+"vegan": false,
+"pittig": 0
+},
+{
+"id": "g-paddenstoelen-tijm-knoflook",
+"t": "Paddenstoelenpannetje met tijm en knoflook",
+"land": "gourmet",
+"p": 4,
+"tijd": "10 min voorbereiden, 6-8 min in het pannetje",
+"prijs": 1,
+"intro": "Een bos-mix van paddenstoelen die in knoflookolie ligt te pruttelen. Lekker op stokbrood, en ook de vleeseters scheppen ervan.",
+"tags": [],
+"ing": [
+"300|g|gemengde paddenstoelen (bijv. kastanjechampignons, oesterzwammen, shiitake)",
+"4|el|olijfolie",
+"2||tenen knoflook, in plakjes",
+"1|tl|tijm",
+"1|el|bladpeterselie, fijngehakt",
+"||peper en zout",
+"||stokbrood"
+],
+"gear": [
+"gourmetstel"
+],
+"steps": [
+[
+"Snijd of scheur de 300 g paddenstoelen in stukjes van 1-2 cm.",
+""
+],
+[
+"Meng de 4 el olijfolie met de 2 tenen knoflook en 1 tl tijm. Schep de paddenstoelen erdoor met wat peper.",
+""
+],
+[
+"Doe per pannetje 3-4 el van de paddenstoelen en schuif het 6-8 minuten onder de steen. Schud halverwege even.",
+""
+],
+[
+"Strooi er een snufje zout en wat van de 1 el peterselie over en schep het op een stukje stokbrood.",
+""
+]
+],
+"tip": "Op steen of bakplaat kan ook: leg de stukjes los neer en bak ze 2-3 minuten per kant. Zout pas aan het eind, anders gaan ze lekken.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "pannetje",
+"sets": [
+"pannetje",
+"steen",
+"plaat"
+],
+"vega": true,
+"vegan": true,
+"pittig": 0
+},
+{
+"id": "g-pompoen-salie-chili",
+"t": "Pompoenplakjes met salie, ahornsiroop en chili",
+"land": "gourmet",
+"p": 4,
+"tijd": "15 min voorbereiden, 4-6 min bakken",
+"prijs": 1,
+"intro": "Zoete pompoen met een randje karamel en een klein pittig tikje. Een warme wintergroente die prachtig oranje kleurt op de steen.",
+"tags": [],
+"ing": [
+"½||flespompoen (±400 g), geschild",
+"1|el|olijfolie",
+"6||blaadjes verse salie, fijngesneden",
+"1|el|ahornsiroop",
+"1||snufje chilivlokken",
+"||grof zeezout"
+],
+"gear": [
+"gourmetstel"
+],
+"steps": [
+[
+"Snijd de 400 g pompoen in plakjes van ½ cm dik.",
+""
+],
+[
+"Kook de plakjes 3 minuten in water met een snufje zout, giet af en laat ze droog uitdampen. Zo zijn ze aan tafel snel gaar.",
+""
+],
+[
+"Schep de plakjes om met 1 el olijfolie en de 6 gesneden salieblaadjes.",
+""
+],
+[
+"Leg per persoon 3-4 plakjes op de hete steen. Bak ze 2-3 minuten per kant tot ze zacht zijn en bruine randjes hebben.",
+""
+],
+[
+"Druppel er op je bord wat van de 1 el ahornsiroop over en strooi er een snufje chilivlokken en zeezout over.",
+""
+]
+],
+"tip": "De pompoen kun je 's ochtends al voorkoken. Ahornsiroop pas op je bord: op de steen verbrandt hij.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "steen",
+"sets": [
+"steen",
+"plaat"
+],
+"vega": true,
+"vegan": true,
+"pittig": 1
+},
+{
+"id": "g-tempe-sinaasappel-ketjap",
+"t": "Tempé met sinaasappel-ketjapglaze",
+"land": "gourmet",
+"p": 4,
+"tijd": "10 min voorbereiden (+30 min marineren), 4-5 min bakken",
+"prijs": 1,
+"intro": "Stevige tempé met een zoet-zoute kerstglaze. Een eiwitrijk hapje dat ook vleeseters verrast.",
+"tags": [],
+"ing": [
+"300|g|tempé",
+"3|el|ketjap manis",
+"1||sinaasappel (rasp en 3 el sap)",
+"1||teen knoflook, geperst",
+"1|tl|geraspte gember",
+"1|el|sesamzaadjes"
+],
+"gear": [
+"gourmetstel"
+],
+"steps": [
+[
+"Snijd de 300 g tempé in plakjes van ½ cm dik.",
+""
+],
+[
+"Roer 3 el ketjap, het rasp van 1 sinaasappel, 3 el sinaasappelsap, 1 teen knoflook en 1 tl gember door elkaar. Schep de tempé erdoor en laat hem 30 minuten trekken.",
+""
+],
+[
+"Haal de tempé uit de marinade en dep hem een beetje droog. Giet de rest van de marinade in een kommetje voor op tafel.",
+""
+],
+[
+"Leg per persoon 3-4 plakjes op de hete steen. Bak ze 2 minuten per kant tot ze krokant zijn.",
+""
+],
+[
+"Druppel er op je bord een beetje van de marinade over en strooi er wat van de 1 el sesamzaadjes over.",
+""
+]
+],
+"tip": "Liever tofu? Neem 300 g stevige tofu, pers hem 15 minuten uit tussen keukenpapier en marineer hem op dezelfde manier.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "steen",
+"sets": [
+"steen",
+"plaat"
+],
+"vega": true,
+"vegan": true,
+"pittig": 0
+},
+{
+"id": "g-groentespiesjes-rozemarijn",
+"t": "Mini kerstspiesjes met groente en rozemarijn",
+"land": "gourmet",
+"p": 4,
+"tijd": "20 min voorbereiden, 5-6 min bakken",
+"prijs": 1,
+"intro": "Rood, groen en geel aan een prikker: deze spiesjes zijn de kerstboompjes van de gourmetsteen. Kinderen rijgen ze graag zelf.",
+"tags": [],
+"ing": [
+"1||rode paprika",
+"1||gele paprika",
+"1||kleine courgette",
+"1||rode ui",
+"12||cherrytomaatjes",
+"2|el|olijfolie",
+"1|tl|verse rozemarijn, heel fijn",
+"||peper en zout",
+"12||korte houten prikkers"
+],
+"gear": [
+"gourmetstel"
+],
+"steps": [
+[
+"Snijd de 2 paprika's en de 1 courgette in blokjes van 1,5 cm en de 1 rode ui in partjes.",
+""
+],
+[
+"Rijg aan elk van de 12 prikkers om en om paprika, courgette, ui en 1 cherrytomaatje.",
+""
+],
+[
+"Bestrijk de spiesjes met 2 el olijfolie gemengd met 1 tl rozemarijn en wat peper.",
+""
+],
+[
+"Leg per persoon 2-3 spiesjes op de hete steen. Bak ze 5-6 minuten en draai ze elke 2 minuten een kwartslag.",
+""
+],
+[
+"Strooi er op je bord een snufje zout over. Lekker met de groene kruidensaus.",
+""
+]
+],
+"tip": "Week houten prikkers 15 minuten in water, dan schroeien ze niet. Neem korte prikkers, zodat ze plat op de steen liggen.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "steen",
+"sets": [
+"steen",
+"plaat"
+],
+"vega": true,
+"vegan": true,
+"pittig": 0
+},
+{
+"id": "g-spruitjes-kastanje-kaas",
+"t": "Spruitjes-kastanjepannetje met Gruyère",
+"land": "gourmet",
+"p": 4,
+"tijd": "15 min voorbereiden, 7-9 min in het pannetje",
+"prijs": 1,
+"intro": "Spruitjes en kastanjes horen bij kerst. Onder een laagje gesmolten kaas worden ook spruitjeshaters om.",
+"tags": [],
+"ing": [
+"250|g|spruitjes",
+"100|g|gekookte kastanjes (vacuüm verpakt)",
+"75|g|geraspte Gruyère of belegen kaas",
+"3|el|kookroom",
+"1|tl|grove mosterd",
+"||peper en nootmuskaat"
+],
+"gear": [
+"gourmetstel"
+],
+"steps": [
+[
+"Maak de 250 g spruitjes schoon, kook ze 5 minuten en snijd ze in vieren.",
+""
+],
+[
+"Brokkel de 100 g kastanjes in kleine stukjes. Roer 3 el kookroom met 1 tl grove mosterd, peper en een snufje nootmuskaat.",
+""
+],
+[
+"Doe in elk pannetje 2-3 el spruitjes en een paar stukjes kastanje, met 1 el van de mosterdroom erover.",
+""
+],
+[
+"Strooi er een flinke snuf van de 75 g geraspte kaas over en schuif het pannetje 7-9 minuten onder de steen, tot de kaas goudbruin bubbelt.",
+""
+]
+],
+"tip": "Gebruik vegetarische kaas (zonder dierlijk stremsel) als er strenge vegetariërs aan tafel zitten.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "pannetje",
+"sets": [
+"pannetje"
+],
+"vega": true,
+"vegan": false,
+"pittig": 0
+},
+{
+"id": "g-biet-geitenkaas-walnoot",
+"t": "Rode biet met geitenkaas, honing en walnoot",
+"land": "gourmet",
+"p": 4,
+"tijd": "5 min voorbereiden, 6-8 min in het pannetje",
+"prijs": 1,
+"intro": "Diep kerstrood met romige geitenkaas eroverheen. Een pannetje dat er net zo mooi uitziet als het smaakt.",
+"tags": [],
+"ing": [
+"2||gekookte rode bieten (±250 g)",
+"100|g|zachte geitenkaas",
+"30|g|walnoten, grof gehakt",
+"1|el|vloeibare honing",
+"½|tl|tijm",
+"||peper"
+],
+"gear": [
+"gourmetstel"
+],
+"steps": [
+[
+"Snijd de 2 gekookte bieten in blokjes van 1 cm.",
+""
+],
+[
+"Leg in elk pannetje 2-3 el bietblokjes en verkruimel er een stukje van de 100 g geitenkaas over.",
+""
+],
+[
+"Strooi er wat van de 30 g walnoten en ½ tl tijm over en druppel er een beetje van de 1 el honing op.",
+""
+],
+[
+"Schuif het pannetje 6-8 minuten onder de steen, tot de geitenkaas zacht en licht gekleurd is. Maal er peper over.",
+""
+]
+],
+"tip": "Vegan maken? Neem plantaardige roomkaas en ahornsiroop in plaats van geitenkaas en honing.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "pannetje",
+"sets": [
+"pannetje"
+],
+"vega": true,
+"vegan": false,
+"pittig": 0
+},
+{
+"id": "g-kikkererwten-spinazie-pittig",
+"t": "Pittig kikkererwten-spinaziepannetje",
+"land": "gourmet",
+"p": 4,
+"tijd": "10 min voorbereiden, 7-8 min in het pannetje",
+"prijs": 1,
+"intro": "Een warm, kruidig pannetje met kikkererwten, tomaat en spinazie. Stevig, vullend en helemaal plantaardig.",
+"tags": [],
+"ing": [
+"1||blik kikkererwten (400 g), uitgelekt",
+"100|g|jonge spinazie, grof gesneden",
+"4|el|tomatenpassata",
+"1||teen knoflook, geperst",
+"1|tl|gerookt paprikapoeder",
+"½|tl|komijn",
+"1||snufje chilivlokken",
+"1|el|olijfolie",
+"||zout"
+],
+"gear": [
+"gourmetstel"
+],
+"steps": [
+[
+"Spoel de 400 g kikkererwten af en laat ze goed uitlekken.",
+""
+],
+[
+"Roer 4 el passata met 1 teen knoflook, 1 tl gerookt paprikapoeder, ½ tl komijn, een snufje chilivlokken, 1 el olijfolie en wat zout.",
+""
+],
+[
+"Schep de kikkererwten en de 100 g spinazie door de tomatensaus.",
+""
+],
+[
+"Doe per pannetje 3 el van het mengsel en schuif het 7-8 minuten onder de steen, tot het warm is en pruttelt. Lekker met stokbrood.",
+""
+]
+],
+"tip": "Niet van pittig? Laat de chilivlokken weg en zet ze in een schaaltje op tafel, dan kiest ieder zelf.",
+"check": [],
+"nieuw": "2026-12-21",
+"waar": "pannetje",
+"sets": [
+"pannetje"
+],
+"vega": true,
+"vegan": true,
+"pittig": 1
+}
+]);
+window.GOURMETCOMPAT={"g-zalm-sinaasappel-dille": {"sets": ["steen", "plaat", "pannetje"], "noot": "Op een bakplaat: vet de plaat dun in en draai de blokjes voorzichtig. In een pannetje: 4-5 blokjes met een scheutje olie, 6-8 minuten.", "vega": false, "vegan": false, "pittig": 0}, "g-coquilles-citroenboter": {"sets": ["steen", "plaat"], "noot": "Niet in het pannetje: daar garen ze in hun eigen vocht en krijgen ze geen korstje. Op een bakplaat: laat de plaat eerst goed heet worden.", "vega": false, "vegan": false, "pittig": 0}, "g-gamba-knoflook": {"sets": ["pannetje", "steen", "plaat"], "noot": "Op steen of bakplaat: bak de gamba's los 1-2 minuten per kant en schep de knoflookolie er op je bord over.", "vega": false, "vegan": false, "pittig": 1}, "g-kabeljauw-prei-pannetje": {"sets": ["pannetje"], "noot": "Alleen in de pannetjes. Geen pannetjes? Bak de kabeljauwblokjes op steen of plaat en schep er op je bord de warme prei-room over.", "vega": false, "vegan": false, "pittig": 0}, "g-dorade-rozemarijn": {"sets": ["steen", "plaat"], "noot": "Niet in het pannetje: het vel wordt daar niet krokant. Op een bakplaat: een heel klein beetje olie, dan plakt het vel niet.", "vega": false, "vegan": false, "pittig": 0}, "g-biefstuk-cranberryboter": {"sets": ["steen", "plaat"], "noot": "Op een bakplaat: laat de plaat goed heet worden, anders kleurt het vlees niet. Niet in het pannetje: dan wordt het grijs en taai.", "vega": false, "vegan": false, "pittig": 0}, "g-eend-sinaasappel": {"sets": ["steen", "plaat"], "noot": "Op een bakplaat loopt het vet niet weg: dep het tussendoor af met keukenpapier. Niet in het pannetje.", "vega": false, "vegan": false, "pittig": 0}, "g-kip-tijm-citroen": {"sets": ["steen", "plaat"], "noot": "Niet in het pannetje: daar wordt kip niet gelijkmatig gaar. Op een bakplaat: reepjes extra dun snijden en goed doorbakken.", "vega": false, "vegan": false, "pittig": 0}, "g-brie-cranberry-walnoot": {"sets": ["pannetje"], "noot": "Alleen in de pannetjes. Geen pannetjes? Zet de brie met cranberry en walnoot 8-10 minuten in een ovenschaaltje op 180 °C.", "vega": true, "vegan": false, "pittig": 0}, "g-champignon-roomkaas": {"sets": ["pannetje"], "noot": "Alleen in de pannetjes. Alleen steen of plaat? Bak de champignons in plakjes en schep er op je bord een klodder kruidenkaas op.", "vega": true, "vegan": false, "pittig": 0}, "g-appel-speculaas-crumble": {"sets": ["pannetje", "plaat"], "noot": "Op een bakplaat: bak de appelblokjes 4-5 minuten in een klontje boter en strooi de speculaas er op je bord over. Niet op de steen: de suiker verbrandt.", "vega": true, "vegan": false, "pittig": 0}, "g-peer-chocolade": {"sets": ["pannetje", "plaat"], "noot": "Op een bakplaat: bak de perenplakjes 1-2 minuten per kant en leg pas op je bord de chocolade erop. Niet op de steen: chocolade verbrandt.", "vega": true, "vegan": false, "pittig": 0}, "g-saus-limoen-dille": {"sets": [], "noot": "Koude saus: past bij elk gourmetstel.", "vega": true, "vegan": false, "pittig": 0}, "g-saus-cranberry-mosterd": {"sets": [], "noot": "Koude saus: past bij elk gourmetstel.", "vega": true, "vegan": false, "pittig": 0}, "g-saus-groene-kruiden": {"sets": [], "noot": "Koude saus: past bij elk gourmetstel.", "vega": true, "vegan": true, "pittig": 0}};
 window.GOURMET={"regels": ["Zet de steen 30 minuten voordat de gasten aan tafel gaan op de hoogste stand. Pas als een druppel water sist en meteen verdampt, is hij klaar.", "Snijd alles klein en dun: blokjes of plakjes van hooguit 1 cm. Dan is het binnen 2-4 minuten gaar.", "Spreek rondes af: ieder legt 2-3 stukjes tegelijk op de steen, niet meer. Een volle steen koelt af en dan wordt alles grauw en taai.", "Laat de pannetjes ondertussen werken. Schuif bij elke ronde een pannetje (kaas, vis of groente) onder de steen: dat is 6-10 minuten gaar, precies de tijd dat je zit te wachten.", "Geef iedereen twee vorkjes in twee kleuren (rauw en gaar) en gebruik aparte borden voor rauw. Kip en gehakt moeten helemaal gaar zijn, zonder roze vanbinnen.", "Zet vlees en vis in kleine schaaltjes op tafel en zet de rest in de koelkast. Na 2 uur buiten de koelkast gaat het weg.", "Reken 200-250 gram vis/vlees per persoon (met pannetjes en brood is dat ruim genoeg). Begin met vis (snel gaar), daarna vlees, en eindig met een zoet pannetje."], "pp": "Per volwassene: 200-250 g vis en vlees samen (bijv. 125 g vis/zeevruchten + 100 g vlees; met veel vis: 175 g vis + 50-75 g vlees). 150-200 g groente (paprika, champignons, courgette, kleine tomaatjes, rode ui). 75-100 g brood (stokbrood of focaccia). 50-75 g kaas voor de pannetjes. 3-4 el saus in totaal (2-3 sausjes). Een frisse salade en eventueel krieltjes (100 g). Fruit voor het toetje: ½ appel of peer. Kinderen: de helft.", "top": ["g-coquilles-citroenboter", "g-zalm-sinaasappel-dille", "g-kabeljauw-prei-pannetje", "g-brie-cranberry-walnoot", "g-appel-speculaas-crumble"]};
+GOURMET.groente=["Zet een groenteschaal per persoon klaar, net zo vol als het vlees- en visschaaltje. Wat binnen handbereik ligt, wordt gegeten.", "Snijd groente klein en dun: paprika en courgette in reepjes of blokjes van 1 cm, champignons in plakjes, rode ui in partjes en cherrytomaatjes heel.", "Op de steen grillen het best: paprika, courgette, rode ui, champignons, aubergine (dun) en asperges. Op een bakplaat met een drupje olie lukken ook spitskool, peultjes en paksoi.", "Harde groente zoals pompoen, wortel, zoete aardappel en spruitjes 3-5 minuten voorkoken. Dan zijn ze aan tafel in een paar minuten klaar.", "Gebruik de pannetjes voor groente: spinazie met feta, prei met kaas, tomaat met mozzarella of paddenstoelen in knoflookolie. Die garen terwijl je wacht.", "Leg bij elke ronde eerst 2 stukjes groente op de steen en daarna het vlees. Zo krijgt groente steeds een vaste plek.", "Maak een saladebar met 3 bakjes: een frisse rauwkost, een salade met linzen of couscous en een schaal geroosterde groenten uit de oven.", "Groente gaat ook in de sausjes: tzatziki met komkommer, een salsa van tomaat en paprika of de groene kruidensaus."];GOURMET.sets=["Steen (grillsteen): heet natuursteen dat mooie bruine korstjes geeft. Ideaal voor vlees, vis, halloumi en grillgroenten; zet hem 30 minuten van tevoren aan.", "Bakplaat: de gladde of geribbelde antiaanbakplaat van de meeste gourmetstellen. Alles van de steen kan hier ook, met een klein beetje olie en een goed hete plaat.", "Pannetjes: kleine raclettepannetjes onder de plaat, voor kaas, gratins en toetjes. Heb je maar één soort: zonder pannetjes bak je alles los en schep je kaas of saus op je bord; met alleen pannetjes kies je de pannetjesrecepten en doe je groente en vis met een scheutje olie in het pannetje."];
+RECEPTEN.forEach(r=>{const c=GOURMETCOMPAT[r.id];if(c){r.sets=c.sets;r.noot=c.noot;r.vega=c.vega;r.vegan=c.vegan;r.pittig=c.pittig}});

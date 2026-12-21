@@ -35,7 +35,7 @@ footer{padding-bottom:90px!important}</style>
 .nav a{flex:none;text-decoration:none;font-weight:800;font-size:15px;padding:10px 13px;border-radius:99px}
 .nav a.on{background:#fff;color:var(--chili)}
 @media(max-width:720px){.top .w{flex-wrap:wrap}.nav{width:100%;order:3;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}#taal{order:2}[dir=rtl] .nav{-webkit-mask-image:linear-gradient(270deg,#000 82%,transparent);mask-image:linear-gradient(270deg,#000 82%,transparent)}}
-#sz .chip{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.5)}#sz .chip[aria-pressed=true]{background:#fff;color:#2a1a0c;border-color:#fff}
+#sz .chip{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.5)}#sz .meta.ic{gap:6px;flex-wrap:wrap;margin:4px 0}.ico{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f3ead9;color:#2a1a0c;white-space:nowrap}.icoh .ico{font-size:15px;background:#ffffffe6}.chip[aria-pressed=true]{background:#fff;color:#2a1a0c;border-color:#fff}
 html,body{overflow-x:hidden}.skip{position:absolute;top:-60px;inset-inline-start:8px}.skip:focus{top:8px;z-index:9;background:#fff;color:#000;padding:8px}
 </style>
 <a class="skip" href="#app">Naar de inhoud</a><nav class="top" aria-label="Hoofdmenu"><div class="w">
@@ -122,11 +122,29 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('wk-'+k))??d}ca
 
 $('#bronnen').innerHTML=BRONNEN.map(b=>`<li><a href="${esc(b[1])}">${esc(b[0])}</a></li>`).join('');
 
+const ICO={};function icons(r){if(!ICO[r.id]){kkIndex();const src=((ORIG&&ORIG.R)||RECEPTEN).find(x=>x.id===r.id)||r;const f=DIET[r.id]||[];const h=k=>f.includes(k);const heeft=(src.ing||[]).length>0;
+ const vega=src.vega??(heeft&&!h('vlees')&&!h('vis'));const vegan=src.vegan??(vega&&!h('dier'));
+ const names=(src.ing||[]).map(i=>String(i).split('|')[2]||'').filter(n=>!/snufje|mespunt|paprikapoeder|aan tafel|optioneel|naar keuze|broodjes/i.test(n)).join(' · ');
+ const pit=src.pittig??(/sambal|harissa|chili|chilli|jalape|cayenne|madame jeanette|rawit|chilivlok|peperoni|piment|sriracha|tabasco|gochujang|habanero|scotch bonnet|cowboy candy|chipotle|spaanse peper|rode peper|groene peper/i.test(names)?1:0);
+ let tj=String(src.tijd||'');const nacht=/nacht|weken|marineer|marinade|rijzen|dag van tevoren|avond van tevoren/i.test(tj);tj=tj.replace(/\([^)]*\)/g,'');let m=0;
+ tj.replace(/(\d+)\s*u(?:ur)?(?:\s*(\d+))?/gi,(x,a,b)=>{m+=60*+a+(+b||0);return''}).replace(/(\d+)(?:\s*[-–]\s*(\d+))?\s*min/gi,(x,a,b)=>{m+=+(b||a);return''});
+ ICO[r.id]={vega,vegan,pit,tm:m?(m<=30?'kort':m<=60?'gem':'lang'):'',nacht,sets:src.sets||null}}return ICO[r.id]}
+function icoHTML(r,hero){const i=icons(r),o=[];const sp=(e,k)=>`<span class="ico" title="${T('ic_'+k)}">${e} ${T('ic_'+k)}</span>`;
+ if(i.vegan)o.push(sp('🌱','vegan'));else if(i.vega)o.push(sp('🌿','vega'));
+ if(i.pit)o.push(sp(i.pit>1?'🌶️🌶️':'🌶️',i.pit>1?'extrapittig':'pittig'));
+ if(i.tm)o.push(sp('⏱️',i.tm));if(hero&&i.nacht)o.push(sp('🌙','nacht'));
+ if(hero&&i.sets)i.sets.forEach(s=>o.push(sp({steen:'🪨',plaat:'🍳',pannetje:'🥘'}[s]||'',`set_${s}`)));
+ return o.join('')}
+function icoFilter(){const el=$('#icof');if(!el)return;const F=new Set();
+ el.innerHTML=[['vega','🌿'],['vegan','🌱'],['pittig','🌶️'],['nietpittig','🚫🌶️'],['kort','⏱️']].map(([k,e])=>`<button class="chip" data-f="${k}" aria-pressed="false">${e} ${T('f_'+k)}</button>`).join('')+`<details style="margin-top:8px"><summary style="cursor:pointer;min-height:40px;font-weight:700">ℹ️ ${T('ic_legenda')}</summary><p class="note" style="margin:4px 0">🌿 ${T('ic_vega')} · 🌱 ${T('ic_vegan')} · 🌶️ ${T('ic_pittig')} · ⏱️ ${T('ic_kort')} (≤ 30 min) · ${T('ic_gem')} (30–60 min) · ${T('ic_lang')} (> 60 min) · 🌙 ${T('ic_nacht')}</p><p class="note" style="margin:0">${T('ic_legenda_p')}</p></details>`;
+ const ok=r=>{const i=icons(r);for(const f of F){if(f==='vega'&&!i.vega)return false;if(f==='vegan'&&!i.vegan)return false;if(f==='pittig'&&!i.pit)return false;if(f==='nietpittig'&&i.pit)return false;if(f==='kort'&&i.tm!=='kort')return false}return true};
+ const apply=()=>{document.querySelectorAll('#app .grid').forEach(g=>{let n=0;g.querySelectorAll('a.card').forEach(c=>{const id=(c.getAttribute('href')||'').slice(3);const r=byId(id);const v=!r||ok(r);c.style.display=v?'':'none';if(v)n++});const sec=[g.previousElementSibling,g.previousElementSibling&&g.previousElementSibling.previousElementSibling].filter(x=>x&&/^H3$|note/.test(x.tagName==='H3'?'H3':x.className));g.style.display=n?'':'none';sec.forEach(x=>x.style.display=n?'':'none')})};
+ el.onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;F.has(f)?F.delete(f):F.add(f);if(f==='pittig')F.delete('nietpittig');if(f==='nietpittig')F.delete('pittig');if(f==='vegan')F.delete('vega');if(f==='vega')F.delete('vegan');el.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',F.has(x.dataset.f)));apply()}}
 function card(r){
   const t=thumb(r),l=land(r.land);
   return `<a class="card" href="#r-${r.id}">${t?`<img src="${t}" alt="" loading="lazy">`:`<div class="ph" style="background:${l.kleur}">${r.land==='gourmet'?(r.waar==='pannetje'?'🍳':r.waar==='koud'?'🥣':'🔥'):esc(r.t[0])}</div>`}
   <div class="b"><div class="meta"><span>${esc(l.naam)}</span>${r.video?`<span class="pill v">▶ ${T('video')}</span>`:''}${r.nieuw&&Date.now()-Date.parse(r.nieuw)<30*864e5?`<span class="pill" style="background:#8b1a1a;color:#fff">✨ ${T('nieuw_label')}</span>`:''}</div><h3>${esc(r.t)}</h3>
-  <div class="meta"><span>${r.p} ${esc(r.eenheid||T('pers'))}</span><span>· <bdi>${esc(r.tijd)}</bdi></span>${r.van?`<span>· ${T('van')} ${esc(r.van)}</span>`:''}</div></div></a>`;
+  <div class="meta ic">${icoHTML(r)}</div><div class="meta"><span>${r.p} ${esc(r.eenheid||T('pers'))}</span><span>· <bdi>${esc(r.tijd)}</bdi></span>${r.van?`<span>· ${T('van')} ${esc(r.van)}</span>`:''}</div></div></a>`;
 }
 
 /* ---------- HOME ---------- */
@@ -166,10 +184,12 @@ function lijst(filter){
   const L=filter?land(filter):null,W=filter?WINKELS[filter]:null;
   app.innerHTML=`${L?`<header class="hero" style="background:${L.kleur};color:${L.tekst||'#fff'}"><div class="w" style="grid-template-columns:1fr"><div><p style="margin:0;font-weight:800"><a href="#recepten" style="color:inherit">${T('terug_hoeken')}</a></p><h1>${esc(L.naam)}</h1><p style="max-width:44em">${esc(L.intro||L.sub)}</p>${W?`<p style="max-width:44em;opacity:.95">🏪 ${esc(W.tip)}</p>`:''}</div></div></header>`:''}<section class="band"><div class="w">
    ${LANG==='ar'?`<p class="note" style="font-weight:700;margin:0 0 14px">${T('geen_varken')} ${T('halal')}</p>`:''}${L?'':`<input id="zoek" type="search" aria-label="${T('zoek')}" placeholder="🔍 ${T('zoek')}" style="width:100%;min-height:52px;font-size:18px;border-radius:99px;border:2px solid var(--line);padding:0 18px;margin:0 0 18px"><div class="grid" id="zres" style="margin-bottom:18px"></div><h2>${T('alle_hoeken')}</h2>${hoekTegels()}<h2 style="margin-top:34px">${T('alle_recepten')} (${RECEPTEN.length})</h2>`}
+   <div id="icof" class="chips" style="margin-bottom:14px"></div>
    <div class="chips" style="margin-bottom:22px"><a class="chip" style="text-decoration:none" href="#recepten" aria-pressed="${!filter}">${T('alles')}</a>${LANDEN.map(l=>`<a class="chip" style="text-decoration:none" href="#land-${l.id}" aria-pressed="${filter===l.id}">${esc(l.naam)}</a>`).join('')}</div>
    ${ls.map(l=>{const rs=RECEPTEN.filter(r=>r.land===l.id);return rs.length?`${L?'':`<h3 style="font-size:28px;margin:22px 0 4px">${esc(l.naam)}</h3>`}<p class="note" style="margin:0 0 12px">${esc(l.sub)}</p><div class="grid">${rs.map(card).join('')}</div>`:''}).join('')}
   </div></section>`;
-  if(filter==='gourmet'&&window.GOURMET){const G={...GOURMET,...((LANG!=='nl'&&PACK&&PACK.gm)||{})},h=app.querySelector('header.hero');if(h)h.insertAdjacentHTML('afterend',`<section class="band" style="padding-bottom:0"><div class="w" style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))"><div class="box"><h3>🔥 ${T('gm_regels')}</h3><ol style="margin:0;padding-inline-start:22px">${G.regels.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ol></div><div class="box" style="background:var(--soft)"><h3>⚖️ ${T('gm_pp')}</h3><p style="margin:0 0 14px">${esc(G.pp)}</p><h3>${T('gm_top')}</h3><ul style="margin:0">${G.top.map(id=>RECEPTEN.find(r=>r.id===id)).filter(Boolean).map(r=>`<li><a href="#r-${r.id}">${esc(r.t)}</a></li>`).join('')}</ul></div></div></section>`)}
+  icoFilter();
+  if(filter==='gourmet'&&window.GOURMET){const G={...GOURMET,...((LANG!=='nl'&&PACK&&PACK.gm)||{})},h=app.querySelector('header.hero');if(h)h.insertAdjacentHTML('afterend',`<section class="band" style="padding-bottom:0"><div class="w" style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))"><div class="box"><h3>🔥 ${T('gm_regels')}</h3><ol style="margin:0;padding-inline-start:22px">${G.regels.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ol></div><div class="box" style="background:var(--soft)"><h3>⚖️ ${T('gm_pp')}</h3><p style="margin:0 0 14px">${esc(G.pp)}</p><h3>${T('gm_top')}</h3><ul style="margin:0">${G.top.map(id=>RECEPTEN.find(r=>r.id===id)).filter(Boolean).map(r=>`<li><a href="#r-${r.id}">${esc(r.t)}</a></li>`).join('')}</ul></div>${G.groente?`<div class="box" style="background:#e8f3ee"><h3>🥦 ${T('gm_groente')}</h3><ul style="margin:0;padding-inline-start:22px">${G.groente.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ul></div>`:''}${G.sets?`<div class="box"><h3>🪨🍳🥘 ${T('gm_sets')}</h3>${G.sets.map(x=>`<p style="margin:0 0 8px">${esc(x)}</p>`).join('')}</div>`:''}</div></section>`)}
   if(filter==='ma'){const h=app.querySelector('header.hero');if(h)h.insertAdjacentHTML('afterend',`<section class="band" style="padding-bottom:0"><div class="w"><div class="box"><h3>👩‍🍳 ${T('wendy_vertelt')}</h3><video src="v/harira-wendy.mp4" poster="v/harira-wendy.jpg" controls playsinline preload="metadata" style="max-height:70vh;width:100%;object-fit:contain;border-radius:12px;background:#000">${subs('harira-wendy')}</video><p style="margin:8px 0 0"><a href="#r-harira">→ Harira</a></p></div></div></section>`);voorlezers()}
   const z=$('#zoek');if(z){const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');z.oninput=()=>{const q=norm(z.value.trim());$('#zres').innerHTML=q.length<2?'':(RECEPTEN.filter(r=>norm([r.t,r.intro,r.van,(r.ing||[]).join(' ')].join(' ')).includes(q)).slice(0,12).map(card).join('')||`<p class="note">${T('zoek_niks')}</p>`)}}
 }
@@ -238,11 +258,12 @@ function recept(id){
   <header class="hero" style="background:${l.kleur};color:${l.tekst||"#fff"}"><div class="w">
    <div><p style="margin:0;font-weight:800"><a href="#land-${r.land}" style="color:inherit">← ${esc(l.naam)}</a></p>
    <h1>${esc(r.t)}</h1><p>${esc(r.intro)}</p>
-   <div class="meta" style="color:inherit;font-size:15px"><span class="pill">⏱ <bdi>${esc(r.tijd)}</bdi></span>${r.van?`<span class="pill">${T('van')} ${esc(r.van)}</span>`:''}${r.bron?(r.link?`<a class="pill" href="${esc(r.link)}" target="_blank" rel="noopener">💡 ${esc(r.bron)} ↗</a>`:`<span class="pill">💡 ${esc(r.bron)}</span>`):''}</div>
+   <div class="meta icoh" style="color:inherit;font-size:15px;margin-bottom:6px">${icoHTML(r,true)}</div><div class="meta" style="color:inherit;font-size:15px"><span class="pill">⏱ <bdi>${esc(r.tijd)}</bdi></span>${r.van?`<span class="pill">${T('van')} ${esc(r.van)}</span>`:''}${r.bron?(r.link?`<a class="pill" href="${esc(r.link)}" target="_blank" rel="noopener">💡 ${esc(r.bron)} ↗</a>`:`<span class="pill">💡 ${esc(r.bron)}</span>`):''}</div>
    <div class="cta"><button class="btn" id="kook" style="background:#fff;color:#2a1a0c;font-size:19px;min-height:54px">${T('start_kook')}</button></div>
    ${r.video?`<p style="font-weight:800">${T('geluid')}</p>`:''}</div>
    ${thumb(r)?`<img src="${thumb(r)}" alt="" style="width:100%;border-radius:16px;max-height:52vh;object-fit:cover;object-position:top">`:''}
   </div></header>
+  ${r.noot?`<section class="band" style="padding-bottom:0"><div class="w"><div class="box" style="border:3px solid #8b1a1a"><h3>🔥 ${T('gm_noot')}</h3><p style="margin:0">${esc(r.noot)}</p></div></div></section>`:''}
   ${(r.vv||(LANG==='nl'&&VVNL[r.id]))?`<section class="band" style="padding-bottom:0"><div class="w"><div class="box" style="border:3px solid var(--sun)"><h3>🔄 ${T('zonder_varken')}</h3><p style="margin:0">${esc(r.vv||VVNL[r.id])}</p></div></div></section>`:''}
   ${WVID[r.id]?`<section class="band" style="padding-bottom:0"><div class="w"><div class="box"><h3>👩‍🍳 ${T('wendy_vertelt')}</h3><video src="v/${WVID[r.id]}.mp4" poster="v/${WVID[r.id]}.jpg" controls playsinline preload="metadata" style="max-height:70vh;width:100%;object-fit:contain;border-radius:12px;background:#000">${subs(WVID[r.id])}</video></div></div></section>`:''}
   ${PRODR[r.id]?`<section class="band" style="padding-bottom:0"><div class="w"><h3>🛒 ${T('winkel_t')}</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${PRODR[r.id].map(k=>`<figure style="margin:0"><img src="${PROD[k][0]}" alt="${esc(PROD[k][1])}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px"><figcaption class="note">${esc(PROD[k][1])}</figcaption></figure>`).join('')}</div><p class="note">📸 ${T('fotos_wendy')}</p></div></section>`:''}
@@ -465,7 +486,7 @@ const put=(o,k,v)=>{if(v!=null&&v!=='')o[k]=v};
 function overlay(P){
   RECEPTEN.forEach(r=>{if(P.tijd&&P.tijd[r.tijd])r.tijd=P.tijd[r.tijd];else if(P.tu&&r.tijd)r.tijd=String(r.tijd).replace(/\b(uur|u)\b/g,P.tu.h).replace(/\bmin\b/g,P.tu.min);if(P.van&&P.van[r.van])r.van=P.van[r.van];if(P.eenheid&&P.eenheid[r.eenheid])r.eenheid=P.eenheid[r.eenheid];if(P.kijk&&r.kijk)r.kijk=r.kijk.map(k=>[P.kijk[k[0]]||k[0],k[1]])});
   if(P.kk)KOELKAST.forEach(k=>{if(P.kk[k[0]])k[1]=P.kk[k[0]]});
-  RECEPTEN.forEach(r=>{const x=P.r&&P.r[r.id];if(!x)return;put(r,'t',x.t);put(r,'intro',x.intro);put(r,'tip',x.tip);put(r,'vv',x.vv);put(r,'fcap',x.fcap);
+  RECEPTEN.forEach(r=>{const x=P.r&&P.r[r.id];if(!x)return;put(r,'t',x.t);put(r,'intro',x.intro);put(r,'tip',x.tip);put(r,'vv',x.vv);put(r,'fcap',x.fcap);put(r,'noot',x.noot);
     if(Array.isArray(x.ing)&&x.ing.length===r.ing.length)r.ing=x.ing;if(Array.isArray(x.gear)&&x.gear.length===(r.gear||[]).length)r.gear=x.gear;
     if(Array.isArray(x.steps))x.steps.forEach((t,i)=>{if(r.steps[i]&&t)r.steps[i][0]=t});if(Array.isArray(x.check)&&r.check&&x.check.length===r.check.length)r.check=x.check});
   LANDEN.forEach(l=>{const x=P.landen&&P.landen[l.id];if(x){put(l,'naam',x.naam);put(l,'sub',x.sub);put(l,'intro',x.intro)}});
