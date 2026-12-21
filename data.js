@@ -1234,7 +1234,7 @@ window.RECEPTEN = [
   check:["Knoflook werd genoemd bij de courgette maar stond niet in de lijst: toegevoegd.","Crème fraîche (125 ml), kruiden en Parmezaan: hoeveelheid geschat.","In het filmpje gebruikt Wendy macaroni: toegevoegd als keuze.","'Ik denk 1 minuut 30': opwarmen in de magnetron? Niet overgenomen."]
 },
 {
-  id:"portobello", t:"Portobello met rucolapasta", land:"pasta", van:"Wendy", p:2, tijd:"40 min", prijs:2, video:true,
+  id:"portobello", t:"Laura's gevulde portobello's met rucolapasta", land:"pasta", van:"Laura", p:2, tijd:"40 min", prijs:2, video:true,
   intro:"Gevulde portobello's uit de oven op spaghetti met rucola. 'Waanzinnig lekker, ook voor niet-vegetariërs!'",
   tags:["pasta","kaas","knoflook","citroen","noten"],
   ing:["2||teentje(s) knoflook","2||portobello('s)","4||takje(s) peterselie","4|el|Parmezaanse kaas (of Pecorino)","4|el|olijfolie","0,5|tl|tijm","125|ml|crème fraîche","0,5|el|citroensap","2|el|pijnboompitten","150|g|spaghetti","||zout","30|g|rucola"],
