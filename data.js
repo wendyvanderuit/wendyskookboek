@@ -46,7 +46,7 @@ window.RECEPTEN = [
   id:"roti", t:"Wendy's camper-roti", land:"sr", van:"Wendy", p:4, tijd:"1 u 15", prijs:2, video:true, top:true,
   intro:"Roti met kip, aardappel en boontjes, gemaakt op twee pitten in de camper. Elke stap heeft een filmpje en Wendy vertelt zelf wat ze doet.",
   tags:["kip","aardappel","sperziebonen","ui","knoflook","ei","peper","rotivel"],
-  ing:["600|g|kippendrumsticks","1000|g|vastkokende aardappels","300|g|sperziebonen of kousenband","2||rode ui(en)","6||teentje(s) knoflook","1||rode Spaanse peper of Madame Jeanette","1,5|el|Faja Lobi Roti Kip Masala","1||kippenbouillonblokje(s)","3|el|Maggi (gewoon of hot)","||zwarte peper","1|tl|trassi (Surinaamse garnalenpasta, toko) of Faja Lobi Nasi Trafasie","3|el|zonnebloemolie (marinade)","3|el|zonnebloemolie (bakken en fruiten)","200|ml|water","4||ei(eren), hardgekookt (optioneel)","4||rotivel(len) (Faja Lobi), of tortilla's","||extra: Wendy's rijst (zie recept, optioneel)","||hete saus naar smaak"],
+  ing:["600|g|kippendrumsticks","1000|g|vastkokende aardappels","300|g|sperziebonen of kousenband","2||rode ui(en)","6||teentje(s) knoflook","1||rode Spaanse peper of Madame Jeanette","2|el|Faja Lobi Roti Kip Masala","1||kippenbouillonblokje(s)","3|el|Maggi (gewoon of hot)","||zwarte peper","1|tl|trassi (Surinaamse garnalenpasta, toko) of Faja Lobi Nasi Trafasie","3|el|zonnebloemolie (marinade)","3|el|zonnebloemolie (bakken en fruiten)","200|ml|water","4||ei(eren), hardgekookt (optioneel)","4||rotivel(len) (Faja Lobi), of tortilla's","||extra: Wendy's rijst (zie recept, optioneel)","||hete saus naar smaak"],
   gear:["kom om te marineren","wok of grote koekenpan met deksel","kookpan met deksel","spatel of schuimspaan","twee vorken om te plukken","pannetje voor de eieren"],
   steps:[
     ["Optioneel: kook de eieren in ± 10 min hard, spoel ze koud en pel ze. In Wendy's filmpjes zitten ze er niet bij, maar ze passen er heerlijk bij.",""],
@@ -210,7 +210,7 @@ window.RECEPTEN = [
     ["Doe de bonen in een pan met een paar lepels bouillon, paprikapoeder, een klein snufje kaneel, een klein snufje komijn en wat fajitakruiden. Laat even staan.",""],
     ["Fruit de rode ui voor de frijoles met de knoflook zacht in een beetje olie, met een beetje jalapeño. Doe de bonen erbij.",""],
     ["Gril de stukjes groene en rode peper. Pureer een deel van de bonen met de pepers en doe het terug in de pan. Bak ± 5 min op middelhoog vuur, tot het vocht helemaal is ingetrokken.","faj2"],
-    ["Verhit de olie in de gietijzeren pan op hoog vuur. Bak kip en frijoles samen ± 5 min, tot alles heet is.","faj4"],
+    ["Verhit de olie in de gietijzeren pan op hoog vuur. Bak kip en frijoles samen ± 5 min, tot alles heet is.",""],
     ["Maak de guacamole met 2 avocado's: zie het recept Guacamole.",""],
     ["Baba ganoush: gril de aubergines, haal het vel eraf en prak ze met tahini, een beetje pindakaas, een scheutje olijfolie, limoensap en een klein beetje water.",""],
     ["Bak de tortilla's even in de gietijzeren pan, ± 20 seconden per kant.",""],
@@ -1081,7 +1081,7 @@ window.RECEPTEN = [
   id:"curry-gamba", t:"Gele curry met gamba's en asperges", land:"wereld", van:"Wendy", p:2, tijd:"30 min", prijs:3, video:true,
   intro:"Snelle gele curry met groene asperges, rode ui, cherrytomaatjes en gemarineerde gamba's. Met rijst.",
   tags:["garnalen","tomaat","ui","peper","rijst","kokos"],
-  ing:["250|g|gamba's","250|g|groene asperges","0,5||rode ui(en)","2||teentje(s) knoflook","1||rode Spaanse peper","250|g|cherrytomaatjes","1|tl|Thaise gele currypasta (bijv. Fairtrade Original)","||zout","0,25||kippenbouillonblokje(s)","||water (scheutje)","200|ml|kokosmelk","2|el|olie","1|tl|sambal of hete saus (optioneel)","150|g|basmatirijst"],
+  ing:["250|g|gamba's","250|g|groene asperges","0,5||rode ui(en)","4||grote teentjes knoflook","1||rode Spaanse peper","250|g|cherrytomaatjes","1|tl|Thaise gele currypasta (bijv. Fairtrade Original)","1|tl|zout","0,25||kippenbouillonblokje(s)","||water (scheutje)","200|ml|kokosmelk","2|el|olie","1|tl|sambal of hete saus (optioneel)","150|g|basmatirijst"],
   gear:["wok","koekenpan","kom om te marineren","pan voor de rijst"],
   steps:[
     ["Zet eerst de rijst op: kook hem volgens de verpakking (± 12 min).",""],
@@ -1277,8 +1277,8 @@ window.RECEPTEN = [
   gear:["grote pan met deksel","schaal"],
   steps:[
     ["Was de aardappeltjes. Snijd grote in blokjes of halveer ze.",""],
-    ["Kook ze ± 8 min voor in water met een snufje zout. Giet af en laat 5 min uitdampen: dan worden ze knapperiger.","aard1"],
-    ["Verhit de olie in de grote pan op middelhoog vuur. Bak de aardappels ± 15–20 min goudbruin. Schep elke paar minuten om. Leg de deksel er af en toe even op.","aard2"],
+    ["Kook ze ± 8 min voor in water met een snufje zout. Giet af en laat 5 min uitdampen: dan worden ze knapperiger.","aard2"],
+    ["Verhit de olie in de grote pan op middelhoog vuur. Bak de aardappels ± 15–20 min goudbruin. Schep elke paar minuten om. Leg de deksel er af en toe even op.","aard1"],
     ["Pers de knoflook. Doe knoflook en kruiden de laatste 2 min erbij.",""],
     ["Proef en strooi zout en peper erover.",""]
   ],
