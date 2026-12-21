@@ -9,7 +9,7 @@ window.LANDEN = [
   {id:"mx", intro:"Draadjeskip, romige frijoles, guacamole en feta in een warme tortilla. Feestelijk en makkelijk om met vrienden te maken.", naam:"Mexico", sub:"Fajitas, frijoles en guacamole", kleur:"#24704a"},
   {id:"id", intro:"Recepten van Bonny, geboren in Bandung en de moeder van Humphrey. Met de oelekan (vijzel) maak je het verschil: verse kruiden fijnwrijven en fruiten.", naam:"Bonny's Indonesië", sub:"De hoek van Bonny", kleur:"#8e44ad"},
   {id:"wereld", intro:"Snelle wokgerechten en curry's voor een doordeweekse avond.", naam:"Wereldkeuken", sub:"Curry's en snelle wok", kleur:"#a84300"},
-  {id:"soep", intro:"Soepen en salades van vrienden: Yuna, Kaatje, Loïs en Oma Laïla. Een maaltijd in één pan.", naam:"Soepen & salades", sub:"Van vrienden, met liefde", kleur:"#0f7564"},
+  {id:"soep", intro:"Soepen en salades van vrienden: Yuna, Kaatje, Loïs en Mama. Een maaltijd in één pan.", naam:"Soepen & salades", sub:"Van vrienden, met liefde", kleur:"#0f7564"},
   {id:"pasta", intro:"Snel, makkelijk en altijd goed. Wendy's tonijnpasta is berucht: je blijft ervan eten.", naam:"Pasta", sub:"Snel en altijd goed", kleur:"#8f5a08"},
   {id:"bak", intro:"Ontbijt, brood en bakken: veel glutenvrij, uit Wendy's balansweken en van vrienden.", naam:"Ontbijt & bakken", sub:"Veel glutenvrij", kleur:"#a0522d"},
   {id:"gourmet", intro:"Gourmetten en steengrillen met kerstsfeer: veel vis, wat vlees en pannetjes onder de steen. Met slimme tips zodat niemand lang hoeft te wachten.", naam:"Gourmetten & steengrill", sub:"Kerstgourmet met vis, vlees en pannetjes", kleur:"#8b1a1a"},
@@ -1119,7 +1119,7 @@ window.RECEPTEN = [
   check:["Olie om te fruiten toegevoegd.","Prei (150 g) en pasta (50 g): hoeveelheid geschat."]
 },
 {
-  id:"linzensoep-laila", t:"Oma Laïla's linzensoep", land:"soep", van:"Oma Laïla", p:6, tijd:"35 min", prijs:1,
+  id:"linzensoep-laila", t:"Mama's linzensoep", land:"soep", van:"Mama", p:6, tijd:"35 min", prijs:1,
   intro:"Romige rode-linzensoep met komijn en gedroogde munt. Lekker met harissa en citroen.",
   tags:["linzen","ui","tomatenpuree","citroen"],
   ing:["40|g|roomboter","2||grote ui(en)","1||groot blik tomatenpuree","1||grote mok rode linzen","1|tl|komijnpoeder","4||runderbouillonblokken","2000|ml|warm water","2|el|gedroogde munt"],
