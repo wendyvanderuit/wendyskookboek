@@ -463,8 +463,8 @@ window.RECEPTEN = [
     ["Doe de warme linzen bij de groente en schep voorzichtig om.",""],
     ["Proef en breng op smaak met zout en peper. Strooi er wat verse koriander over.",""]
   ],
-  fcap:"Ik had geen groene linzen, dus ik nam rode linzen. Lekker, maar ze worden zacht: met groene linzen blijft de salade steviger, en dat is nog lekkerder. Ik deed ook in één keer alle dressing erdoor, en dat was te veel. Doe dus eerst de helft, proef, en voeg pas daarna meer toe.",
-  tip:"Geen groene linzen? Rode linzen kunnen ook, maar die worden zachter en de salade wordt minder stevig. Staat er op het pak 15 à 20 minuten? Die kooktijd is meestal voor soep of dal. Voor deze salade kook je ze maar 8 à 10 minuten: proef vanaf minuut 7 of ze beetgaar zijn, giet ze dan meteen af en spoel ze kort koud af. Puy-linzen (Franse groene linzen) houden hun vorm het best; je vindt ze bij AH, Jumbo of de natuurwinkel. Gewone groene of bruine linzen kunnen ook, kook ze dan korter en blijf proeven. Snel? Neem 2 potten gekookte linzen (uitgelekt). Geen koriander? Neem peterselie. Zout de linzen pas na het koken, anders blijven ze hard. Blijft 2–3 dagen goed in de koelkast.",
+  fcap:"Ik had geen groene linzen en probeerde het met rode linzen. Niet doen: die worden papperig en dat is echt niet lekker. Neem alleen groene linzen. Ik deed ook in één keer alle dressing erdoor, en dat was te veel. Doe dus eerst de helft, proef, en voeg pas daarna meer toe.",
+  tip:"Gebruik echt alleen groene linzen. Rode linzen worden papperig en dan is de salade niet lekker. Puy-linzen (Franse groene linzen) houden hun vorm het best; je vindt ze bij AH, Jumbo of de natuurwinkel. Gewone groene of bruine linzen kunnen ook, kook ze dan korter en blijf proeven. Snel? Neem 2 potten gekookte groene linzen (uitgelekt). Geen koriander? Neem peterselie. Zout de linzen pas na het koken, anders blijven ze hard. Blijft 2–3 dagen goed in de koelkast.",
   check:["Opgeschreven uit Wendy's screenshots. Het bijschrift geeft geen hoeveelheden: hoeveelheid geschat voor 4 grote eters."]
 },
 {
