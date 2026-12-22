@@ -39,7 +39,7 @@ footer{padding-bottom:90px!important}.kgo{position:fixed;left:50%;transform:tran
 html,body{overflow-x:hidden}.skip{position:absolute;top:-60px;inset-inline-start:8px}.skip:focus{top:8px;z-index:9;background:#fff;color:#000;padding:8px}
 </style>
 <a class="skip" href="#app">Naar de inhoud</a><nav class="top" aria-label="Hoofdmenu"><div class="w">
-<a class="logo" href="#home" style="display:flex;align-items:center;gap:8px"><img src="anjer-80.png" alt="" width="40" height="40" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))"><span style="line-height:1">Wendy's Kookboek<small style="display:block;font:700 12px Nunito,sans-serif;opacity:.85;letter-spacing:.3px">wendyskookboek.nl</small></span></a>
+<a class="logo" href="#home" style="display:flex;align-items:center;gap:8px"><img src="wendy-80.png" alt="Wendy" width="40" height="40" style="border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)"><span style="line-height:1">Wendy's Kookboek<small style="display:block;font:700 12px Nunito,sans-serif;opacity:.85;letter-spacing:.3px">wendyskookboek.nl</small></span></a>
 <div class="nav" id="nav" role="navigation">
 <a href="#home" data-i18n="nav_home">Home</a><a href="#koelkast" data-i18n="nav_kk">Wat heb ik?</a><a href="#recepten" data-i18n="nav_hoeken">Recepten</a><a href="#smoothies" data-i18n="nav_smoothies">Smoothies</a><a href="#hoek-otto" data-i18n="nav_otto">Ottolenghi</a><a href="#gezond" data-i18n="nav_gezond">Gezond</a><a href="#verhaal" data-i18n="nav_verhaal">Verhaal</a>
 </div><label for="taal" style="flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;font-weight:800;font-size:13px;line-height:1;cursor:pointer"><span id="taal_lbl" dir="ltr">🌍 Taal / Language</span><select id="taal" aria-label="Taal / Language" style="flex:none;min-height:42px;border-radius:99px;border:0;padding:0 10px;font-weight:800;background:#fff;color:#b8321e"><option value="nl">🇳🇱 NL</option><option value="en">🇬🇧 EN</option><option value="ar">🌐 AR</option><option value="es">🇪🇸 ES</option><option value="it">🇮🇹 IT</option><option value="de">🇩🇪 DE</option><option value="fr">🇫🇷 FR</option></select></label></div></nav>
@@ -53,7 +53,7 @@ footer .w{padding-block:30px;display:grid;gap:18px;grid-template-columns:repeat(
 footer h3{font-size:22px;margin-bottom:6px}footer p,footer li{font-size:15px;margin:4px 0}footer ul{margin:0;padding-inline-start:18px}
 </style>
 <footer style="padding:18px 0;font-size:14px"><div class="w" style="display:block;opacity:.85">
-<p style="margin:0">💚 <span data-i18n="ft_1">Met en voor vrienden & familie</span> · Wendy & Claude</p><p style="margin:4px 0 0" data-i18n="ft_tel">We tellen bezoeken anoniem met GoatCounter, zonder cookies.</p>
+<p style="margin:0">💚 <span data-i18n="ft_1">Met en voor vrienden & familie</span></p><p style="margin:4px 0 0" data-i18n="ft_tel">We tellen bezoeken anoniem met GoatCounter, zonder cookies.</p>
 <details style="margin-top:6px"><summary style="cursor:pointer;min-height:36px;font-weight:700" data-i18n="ft_2">Geen medisch advies</summary>
 <p data-i18n="ft_2p" style="margin:6px 0">Het deel Gezond leven is algemene informatie, geen behandeling. Heb je een aandoening of gebruik je medicijnen? Overleg dan met je huisarts of diëtist.</p>
 <p style="margin:10px 0 4px;font-weight:700" data-i18n="ft_3">Bronnen</p><ul id="bronnen" style="margin:0"></ul></details>
@@ -154,7 +154,7 @@ function home(){
   const top=RECEPTEN.filter(r=>r.top);
   app.innerHTML=`
   <header class="hero"><div class="w">
-   <div><h1>${T('hero_t')}</h1><p style="font-size:20px;font-weight:800;margin:0 0 14px">${T('hero_sub1')}</p>
+   <div><img src="wendy-240.png" alt="Wendy" width="120" height="120" style="display:block;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.3);margin:0 0 12px"><h1>${T('hero_t')}</h1><p style="font-size:20px;font-weight:800;margin:0 0 14px">${T('hero_sub1')}</p>
    <a href="#koelkast" style="display:block;margin:0 0 18px;background:#fff;color:#2a1a0c;border-radius:22px;padding:18px 22px;text-decoration:none;box-shadow:0 8px 20px #0002;border:3px solid #0f7564"><b style="font-size:21px">🥕🧅🍗 ${T('promo_t')}</b><br><span>${T('promo_p')}</span></a>
    ${T('hero_p').split('\n\n').map(x=>`<p>${x}</p>`+(x.includes('❤️')?`<p style="font-style:italic;margin:26px 0 30px;opacity:.92">${T('gratis')}</p>`:'')).join('')}
    <p style="font-weight:700">🥩🐟 ${T('halal')}</p>${LANG==='ar'?`<p style="font-weight:700">${T('geen_varken')}</p>`:''}
@@ -279,11 +279,11 @@ function recept(id){
    <div class="meta icoh" style="color:inherit;font-size:15px;margin-bottom:6px">${icoHTML(r,true)}</div><div class="meta" style="color:inherit;font-size:15px"><span class="pill">⏱ <bdi>${esc(r.tijd)}</bdi></span>${r.van?`<span class="pill">${T('van')} ${namenVan(r.van).map(n=>/^(vriendin|vrienden|Instagram|Wendy's favoriet|a friend|friends)/i.test(n)||n!==n.trim()?esc(n):`<a href="#kok-${encodeURIComponent(n)}" style="color:inherit">${esc(n)}</a>`).join(' & ')}</span>`:''}${r.bron?(r.link?`<a class="pill" href="${esc(r.link)}" target="_blank" rel="noopener">💡 ${esc(r.bron)} ↗</a>`:`<span class="pill">💡 ${esc(r.bron)}</span>`):''}</div>
    <div class="cta"><button class="btn" id="kook" style="background:#fff;color:#2a1a0c;font-size:19px;min-height:54px">${T('start_kook')}</button></div>
    ${r.video?`<p style="font-weight:800">${T('geluid')}</p>`:''}</div>
-   ${thumb(r)?`<img src="${thumb(r)}" alt="" style="width:100%;border-radius:16px;max-height:52vh;object-fit:cover;object-position:top">`:''}
+   ${WVID[r.id]?`<video src="v/${WVID[r.id]}.mp4" poster="v/${WVID[r.id]}.jpg" controls playsinline preload="metadata" style="width:100%;max-height:70vh;object-fit:contain;border-radius:16px;background:#000">${subs(WVID[r.id])}</video>`:(thumb(r)?`<img src="${thumb(r)}" alt="" style="width:100%;border-radius:16px;max-height:52vh;object-fit:cover;object-position:top">`:'')}
   </div></header>
   ${r.noot?`<section class="band" style="padding-bottom:0"><div class="w"><div class="box" style="border:3px solid #8b1a1a"><h3>🔥 ${T('gm_noot')}</h3><p style="margin:0">${esc(r.noot)}</p></div></div></section>`:''}
   ${(r.vv||(LANG==='nl'&&VVNL[r.id]))?`<section class="band" style="padding-bottom:0"><div class="w"><div class="box" style="border:3px solid var(--sun)"><h3>🔄 ${T('zonder_varken')}</h3><p style="margin:0">${esc(r.vv||VVNL[r.id])}</p></div></div></section>`:''}
-  ${WVID[r.id]?`<section class="band" style="padding-bottom:0"><div class="w"><div class="box"><h3>👩‍🍳 ${T('wendy_vertelt')}</h3><video src="v/${WVID[r.id]}.mp4" poster="v/${WVID[r.id]}.jpg" controls playsinline preload="metadata" style="max-height:70vh;width:100%;object-fit:contain;border-radius:12px;background:#000">${subs(WVID[r.id])}</video></div></div></section>`:''}
+
   ${PRODR[r.id]?`<section class="band" style="padding-bottom:0"><div class="w"><h3>🛒 ${T('winkel_t')}</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${PRODR[r.id].map(k=>`<figure style="margin:0"><img src="${PROD[k][0]}" alt="${esc(PROD[k][1])}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px"><figcaption class="note">${esc(PROD[k][1])}</figcaption></figure>`).join('')}</div><p class="note">📸 ${T('fotos_wendy')}</p></div></section>`:''}
   ${(r.kijk||[]).length?`<section class="band" style="padding-bottom:0"><div class="w"><div class="box"><h3>🎬 ${T('kijk_t')}</h3><ul style="margin:0">${r.kijk.map(k=>`<li><a href="${esc(k[1])}" target="_blank" rel="noopener">${esc(k[0])} ↗</a></li>`).join('')}</ul></div></div></section>`:''}
   ${RIJSTBIJ.includes(r.id)?`<section class="band" style="padding-bottom:0"><div class="w"><div class="box"><h3>🍚 ${T('rijst_t')}</h3><video src="v/rijst.mp4" poster="v/rijst.jpg" controls playsinline preload="none" style="max-height:50vh;width:100%;object-fit:contain;border-radius:12px">${subs('rijst')}</video><p style="margin:8px 0 0"><a href="#r-rijst">→ ${T('naar_rijst')}</a></p></div></div></section>`:''}
