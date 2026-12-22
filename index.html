@@ -22,7 +22,7 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 video{width:100%;display:block;border-radius:16px;background:#000}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-footer{padding-bottom:90px!important}</style>
+footer{padding-bottom:90px!important}.kgo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:#e9a23b;color:#2a1a0c;border:3px solid #fff;border-radius:99px;padding:15px 28px;font-family:inherit;font-weight:800;font-size:1.1rem;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}.kgo[hidden]{display:none!important}</style>
 <link rel="icon" href="anjer-48.png"><link rel="apple-touch-icon" href="anjer-180.png">
 </head>
 <body>
@@ -350,6 +350,7 @@ function koelkast(){
     <p class="note" style="margin:10px 0 0">⚠️ ${T('kk_allergie')}</p></details>
    <p style="margin:0 0 12px"><button class="btn sm" id="wis">✕ ${T('kk_wis')}</button></p>
    <div class="chips" id="kchips"></div></div></section>
+  <button id="kgo" class="kgo" hidden>🍽️ ${T('kk_toon')} <span id="kgon"></span></button>
   <section class="band"><div class="w"><h2>${T('kk_3g')}</h2><div class="grid" id="kres"></div>
    <h2 style="margin-top:30px">${T('kk_3s')}</h2><div class="grid" id="kres2"></div></div></section>`;
   kkIndex();
@@ -380,6 +381,14 @@ function koelkast(){
   $('#dchips').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const k=b.dataset.d;ds.has(k)?ds.delete(k):ds.add(k);store.set('dieet',[...ds]);offG=0;dchips();res()};
   $('#nchips').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const k=b.dataset.n;nl.has(k)?nl.delete(k):nl.add(k);store.set('nietlust',[...nl]);offG=0;dchips();res()};dchips();
   $('#zk').oninput=chips;$('#wis').onclick=()=>{sel.clear();chips();res()};chips();res();
+  const kgo=$('#kgo'),naarRes=()=>{const r=$('#kres');if(r)window.scrollTo({top:r.getBoundingClientRect().top+scrollY-90,behavior:'smooth'})};
+  let resZicht=false;
+  const kgoUpd=()=>{if(!kgo)return;const n=[...sel].length;$('#kgon').textContent=n?'('+n+')':'';kgo.hidden=!n||resZicht};
+  try{new IntersectionObserver(es=>{resZicht=es[0].isIntersecting;kgoUpd()},{rootMargin:'0px 0px -30% 0px'}).observe($('#kres'))}catch(e){}
+  if(kgo)kgo.onclick=naarRes;
+  $('#kchips').addEventListener('click',()=>setTimeout(kgoUpd,0));$('#wis').addEventListener('click',()=>setTimeout(kgoUpd,0));
+  $('#zk').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const bs=[...document.querySelectorAll('#kchips [data-t][aria-pressed="false"]')];const b=bs.find(x=>!x.dataset.t.startsWith('q:'))||bs[0];if($('#zk').value.trim()&&b)b.click();$('#zk').blur();setTimeout(naarRes,80)});
+  kgoUpd();
 }
 
 /* ---------- SMOOTHIES ---------- */
