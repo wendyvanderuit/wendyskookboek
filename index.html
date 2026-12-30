@@ -99,7 +99,7 @@ footer h3{font-size:22px;margin-bottom:6px}footer p,footer li{font-size:15px;mar
 <script src="stappen.js" onerror="0"></script>
 <script src="reviews.js" onerror="0"></script>
 <script>
-(()=>{try{const P=new URLSearchParams(location.search),q=P.get('r'),k=P.get('k');if(q)history.replaceState(null,'',location.pathname+'#r-'+q);else if(k)history.replaceState(null,'',location.pathname+'#kok-'+encodeURIComponent(k))}catch(e){}})();
+(()=>{try{const P=new URLSearchParams(location.search),q=P.get('r'),k=P.get('k');const lg=P.get('lang');if(lg&&/^(nl|en|de|es|fr|it|ar)$/.test(lg))window.QLANG=lg;if(q)history.replaceState(null,'',location.pathname+'#r-'+q);else if(k)history.replaceState(null,'',location.pathname+'#kok-'+encodeURIComponent(k))}catch(e){}})();
 Object.entries(window.STAPPEN||{}).forEach(([id,e])=>{const r=RECEPTEN.find(x=>x.id===id);if(!r)return;r.steps=e.s.length===r.steps.length?r.steps.map((s,i)=>[e.s[i]!=null?e.s[i]:s[0],...s.slice(1)]):e.s.map(t=>[t,'']);if(e.ing)r.ing=e.ing;if(e.tip)r.tip=e.tip;if(e.meta)Object.assign(r,e.meta)});</script>
 <script>
 {
@@ -200,8 +200,9 @@ function lijst(filter){
 const CAMPER=['roti','roti-kipfilet','rijst','kipragout','tacotubs','huevos-rancheros','fajitas','sambal-wendy','pasta-tonijn','zuurkoolstamp','aardappeltjes','portobello','guacamole'];
 const BROODJES=['broodje-ei-rosbief-tomaatjes','o-kip-shoarma-broodjes'];
 const BUITEN=['knoflookbroccoli-cambozola','wentelteefjes-brioche-spek'];
+const GROENTEN=['knoflookbroccoli-cambozola','kousenband','salade-ma','courgettesoep','portobello','broccolisoep-inge','pompoensoep-bas','pompoensoep-humphrey','linzensalade-rodekool','o-turkse-groenten-yoghurt-pepersaus','o-asperges-kappertjes-ei','o-asperges-polenta','o-champignons-sjalot-citroenricotta','o-broccoli-rijstnoedels-kokos','o-knolselderij-linzen-hazelnoot','o-rauwe-wortelgroenten','o-koolrabi-appel-bietsalade','o-tomaat-granaatappel-salade','o-pompoen-saffraan-sinaasappelsoep','g-paddenstoelen-tijm-knoflook','g-pompoen-salie-chili','g-groentespiesjes-rozemarijn','g-spruitjes-kastanje-kaas','g-biet-geitenkaas-walnoot'];
 const SAUS=['g-saus-limoen-dille','g-saus-cranberry-mosterd','g-saus-groene-kruiden','sambal-wendy','harissa','toum','cowboy-candy','guacamole','o-citroen-ahorn-dressing','o-tahin-peterselie-dressing'];
-const hoekSet=id=>({saus:RECEPTEN.filter(r=>SAUS.includes(r.id)),broodjes:RECEPTEN.filter(r=>BROODJES.includes(r.id)),buiten:RECEPTEN.filter(r=>BUITEN.includes(r.id)),otto:RECEPTEN.filter(r=>/Ottolenghi/.test(r.bron||'')),chefs:RECEPTEN.filter(r=>/Gordon Ramsay|Jamie Oliver/.test(r.bron||'')),tiktok:RECEPTEN.filter(r=>r.tiktok),camper:RECEPTEN.filter(r=>CAMPER.includes(r.id)),friends:RECEPTEN.filter(r=>r.van&&!/^(Wendy|Oma|Mama|Bonny|vriendin|vrienden|Instagram-inspiratie|Wendy's favoriet)$/.test(r.van)),vega:RECEPTEN.filter(r=>VEG.includes(r.id)||(r.id.startsWith('x-')&&r.land==='bak')),vegan:RECEPTEN.filter(r=>VEGAN.includes(r.id)),hf:RECEPTEN.filter(r=>HF.includes(r.id)||/zaden|koolhydraatarm|cracker|briks/i.test(r.t))}[id]||[]);
+const hoekSet=id=>({saus:RECEPTEN.filter(r=>SAUS.includes(r.id)),broodjes:RECEPTEN.filter(r=>BROODJES.includes(r.id)),buiten:RECEPTEN.filter(r=>BUITEN.includes(r.id)),groenten:RECEPTEN.filter(r=>GROENTEN.includes(r.id)),otto:RECEPTEN.filter(r=>/Ottolenghi/.test(r.bron||'')),chefs:RECEPTEN.filter(r=>/Gordon Ramsay|Jamie Oliver/.test(r.bron||'')),tiktok:RECEPTEN.filter(r=>r.tiktok),camper:RECEPTEN.filter(r=>CAMPER.includes(r.id)),friends:RECEPTEN.filter(r=>r.van&&!/^(Wendy|Oma|Mama|Bonny|vriendin|vrienden|Instagram-inspiratie|Wendy's favoriet)$/.test(r.van)),vega:RECEPTEN.filter(r=>VEG.includes(r.id)||(r.id.startsWith('x-')&&r.land==='bak')),vegan:RECEPTEN.filter(r=>VEGAN.includes(r.id)),hf:RECEPTEN.filter(r=>HF.includes(r.id)||/zaden|koolhydraatarm|cracker|briks/i.test(r.t))}[id]||[]);
 function hoekTegels(){
   const TT=[...LANDEN.map(l=>({h:'#land-'+l.id,n:l.naam,s:l.sub,k:l.kleur,tx:l.tekst,c:RECEPTEN.filter(r=>r.land===l.id).length})),
    ...HOEKEN.map(x=>({h:'#hoek-'+x.id,n:x.naam,s:x.sub,k:x.kleur,img:x.img,c:hoekSet(x.id).length})),
@@ -279,7 +280,7 @@ function recept(id){
    <div><p style="margin:0;font-weight:800"><a href="#land-${r.land}" style="color:inherit">← ${esc(l.naam)}</a></p>
    <h1>${esc(r.t)}</h1><p>${esc(r.intro)}</p>
    <div class="meta icoh" style="color:inherit;font-size:15px;margin-bottom:6px">${icoHTML(r,true)}</div><div class="meta" style="color:inherit;font-size:15px"><span class="pill">⏱ <bdi>${esc(r.tijd)}</bdi></span>${r.van?`<span class="pill">${T('van')} ${namenVan(r.van).map(n=>/^(vriendin|vrienden|Instagram|Wendy's favoriet|a friend|friends)/i.test(n)||n!==n.trim()?esc(n):`<a href="#kok-${encodeURIComponent(n)}" style="color:inherit">${esc(n)}</a>`).join(' & ')}</span>`:''}${r.bron?(r.link?`<a class="pill" href="${esc(r.link)}" target="_blank" rel="noopener">💡 ${esc(r.bron)} ↗</a>`:`<span class="pill">💡 ${esc(r.bron)}</span>`):''}</div>
-   <div class="cta"><button class="btn" id="kook" style="background:#fff;color:#2a1a0c;font-size:19px;min-height:54px">${T('start_kook')}</button></div>
+   <div class="cta"><button class="btn" id="kook" style="background:#fff;color:#2a1a0c;font-size:19px;min-height:54px">${T('start_kook')}</button> <button class="btn" id="deel" style="background:transparent;color:inherit;border:2px solid currentColor;font-size:17px;min-height:54px">📤 ${T('deel')}</button> <span id="dmsg" style="font-weight:800"></span></div>
    ${r.video?`<p style="font-weight:800">${T('geluid')}</p>`:''}</div>
    ${WVID[r.id]?`<video src="v/${WVID[r.id]}.mp4" poster="v/${WVID[r.id]}.jpg" controls playsinline preload="metadata" style="width:100%;max-height:70vh;object-fit:contain;border-radius:16px;background:#000">${subs(WVID[r.id])}</video>`:(thumb(r)?`<img src="${thumb(r)}" alt="" style="width:100%;border-radius:16px;max-height:52vh;object-fit:cover;object-position:top">`:'')}
   </div></header>
@@ -310,6 +311,8 @@ function recept(id){
   <section class="band" id="beoord"></section>`;
   const draw=()=>{const k=n/r.p;$('#np').textContent=n+' '+(r.eenheid||(n===1?T('persoon'):T('personen')));$('#ing').innerHTML=r.ing.map(s=>`<li>${ingLine(s,k)}</li>`).join('');document.querySelectorAll('.stxt').forEach(p=>{p.textContent=eenh(schaalStap(r.steps[+p.dataset.i][0],k,r))});const sn=$('#stapnoot');if(sn){sn.hidden=k===1;sn.textContent='🔁 '+T('stap_schaal').replace('{n}',n)}};
   $('#kook').onclick=()=>kookmodus(r,n);
+  document.title=r.t+" · Wendy's Kookboek";
+  $('#deel').onclick=async()=>{const url='https://wendyskookboek.nl/recept/'+(LANG==='nl'?'':LANG+'/')+r.id+'.html';const t=r.t+" · Wendy's Kookboek";GCE('deel-'+r.id,'Recept gedeeld: '+r.id);try{if(navigator.share){await navigator.share({title:t,text:t,url});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t+'\n'+url);$('#dmsg').textContent=T('deel_ok')}catch(e){prompt(t,url)}};
   $('#min').onclick=()=>{if(n>1){n--;draw()}};$('#plus').onclick=()=>{n++;draw()};draw();voorlezers();beoordeling(r);
   $('#copy').onclick=()=>{const t=r.t+' ('+$('#np').textContent+')\n'+[...$('#ing').children].map(li=>'- '+li.textContent).join('\n');navigator.clipboard.writeText(t).then(()=>$('#cmsg').textContent=T('gekopieerd')).catch(()=>$('#cmsg').textContent='Kopiëren lukt hier niet.')};
   const ld=document.createElement('script');ld.type='application/ld+json';ld.id='ld';ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Recipe",name:r.t,description:r.intro,author:{"@type":"Person",name:r.van||'Wendy'},recipeYield:r.p+' porties',recipeCuisine:l.naam,recipeIngredient:r.ing.map(s=>s.replace(/\|/g,' ').trim()),recipeInstructions:r.steps.map(s=>({"@type":"HowToStep",text:s[0]}))});document.getElementById('ld')?.remove();document.head.appendChild(ld);
@@ -513,7 +516,7 @@ async function laadExtra(){
 
 
 /* ---------- TALEN ---------- */
-let LANG=store.get('taal','nl'),PACK=null,UI={},UI_NL={};
+let LANG=window.QLANG||store.get('taal','nl'),PACK=null,UI={},UI_NL={};
 /* ---------- ONDERTITELS (v/<naam>.<taal>.vtt) ---------- */
 const SUBS=new Set(["harira-wendy","aard1", "aard2", "camper1", "camper2", "camper3", "camper4", "camper5", "faj1", "faj2", "faj3", "gamba", "rotikip", "kipgaar", "kipragout", "porto", "rijst", "sambal", "smoothie", "tonijn", "zk1", "zk2", "zk3", "zk4"]);
 const SUBLANG={nl:'Nederlands',en:'English',it:'Italiano',es:'Español',de:'Deutsch',fr:'Français',ar:'العربية'};
@@ -555,6 +558,7 @@ function route(){
   const h=location.hash.slice(1)||'home';
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(h.startsWith('r-')||h.startsWith('land-')||h.startsWith('hoek-')||h.startsWith('kok-')?'recepten':h)));
   if(!h.startsWith('r-'))document.getElementById('ld')?.remove();
+  if(!h.startsWith('r-'))document.title="Wendy's Kookboek";
   if(h.startsWith('r-'))return recept(h.slice(2));
   if(h.startsWith('land-')){lijst(h.slice(5));return scrollTo(0,0)}
   if(h.startsWith('hoek-')){hoek(h.slice(5));return scrollTo(0,0)}
